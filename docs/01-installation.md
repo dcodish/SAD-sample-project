@@ -2,13 +2,11 @@
 
 מדריך זה מסביר כיצד להתקין את כל הכלים הנדרשים לפרויקט.
 
-> **הערה חשובה — שני מסלולים לבסיס הנתונים:**
-> בקורס זה יש **שני מסלולים** לבסיס הנתונים: **Azure SQL בענן (מומלץ)** — בסיס נתונים
-> אחד משותף לכל הקבוצה, בלי התקנה מקומית; או **SQL Server Express מקומי** — כל אחד
-> מתקין מופע משלו. בחרו מסלול אחד לכל הקבוצה. בשני המסלולים מתקינים **SSMS**.
+> **הערה חשובה, בסיס הנתונים:** הקורס מניח **Azure SQL בענן**: בסיס נתונים אחד משותף לכל
+> הקבוצה, בלי התקנה מקומית. ‏SQL Server Express מקומי אפשרי כמסלול חלופי בלבד.
 >
-> מדריך ההתקנה המלא והמעודכן, כולל השוואה בין המסלולים, נמצא ב-[`PREREQS.md`](../PREREQS.md)
-> בשורש הפרויקט (חלק ג׳). המסמך הזה הוא סיכום קצר בעברית.
+> מדריך ההתקנה המלא והמעודכן נמצא ב-[`PREREQS.md`](../PREREQS.md) בשורש הפרויקט.
+> המסמך הזה הוא סיכום קצר בעברית; אם יש סתירה, PREREQS קובע.
 
 ## דרישות מקדימות
 
@@ -18,12 +16,12 @@
 - חיבור אינטרנט
 - הרשאות מנהל (Administrator) על המחשב
 
-## 1. התקנת Visual Studio (2022 או 2025)
+## 1. התקנת Visual Studio (2022 או 2026)
 
 Visual Studio היא סביבת הפיתוח (IDE) בה נעבוד לאורך הפרויקט.
-**שתי הגרסאות — 2022 ו-2025 — עובדות מצוין** ושתיהן תומכות ב-.NET 8 ובמעצב ה-WinForms.
+**שתי הגרסאות, 2022 ו-2026, עובדות מצוין**: שתיהן בונות את פרויקט ה-.NET 8 וכוללות את מעצב ה-WinForms.
 
-> **אם כבר מותקנת אצלכם Visual Studio 2022 מקורס קודם — אל תשדרגו.** רק ודאו
+> **אם כבר מותקנת אצלכם Visual Studio 2022 מקורס קודם, אל תשדרגו.** רק ודאו
 > שה-Workload‏ **.NET desktop development** מותקן: פתחו את Visual Studio Installer,
 > לחצו **Modify**, וסמנו אותו אם הוא חסר.
 
@@ -38,26 +36,26 @@ Visual Studio היא סביבת הפיתוח (IDE) בה נעבוד לאורך ה
 
 > **שימו לב:** ההתקנה יכולה לקחת זמן. ודאו שיש לכם מספיק מקום בדיסק (~10GB).
 
-## 2. התקנת .NET 8 SDK
+## 2. ‏.NET SDK (גרסה 8 ומעלה)
 
-הפרויקט בנוי על .NET 8. ייתכן ש-Visual Studio כבר התקין אותו, אבל כדאי לוודא.
+הפרויקט בנוי על .NET 8, וכל SDK מגרסה 8 ומעלה בונה אותו (Visual Studio 2026 מתקין את 10, וזה תקין). ייתכן ש-Visual Studio כבר התקין אותו, אבל כדאי לוודא.
 
-1. פתחו PowerShell — לחצו על מקש **Windows**, הקלידו `powershell`, ולחצו **Enter**
+1. פתחו PowerShell: לחצו על מקש **Windows**, הקלידו `powershell`, ולחצו **Enter**
 2. הריצו את הפקודה:
    ```
-   dotnet --version
+   dotnet --list-sdks
    ```
-3. אם התוצאה מתחילה ב-`8.` (למשל `8.0.419`) — הכל תקין, עברו לשלב הבא
+3. אם מופיע SDK בגרסה 8 ומעלה (למשל `8.0.419` או `10.0.100`), הכל תקין, עברו לשלב הבא
 4. אם לא, הורידו והתקינו מ: <https://dotnet.microsoft.com/download/dotnet/8.0>
    - בחרו **SDK** (לא Runtime)
    - הורידו את הגרסה עבור Windows x64
 
-בנוסף ל-SDK נדרש גם **.NET 8 Windows Desktop Runtime** — הוא זה שמריץ אפליקציות WinForms.
-בדקו עם `dotnet --list-runtimes` שמופיע `Microsoft.WindowsDesktop.App 8.x`.
+בנוסף ל-SDK נדרש גם **.NET 8 Windows Desktop Runtime**: הוא זה שמריץ את האפליקציה, גם כשה-SDK חדש יותר.
+בדקו עם `dotnet --list-runtimes` שמופיע `Microsoft.WindowsDesktop.App 8.x`. אם חסר: `winget install Microsoft.DotNet.DesktopRuntime.8`.
 
 ## 3. בסיס הנתונים — בחירת מסלול
 
-### מסלול א׳ — Azure SQL (מומלץ)
+### Azure SQL (ברירת המחדל בקורס)
 
 חבר אחד מהקבוצה יוצר בסיס נתונים בענן, וכל שאר חברי הקבוצה מקבלים ממנו את פרטי
 החיבור ומתחברים לאותו בסיס נתונים.
@@ -95,10 +93,10 @@ Visual Studio היא סביבת הפיתוח (IDE) בה נעבוד לאורך ה
 SSMS הוא הכלי לניהול בסיס הנתונים — יצירת טבלאות, הרצת שאילתות, ועוד.
 הוא **כלי לקוח בלבד** — הוא לא מכיל שרת, ולכן מתקינים אותו בשני המסלולים.
 
-**כל גרסה עדכנית מתאימה** (19, 20, 21). אם כבר מותקן אצלכם SSMS מקורס קודם —
+**כל גרסה עדכנית מתאימה** (20, 21, 22). אם כבר מותקן אצלכם SSMS מקורס קודם,
 אל תשדרגו, רק ודאו שהוא נפתח.
 
-1. הורידו מ: <https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms>
+1. הורידו מ: <https://learn.microsoft.com/en-us/ssms/install/install>
 2. הריצו את קובץ ההתקנה והמתינו לסיום
 3. ייתכן שיידרש restart למחשב בסיום
 
@@ -111,7 +109,7 @@ SSMS הוא הכלי לניהול בסיס הנתונים — יצירת טבל�
 הדרך הפשוטה ביותר היא לתת ל-Claude Code להריץ את הבדיקות ולתקן מה שנכשל.
 הדביקו ב-Claude Code:
 
-> Check whether `dotnet --version` reports 8.x, `dotnet --list-runtimes` includes `Microsoft.WindowsDesktop.App 8.x`, `git --version` works, and `uvx --version` works. Run them in a fresh shell. Fix anything that fails, then re-run the check to confirm. Report a pass/fail table.
+> Check whether `dotnet --list-sdks` shows an SDK of version 8 or higher, `dotnet --list-runtimes` includes `Microsoft.WindowsDesktop.App 8.x`, `uvx --version` works, and (only if our group uses git) `git --version` works. Run them in a fresh shell. Fix anything that fails, then re-run the check to confirm. Report a pass/fail table.
 
 **אם אתם בכל זאת רוצים לבדוק ידנית**, פתחו חלון PowerShell **חדש** והריצו את הפקודות.
 
@@ -120,9 +118,9 @@ SSMS הוא הכלי לניהול בסיס הנתונים — יצירת טבל�
 > חשוב שהחלון יהיה **חדש** — חלון שהיה פתוח לפני ההתקנות לא מכיר את הכלים שהותקנו זה עתה.
 
 ```powershell
-dotnet --version          # 8.x.x
-git --version             # git version 2.x.x
+dotnet --list-sdks        # SDK 8.x ומעלה
 uvx --version             # uv 0.x.x
+git --version             # רק אם הקבוצה עובדת עם git
 ```
 
 ### בדיקת החיבור לבסיס הנתונים ב-SSMS
@@ -135,7 +133,7 @@ uvx --version             # uv 0.x.x
    - **מסלול Azure:** `SQL Server Authentication`, והזינו **Login** ו-**Password**
      של ה-SQL admin
    - **מסלול מקומי:** `Windows Authentication` (בלי שם משתמש וסיסמה)
-4. תחת **Options** סמנו **Trust Server Certificate** (ובמסלול Azure גם **Encrypt connection**)
+4. סמנו **Trust server certificate**, והשאירו **Encryption** על Mandatory (בגרסאות ישנות של SSMS: תחת **Options**, תיבת **Encrypt connection**)
 5. לחצו **Connect**
 6. פתחו חלון שאילתה חדש והריצו:
    ```sql

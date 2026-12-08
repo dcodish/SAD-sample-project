@@ -13,24 +13,24 @@ dir: rtl
 
 > **ה-Prompts עצמם נשארים באנגלית בכוונה** — הם נוסחו ונבדקו כך. ההסברים סביבם בעברית. העתיקו כל Prompt כמו שהוא (יש כפתור "העתק" על כל אחד).
 
-**לפני השיעור:** השלימו כל שלב ב-`PREREQS` וודאו ששלוש הפקודות עובדות בטרמינל חדש:
+**לפני השיעור:** השלימו כל שלב ב-`PREREQS` וודאו שהפקודות עובדות בטרמינל חדש:
 
 ```powershell
-dotnet --version       # 8.x
-git --version
+dotnet --list-sdks     # SDK 8 ומעלה (גם 10 תקין)
 uvx --version
+git --version          # רק אם הקבוצה עובדת עם git
 ```
 
 בנוסף, **בסיס הנתונים של הקבוצה** חייב להיות כבר מוקם (`PREREQS` חלק ג׳). בלעדיו שום דבר בשלב 1 לא יעבוד.
 
-### שני מסלולים — בחרו את שלכם
+### בסיס הנתונים: Azure SQL, ומסלול חלופי
 
-בכל מקום שבו יש הבדל בין המסלולים, מופיעים **שני Prompts נפרדים** מסומנים כך:
+הקורס מניח **Azure SQL**, וזה המסלול שהסדנה עוברת בו. בכל מקום שבו יש הבדל, מופיעים שני Prompts מסומנים כך:
 
-- **☁️ מסלול א׳ — Azure SQL** — בסיס נתונים בענן, משותף לכל הקבוצה.
-- **💻 מסלול ב׳ — SQL Server מקומי** — מופע על המחשב שלכם.
+- **☁️ Azure SQL (ברירת המחדל):** בסיס נתונים בענן, משותף לכל הקבוצה. זה ה-Prompt שרוב הקבוצות מדביקות.
+- **💻 מסלול חלופי, SQL Server מקומי:** רק לקבוצה שאין לה דרך לעבוד מול Azure.
 
-**הדביקו רק את זה שמתאים למסלול שהקבוצה שלכם בחרה.** בכל שאר המקומות (שלבים 2, 3, 4.1 והלאה) ה-Prompts זהים לחלוטין בשני המסלולים.
+**הדביקו רק את זה שמתאים לקבוצה שלכם.** בכל שאר המקומות (שלבים 2, 3, 4.1 והלאה) ה-Prompts זהים לחלוטין בשני המסלולים.
 
 מה שצריך להיות בידיכם לפני שלב 1:
 
@@ -155,7 +155,7 @@ uvx --version
 > הפתרון: חברו את המחשב לשיתוף האינטרנט (hotspot) של הטלפון. ה-Prompt שלמטה בודק את זה
 > לבד ועוצר אם הפורט חסום. במסלול המקומי אין בעיה כזו.
 
-### ☁️ מסלול א׳ — Azure SQL
+### ☁️ Azure SQL (ברירת המחדל)
 
 > Set up the MSSQL MCP server for this project so you can talk to our Azure SQL database. Follow every step.
 >
@@ -219,7 +219,7 @@ uvx --version
 > **אם השיחה לא נפתחה מחדש** (למשל פתחתם תיקייה אחרת) — הדביקו במקום זאת:
 > *"I just set up the MSSQL MCP server in `.mcp.json` and restarted. List your MCP tools, confirm `mssql.execute_sql` is present, then run `SELECT @@VERSION` and `SELECT DB_NAME()`."*
 
-### 💻 מסלול ב׳ — SQL Server מקומי
+### 💻 מסלול חלופי: SQL Server מקומי
 
 > Set up the MSSQL MCP server for this project so you can talk to my local SQL Server instance. Follow every step.
 >
@@ -373,7 +373,6 @@ uvx --version
 > Design stage:
 > - `docs/design/class-diagram.md` — **read the class diagram image inside the PDF and transcribe the model from it**: every entity with its attributes and methods, every relationship with its multiplicity, every association class, the rationale text for any mediator classes, and the group's design assumptions. The diagram is a picture on a PDF page — look at it, don't reconstruct it from the surrounding prose. Do not draw it back as ASCII art; leave a placeholder `![class diagram](class-diagram.png)` at the top.
 > - `docs/design/state-diagram.md` — states, transitions, guards, and entry actions in text. Placeholder image at top.
-> - `docs/design/sequence-diagram.md` — participants, ordered messages with parameters, and any alt/opt fragments in text. Placeholder image at top.
 >
 > If a category above is not present in our PDFs, skip that file and tell me at the end which ones you skipped. If our PDFs contain content categories not covered above, tell me where you placed them.
 >
@@ -382,14 +381,14 @@ uvx --version
 > Rules:
 > - Preserve our team's original wording. Do not paraphrase, summarize, or invent content.
 > - Match the section structure of the source documents (headings, ordering).
-> - **The diagrams are images inside the PDFs — read them.** Every diagram we produced (use case, class, state, sequence) is embedded as a picture on a PDF page, and those are the pages step 2.0 flagged as having little or no text. Open the PDFs at **those pages** and actually look at them; extract the model from what the diagram shows, not only from the text around it. The PDFs are the source of truth and I should not have to hand you anything else.
+> - **The diagrams are images inside the PDFs — read them.** Every diagram we produced (use case, class, state) is embedded as a picture on a PDF page, and those are the pages step 2.0 flagged as having little or no text. Open the PDFs at **those pages** and actually look at them; extract the model from what the diagram shows, not only from the text around it. The PDFs are the source of truth and I should not have to hand you anything else.
 > - Do not re-draw diagrams as ASCII art. Extract their *content* in structured text, and leave the image placeholder at the top of the file.
 > - **If you genuinely cannot read a diagram** — too low resolution, cropped, rotated, or rendered in a way you cannot interpret — then STOP on that file. Do not guess, do not infer it from the prose, and do not invent entities or relationships. Tell me exactly which diagram you cannot read and why. I can then give you the same diagram another way: an **exported HTML version**, a **PNG/SVG export**, or the original **Visual Paradigm (`.vpp`) file**. Ask me for whichever would help most.
 > - The `.png` files I will add myself later by exporting from the modeling tool.
 >
 > Do all files in this session. Before writing any of them, ask me any clarifying questions about scope or about choices you want me to make.
 
-> **על הדיאגרמות:** כל הדיאגרמות שלכם (תרחישי שימוש, מחלקות, מצבים, רצף) נמצאות
+> **על הדיאגרמות:** כל הדיאגרמות שלכם (תרחישי שימוש, מחלקות, מצבים) נמצאות
 > כתמונות בתוך קובצי ה-PDF — ו-Claude יודע לקרוא תמונות. **אתם לא אמורים להעלות שום
 > קובץ נוסף**; ה-PDF מספיק.
 >
@@ -427,7 +426,7 @@ uvx --version
 
 ## 4.0 — בסיס הנתונים של הפרויקט
 
-### ☁️ מסלול א׳ — Azure SQL
+### ☁️ Azure SQL (ברירת המחדל)
 
 בסיס הנתונים כבר קיים ו-`.mcp.json` מצביע ישירות עליו — **אין מה ליצור**. רק לאמת:
 
@@ -437,7 +436,7 @@ uvx --version
 
 > Add a "Database" section to `CLAUDE.md` stating: the project database is `<your_database_name>` on Azure SQL (`<server>.database.windows.net`); the MCP connects directly to it, so no `USE` statement is needed at the start of a batch; Azure SQL does not support `USE`.
 
-### 💻 מסלול ב׳ — SQL Server מקומי
+### 💻 מסלול חלופי: SQL Server מקומי
 
 כאן בסיס הנתונים **עדיין לא קיים** — ה-MCP מחובר ל-`master`. צרו אותו:
 
@@ -535,7 +534,7 @@ uvx --version
 
 ## 5.2 — חיבור בסיס הנתונים
 
-### ☁️ מסלול א׳ — Azure SQL
+### ☁️ Azure SQL (ברירת המחדל)
 
 > Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project, reading the connection string from `app.config`. Our database is **Azure SQL**, so use this shape and ask me for the four values:
 >
@@ -543,7 +542,7 @@ uvx --version
 >
 > Do NOT use `Trusted_Connection` or `Integrated Security` — Azure SQL does not support Windows Authentication. Then add `app.config` to `.gitignore`, because it will contain our password.
 
-### 💻 מסלול ב׳ — SQL Server מקומי
+### 💻 מסלול חלופי: SQL Server מקומי
 
 > Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project, reading the connection string from `app.config`. Our database is a **local SQL Server instance**, so use this shape:
 >

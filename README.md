@@ -11,7 +11,7 @@
 
 - **C# / .NET 8**: Windows Forms
 - **Azure SQL Database** או **SQL Server Express**: Stored Procedures
-- **Visual Studio 2022 / 2025**
+- **Visual Studio 2022 / 2026**
 
 ## חומרי הקורס (Handouts)
 
@@ -53,7 +53,7 @@
 | 00 | [מסמך דרישות](docs/00-requirements.md) | User Stories, דרישות פונקציונליות ולא-פונקציונליות, Traceability Matrix |
 | 00e | [מפרטי Use Cases](docs/00e-use-cases.md) | מפרטי VP18 ל-5 UC מפורטים: קלט ישיר לפיתוח ול-AI agents |
 | 00e 🖼 | [דיאגרמת Use Cases (HTML)](order_management_use_case_diagram.html) | דיאגרמה אינטראקטיבית: לחיצה על UC מציגה מפרט מלא |
-| 01 | [התקנה](docs/01-installation.md) | Visual Studio 2022/2025, .NET 8, SSMS, Azure SQL או מקומי |
+| 01 | [התקנה](docs/01-installation.md) | Visual Studio 2022/2026, .NET 8, SSMS, Azure SQL |
 | 02 | [הקמת DB](docs/02-database-setup.md) | הרצת הסקריפט מול Azure, אימות טבלאות ו-SPs |
 | 03 | [סקירת הפרויקט](docs/03-project-overview.md) | מבנה, ארכיטקטורה, מחלקות |
 | 04 | [Class Diagram → DB](docs/04-class-diagram-to-database.md) | מיפוי טיפוסים, Enum, ירושה, Association Class |

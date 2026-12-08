@@ -85,7 +85,7 @@ dir: rtl
 
 **כל התקנות התוכנה מרוכזות ב-[`PREREQS`](./PREREQS.md).** בצעו אותן לפני השיעור — לא במהלכו.
 
-בקצרה, מה שצריך להיות מותקן: Visual Studio Community (2022 או 2025 — שתיהן עובדות),‏ .NET 8 SDK יחד עם Windows Desktop Runtime,‏ SSMS (כל גרסה עדכנית),‏ Git,‏ VSCode, תוסף Claude Code (מחובר עם מנוי Pro/Max פעיל), ‏`uv`, ובסיס נתונים שהוקם עבור הקבוצה — ב-Azure SQL (מומלץ) או מקומי. שלבי ההתקנה המלאים, האימות ופתרון התקלות נמצאים ב-`PREREQS`.
+בקצרה, מה שצריך להיות מותקן: Visual Studio Community (2022 או 2026, שתיהן עובדות),‏ .NET SDK בגרסה 8 ומעלה יחד עם ‏.NET 8 Windows Desktop Runtime,‏ SSMS (כל גרסה עדכנית),‏ Git (אם הקבוצה עובדת איתו),‏ VSCode, תוסף Claude Code (מחובר עם מנוי Pro/Max פעיל), ‏`uv`, ובסיס נתונים שהוקם עבור הקבוצה ב-Azure SQL (המסלול המומלץ וברירת המחדל בקורס). שלבי ההתקנה המלאים, האימות ופתרון התקלות נמצאים ב-`PREREQS`.
 
 השיעור מניח שכל מה שב-`PREREQS` עובד על המחשב שלכם. אם לא — תקנו את זה קודם.
 
@@ -414,7 +414,7 @@ sad-<group>/
 
 **זמן צפוי:** 20–25 דקות — **אם** קובצי ה-PDF שלכם תקינים. שלב 2.0 למטה מוודא את זה בשלוש דקות, ובלעדיו השלב הזה יכול לקחת שעה וחצי. אם הזמן בכיתה קצר, חלצו רק את דיאגרמת המחלקות ואת הדרישות (מסמכי העיצוב); דחו את קובצי הניתוח הארגוני (`01-04`) לשיעורי בית — הם לא נחוצים עד שמסיימים את שלב 3.
 
-**מה יש לכם בשלב הזה:** בנקודה הזו בקורס יהיה בידיכם קובץ ה-PDF המלא של חלק א׳ (ניתוח ארגוני, בעיות, ראיונות, תהליכים, דרישות), ומחלק ב׳ תהיה לכם לפחות דיאגרמת מחלקות. ייתכן שדיאגרמות מצבים ורצף עדיין לא סופיות — דלגו על הקבצים האלה והוסיפו אותם בהמשך כשהם מוכנים.
+**מה יש לכם בשלב הזה:** בנקודה הזו בקורס יהיה בידיכם קובץ ה-PDF המלא של חלק א׳ (ניתוח ארגוני, בעיות, ראיונות, תהליכים, דרישות), ומחלק ב׳ תהיה לכם לפחות דיאגרמת מחלקות. ייתכן שתרשימי המצבים עדיין לא סופיים: דלגו על הקובץ הזה והוסיפו אותו בהמשך כשהוא מוכן.
 
 הניתוח של הקבוצה שלכם נמצא בתוך קובץ PDF אחד או שניים גדולים. Claude עובד הרבה יותר טוב מול markdown מובנה מאשר מול PDF, ותיקיית ה-`docs/` של פרויקט הדוגמה מציגה את המבנה שאליו לשאוף. השלב הזה ממיר את תוכן ה-PDF שלכם לאותו מבנה.
 
@@ -437,16 +437,14 @@ docs/
     ├── class-diagram.md           ← Entities, attributes, methods, relationships.
     ├── class-diagram.png          ← (You export this from your modeling tool.)
     ├── state-diagram.md
-    ├── state-diagram.png
-    ├── sequence-diagram.md
-    └── sequence-diagram.png
+    └── state-diagram.png
 ```
 
 השאירו גם את קובצי ה-PDF ב-`docs/` — הם נשארים המסמך המקורי החתום והם מכילים את הדיאגרמות.
 
-הדיאגרמות עצמן **אינן** מומרות ל-ASCII או לטקסט מומצא. רק התוכן הטקסטואלי הנלווה אליהן (תיאורי ישויות, מעברי מצבים, רצפי הודעות, נימוקי הקבוצה, הנחות) מחולץ לקובצי ה-markdown. את קובצי ה-`.png` אתם מוסיפים בעצמכם על ידי ייצוא מכלי המידול (או צילום מסך).
+הדיאגרמות עצמן **אינן** מומרות ל-ASCII או לטקסט מומצא. רק התוכן הטקסטואלי הנלווה אליהן (תיאורי ישויות, מעברי מצבים, נימוקי הקבוצה, הנחות) מחולץ לקובצי ה-markdown. את קובצי ה-`.png` אתם מוסיפים בעצמכם על ידי ייצוא מכלי המידול (או צילום מסך).
 
-> **על הדיאגרמות:** כל הדיאגרמות שלכם (תרחישי שימוש, מחלקות, מצבים, רצף) נמצאות
+> **על הדיאגרמות:** כל הדיאגרמות שלכם (תרחישי שימוש, מחלקות, מצבים) נמצאות
 > כתמונות בתוך קובצי ה-PDF — ו-Claude יודע לקרוא תמונות. **אתם לא אמורים להעלות שום
 > קובץ נוסף**; ה-PDF מספיק.
 >
@@ -501,7 +499,7 @@ docs/
 3. **רק אם אין מקור** — המשיכו עם ה-PDF כמו שהוא, אבל דעו שהשלב ייקח הרבה יותר זמן.
    שקלו לחלץ בשלב הזה רק את דיאגרמת המחלקות ואת הדרישות, ולדחות את השאר לשיעורי בית.
 
-> **הדיאגרמות הן חריג מכוון.** דיאגרמת המחלקות, המצבים, הרצף וה-UC הן תמונות בתוך
+> **הדיאגרמות הן חריג מכוון.** דיאגרמת המחלקות, המצבים וה-UC הן תמונות בתוך
 > ה-PDF, וזה בסדר גמור — הן מעט עמודים, ו-Claude יפתח רק אותם. מה שחייב להיות טקסט
 > אמיתי הוא גוף המסמך: הדרישות, הטבלאות, מפרטי ה-UC והראיונות.
 
@@ -528,7 +526,6 @@ docs/
 > Design stage:
 > - `docs/design/class-diagram.md` — **read the class diagram image inside the PDF and transcribe the model from it**: every entity with its attributes and methods, every relationship with its multiplicity, every association class, the rationale text for any mediator classes, and the group's design assumptions. The diagram is a picture on a PDF page — look at it, don't reconstruct it from the surrounding prose. Do not draw it back as ASCII art; leave a placeholder `![class diagram](class-diagram.png)` at the top.
 > - `docs/design/state-diagram.md` — states, transitions, guards, and entry actions in text. Placeholder image at top.
-> - `docs/design/sequence-diagram.md` — participants, ordered messages with parameters, and any alt/opt fragments in text. Placeholder image at top.
 >
 > If a category above is not present in our PDFs, skip that file and tell me at the end which ones you skipped. If our PDFs contain content categories not covered above, tell me where you placed them.
 >
@@ -537,7 +534,7 @@ docs/
 > Rules:
 > - Preserve our team's original wording. Do not paraphrase, summarize, or invent content.
 > - Match the section structure of the source documents (headings, ordering).
-> - **The diagrams are images inside the PDFs — read them.** Every diagram we produced (use case, class, state, sequence) is embedded as a picture on a PDF page, and those are the pages step 2.0 flagged as having little or no text. Open the PDFs at **those pages** and actually look at them; extract the model from what the diagram shows, not only from the text around it. The PDFs are the source of truth and I should not have to hand you anything else.
+> - **The diagrams are images inside the PDFs — read them.** Every diagram we produced (use case, class, state) is embedded as a picture on a PDF page, and those are the pages step 2.0 flagged as having little or no text. Open the PDFs at **those pages** and actually look at them; extract the model from what the diagram shows, not only from the text around it. The PDFs are the source of truth and I should not have to hand you anything else.
 > - Do not re-draw diagrams as ASCII art. Extract their *content* in structured text, and leave the image placeholder at the top of the file.
 > - **If you genuinely cannot read a diagram** — too low resolution, cropped, rotated, or rendered in a way you cannot interpret — then STOP on that file. Do not guess, do not infer it from the prose, and do not invent entities or relationships. Tell me exactly which diagram you cannot read and why. I can then give you the same diagram another way: an **exported HTML version**, a **PNG/SVG export**, or the original **Visual Paradigm (`.vpp`) file**. Ask me for whichever would help most.
 > - The `.png` files I will add myself later by exporting from the modeling tool.
@@ -1201,7 +1198,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 ### שלב 8.1 — איתור ה-UC של דוחות בהיקף שלכם
 
-> Read `docs/00e-use-cases.md` and `docs/design/sequence-diagram.md` (or wherever your reports are specified). List every UC whose primary actor is a manager/admin and whose behavior is "view summarized data over some range." For each, name: the input parameters (date range, filter values), the columns shown in the output, and any grouping or aggregation rules.
+> Read `docs/00e-use-cases.md` and `docs/00-requirements.md` (or wherever your reports are specified). List every UC whose primary actor is a manager/admin and whose behavior is "view summarized data over some range." For each, name: the input parameters (date range, filter values), the columns shown in the output, and any grouping or aggregation rules.
 
 בדקו את הרשימה מול כוונת הקבוצה שלכם. בחרו את הדוח הפשוט ביותר למימוש ראשון.
 
