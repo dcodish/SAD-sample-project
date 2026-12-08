@@ -99,7 +99,7 @@ git --version          # רק אם הקבוצה עובדת עם git
 | 2 | כל ה-markdown ב-`docs/` | `Phase 2: extract analysis docs to markdown` |
 | 3 | `CLAUDE.md` | `Phase 3: add CLAUDE.md` |
 | 4 | `scripts/*.sql` | `Phase 4: database schema and stored procedures` |
-| 5 | שלד ה-C#, כל מחלקות הישויות, מסך כניסה, מסך ראשון | `Phase 5: C# scaffold, entity classes and first screen` |
+| 5 | שלד ה-C#, כל מחלקות הישויות, מסך כניסה | `Phase 5: C# scaffold, entity classes and entry flow` |
 | 6 | כל מסכי ה-CRUD | `Phase 6: all CRUD panels` |
 
 ## כשיש קונפליקט
@@ -582,37 +582,32 @@ git --version          # רק אם הקבוצה עובדת עם git
 >
 > Add an "Entry Flow" section to `CLAUDE.md` documenting the design.
 
-## 5.6 — יצירת מסך ה-CRUD הראשון
-
-> Pick `<EntityName>` (a Tier 1 base entity) for the first CRUD panel. Generate `<EntityName>Panel.cs` (UserControl + Designer + resx) — full CRUD: list view, view/edit fields, Save / Update / Delete / Back buttons. Hebrew UI text. Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods.
->
-> Then replace the TODO placeholder button in the appropriate role's home panel (per the "Entry Flow" section in `CLAUDE.md`) so it now calls `mainForm.showPanel(new <EntityName>Panel())`. Back button returns to that role's home.
->
-> Match the sample's panel patterns: event-handler shape, return-to-home mechanism, Designer.cs structure.
-
-## 5.7 — הרצה
-
-בנו את הפרויקט (Ctrl+Shift+B). לחצו F5. עברו את המסלול: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD. ואז:
-
-> Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
-
 ---
 
-> 🔄 **התחילו Session חדש לפני השלב הזה.** `/clear` לפני יצירת המסכים — שלב 5 השאיר הרבה הקשר.
+> 🔄 **התחילו Session חדש לפני השלב הזה.** `/clear` לפני יצירת המסכים: שלב 5 השאיר הרבה הקשר.
 
-# שלב 6: יצירת כל שאר מסכי ה-CRUD בבת אחת
+# שלב 6: יצירת כל מסכי ה-CRUD בבת אחת
 
-‏Prompt אחד לכל המסכים הנותרים:
+## 6.1: יצירת כל המסכים
 
-> For every entity in `CLAUDE.md` that doesn't have a CRUD panel yet, generate its panel `<EntityName>Panel.cs` (+ Designer + resx). For each:
-> - Follow the same pattern as `<AlreadyDonePanel>.cs` exactly: entity-method wiring, RTL settings, Hebrew labels, Back-button mechanism.
-> - If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as `<AlreadyDoneEntity>.cs`, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and `CLAUDE.md` to decide).
-> - Replace each role home's TODO placeholder buttons with real handlers as you go.
+> For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
+> - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
+> - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
+> - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
 >
 > Report at the end which panels (and any entity classes) you generated, and which role home each panel was wired under.
 
-אחר כך: בנו, לחצו F5, ועברו על כל המסכים.
+## 6.2: הרצה ב-Visual Studio
+
+פתחו את קובץ ה-`.sln` ב-Visual Studio ולחצו F5. עברו את המסלול: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD. ואז:
+
+> Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
+
+עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.
+
+## 6.3: בדיקה
+
+עברו על כל המסכים. בעיה שחוזרת בכולם? Prompt אחד שמתקן את כולם.
 
 ---
 

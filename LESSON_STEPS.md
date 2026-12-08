@@ -787,7 +787,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 לפני שאתם מתחילים לכתוב C# בשלב 5, אכלסו את בסיס הנתונים בנתוני בדיקה ריאליסטיים. הסיבות:
 - ה-`LoginPanel` שלכם (שלב 5.5) זקוק לפחות למשתמש אחד מכל תפקיד כדי להתחבר איתו.
-- הרבה יותר קל לאמת את מסכי ה-CRUD שלכם (שלב 5.6) מול תצוגת רשימה שכבר יש בה שורות מאשר מול טבלה ריקה.
+- הרבה יותר קל לאמת את מסכי ה-CRUD שלכם (שלב 6) מול תצוגת רשימה שכבר יש בה שורות מאשר מול טבלה ריקה.
 - הקלדה ידנית של שורות דרך הממשק כדי לבדוק את הממשק היא לוגיקה מעגלית — אי אפשר לסמוך על הממשק לפני שבדקתם אותו.
 
 בקשו מ-Claude לייצר את נתוני הדמה דרך ה-MCP:
@@ -854,16 +854,15 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 ---
 
-## שלב 5: שלד פרויקט ה-C#, כל מחלקות הישויות ומסך ראשון
+## שלב 5: שלד פרויקט ה-C#, כל מחלקות הישויות ומסך הכניסה
 
-בסיום השלב הזה יהיה לכם פרויקט WinForms ב-C# שרץ, ובו:
+בסיום השלב הזה יהיה לכם פרויקט WinForms ב-C# שנבנה, ובו:
 - מבנה התיקיות והקבצים של פרויקט הדוגמה
 - חיבור עובד לבסיס הנתונים
 - מחלקת ישות לכל ישות בדיאגרמת המחלקות, לפי תבנית הישות ב-`PATTERNS.md`
-- מסך אחד שמבצע Create / Read / Update / Delete עבור ישות אחת
-- ‏`MainForm` שפותח את המסך באמצעות `showPanel()`
+- ‏`MainForm` עם מסך כניסה ומסך בית לכל תפקיד, שפותח מסכים באמצעות `showPanel()`
 
-בשלב 6 תיצרו את כל שאר המסכים בבת אחת.
+בשלב 6 תיצרו את כל מסכי ה-CRUD בבת אחת.
 
 ### שלב 5.1 — יצירת שלד הפרויקט
 
@@ -925,7 +924,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 פרויקט הדוגמה לא מגיע עם חוויית כניסה מלוטשת — הוא מתחיל ב-`mainForm` עם רשימת כפתורים שטוחה, בלי התחברות ובלי הפרדת תפקידים. לרוב פרויקטי הסטודנטים זה לא מספיק: יש לכם כמה שחקנים אנושיים (לקוח, מנהל וכו׳), לכל אחד ה-UC שלו והמסכים שלו, וחוויית הפעלה ראשונה אמיתית צריכה לשקף את זה.
 
-בשלב הזה Claude בוחן את השחקנים בפרויקט שלכם ומעצב מסך כניסה שמתאים *לתחום שלכם* — עוד לפני שקיים מסך CRUD ראשון. המסך הראשון בשלב 5.6 יתחבר אז למקום הנכון תחת התפקיד הנכון.
+בשלב הזה Claude בוחן את השחקנים בפרויקט שלכם ומעצב מסך כניסה שמתאים *לתחום שלכם* — עוד לפני שקיים מסך CRUD ראשון. מסכי ה-CRUD של שלב 6 יתחברו אז למקום הנכון תחת התפקיד הנכון.
 
 > Read `docs/design/class-diagram.md`, `docs/00e-use-cases.md`, and the UC and actor information in `CLAUDE.md`. Identify the human actors in this project.
 >
@@ -958,37 +957,6 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 בנו (Ctrl+Shift+B). אמור לעבור בהצלחה. אתם אפילו יכולים ללחוץ F5 כאן כדי לראות את מסך ההתחברות ואת תפריט הבית — הכפתורים עדיין מציגים TODO, אבל חוויית הכניסה אמיתית.
 
-### שלב 5.6 — יצירת מסך ה-CRUD הראשון, מחובר תחת מסך הבית הנכון
-
-בחרו ישות בסיס מדרג 1 למסך הראשון — `UserProfile` אם לקוחות מנהלים את הפרופיל שלהם, או כל דבר שהוא הפשוט ביותר בתחום שלכם. טעינת מפתחות זרים אינה בעיה בדרג הזה.
-
-> Generate `<EntityName>Panel.cs` (UserControl + Designer + resx) — full CRUD for `<EntityName>`: list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons. Hebrew UI text. Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods.
->
-> Then replace the TODO placeholder button in the appropriate role's home panel (per the "Entry Flow" section in `CLAUDE.md`) so it now calls `mainForm.showPanel(new <EntityName>Panel())`. Back button on the CRUD panel returns to that role's home.
->
-> Match the sample's panel patterns exactly — event-handler shape, return-to-home mechanism, Designer.cs structure.
-
-בדקו:
-- מטפלי האירועים של כפתורי המסך באמת קוראים למתודות הישות, ולא ל-placeholders.
-- כפתור מסך הבית מחובר עכשיו באמת (לא TODO).
-- כפתור החזרה מחזיר למסך הבית של התפקיד הנכון (לא להתחברות, ולא לשורש `mainForm`).
-- התוויות בעברית נכונות.
-
-### שלב 5.7 — הריצו
-
-בנו. אחר כך לחצו F5. עברו את המסלול:
-1. מסך ההתחברות מופיע (באפשרות א׳). התחברו כמשתמש בדיקה של התפקיד הרלוונטי.
-2. מסך הבית הנכון נפתח עבור אותו תפקיד.
-3. לחצו על כפתור ישות ה-CRUD. המסך נפתח.
-4. בצעו create / read / update / delete דרך הממשק.
-5. כפתור החזרה מחזיר למסך הבית של התפקיד.
-
-ודאו שהשורות באמת נוספו או נמחקו על ידי בקשה מ-Claude:
-
-> Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
-
-אם משהו נכשל: ל-Claude יש את כל ההקשר (פרויקט הדוגמה, הקוד שלכם, בסיס הנתונים). תארו את התסמין ותנו לו לאבחן.
-
 ### מה בכוונה לא נכלל בשלב 5
 
 - **לוגיקת הרשאות מלאה** — מסך ההתחברות שנוצר בשלב 5.5 מאמת מול הרשימות בזיכרון בלבד. הצפנת סיסמאות, ניהול Session ונעילת חשבון הם NFR ולא Use Case, ולפי `PATTERNS.md` הם תוצר טכני שמתווסף בהמשך.
@@ -997,7 +965,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 **נקודת Commit:** בצעו commit לכל קובצי ה-C# החדשים:
 
-> Commit all the C# project files (scaffold, DB connection, entity classes, entry flow, first CRUD panel) with the commit message "Phase 5: C# scaffold, entity classes and first screen", then push to our group repo with `git push origin main`. Make sure `bin/`, `obj/` and `app.config` with a real password are not being committed; add them to `.gitignore` if they are. If the push is rejected, pull first, help me resolve any conflict, and push again.
+> Commit all the C# project files (scaffold, DB connection, entity classes, entry flow) with the commit message "Phase 5: C# scaffold, entity classes and entry flow", then push to our group repo with `git push origin main`. Make sure `bin/`, `obj/` and `app.config` with a real password are not being committed; add them to `.gitignore` if they are. If the push is rejected, pull first, help me resolve any conflict, and push again.
 
 עכשיו כל חברי הצוות יכולים לבצע `git pull` ולבנות את אותו פרויקט אצלם.
 
@@ -1009,38 +977,57 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 ---
 
-## שלב 6: יצירת כל שאר מסכי ה-CRUD בבת אחת
+## שלב 6: יצירת כל מסכי ה-CRUD בבת אחת
 
-**מה השלב הזה עושה:** משכפל את התבנית שאומתה בשלב 5 לכל שאר הישויות, ב-Prompt אחד. זה השלב שבו
-רואים בבירור מה סוכן AI נותן: מה שלקח לכם 40 דקות למסך אחד לוקח דקות ל-8 מסכים.
+**מה השלב הזה עושה:** יוצר את מסכי ה-CRUD של כל הישויות ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה. זה השלב שבו
+רואים בבירור מה סוכן AI נותן: 8–10 מסכים במכה אחת.
 
-**בסיום השלב יהיה לכם:** אפליקציה עם מסך CRUD לכל ישות, מחוברים למסכי הבית הנכונים.
+**בסיום השלב יהיה לכם:** אפליקציה עם מסך CRUD לכל ישות, מחוברים למסכי הבית הנכונים, שרצה מ-Visual Studio.
 
 **זמן צפוי:** 20–40 דקות, תלוי במספר הישויות.
 
-שלב 5 יצר את כל מחלקות הישויות ומסך CRUD אחד מקצה לקצה, ואימת את התבנית. עכשיו יוצרים את המסכים של כל שאר הישויות: כל ישות בסיס, כל מחלקת קישור, וכל ישות שיש לה UC מסוג CRUD בהיקף שלכם.
+שלב 5 יצר את כל מחלקות הישויות ואת מסך הכניסה עם מסך בית לכל תפקיד. עכשיו יוצרים את המסכים של כל הישויות: כל ישות בסיס, כל מחלקת קישור, וכל ישות שיש לה UC מסוג CRUD בהיקף שלכם.
 
-‏Prompt אחד מייצר את כל המסכים הנותרים, מחבר כל אחד תחת מסך הבית המתאים, ומדווח מה נבנה:
+### שלב 6.1: יצירת כל המסכים
 
-> For every entity in `CLAUDE.md` that doesn't have a CRUD panel yet, generate its panel `<EntityName>Panel.cs` (+ Designer + resx). For each:
-> - Follow the same pattern as `<AlreadyDonePanel>.cs` exactly: entity-method wiring, RTL settings, Hebrew labels, Back-button mechanism.
-> - If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as `<AlreadyDoneEntity>.cs`, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and `CLAUDE.md` to decide).
-> - Replace each role home's TODO placeholder buttons with real handlers as you go.
+‏Prompt אחד מייצר את כל המסכים, מחבר כל אחד תחת מסך הבית המתאים, ומדווח מה נבנה:
+
+> For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
+> - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
+> - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
+> - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
 >
 > Report at the end which panels (and any entity classes) you generated, and which role home each panel was wired under.
 
-אם Claude הבין את התבנית לא נכון בשלב 5, השגיאה מתפשטת לכל המסכים. לכן שלב הבדיקה הבא חשוב.
+אם Claude הבין את התבנית לא נכון, השגיאה מתפשטת לכל המסכים. לכן ההרצה והבדיקה שאחרי חשובות.
 
-### שלב 6.1: בדיקה
+### שלב 6.2: הריצו ב-Visual Studio
 
-בנו ועברו על כל מסך:
+הבנייה נשארת אצל Claude, אבל את האפליקציה מריצים מ-Visual Studio: `File → Open → Project/Solution`, ובוחרים את קובץ ה-`.sln` שבשורש הפרויקט. לחצו F5 ועברו את המסלול:
+1. מסך ההתחברות מופיע. התחברו כמשתמש בדיקה של אחד התפקידים.
+2. מסך הבית הנכון נפתח עבור אותו תפקיד.
+3. לחצו על כפתור של מסך CRUD. המסך נפתח.
+4. בצעו create / read / update / delete דרך הממשק.
+5. כפתור החזרה מחזיר למסך הבית של התפקיד (לא להתחברות).
+
+ודאו שהשורות באמת נוספו או נמחקו על ידי בקשה מ-Claude:
+
+> Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
+
+**עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.** אחרת הבנייה נכשלת על קובץ נעול.
+
+אם משהו נכשל: ל-Claude יש את כל ההקשר (פרויקט הדוגמה, הקוד שלכם, בסיס הנתונים). תארו את התסמין ותנו לו לאבחן.
+
+### שלב 6.3: בדיקה
+
+עברו על כל מסך:
 
 - **מחלקות הישויות:** לכל ישות שקיבלה מסך יש גם קובץ `<Entity>.cs` ורשימה סטטית ב-`Program.cs`,
   וסדר הטעינה ב-`initLists()` עדיין תואם ל-`CLAUDE.md` (ישויות בסיס קודם, מחלקות קישור אחרונות).
+- **כפתורים:** מטפלי האירועים קוראים למתודות הישות, ולא ל-placeholders.
 - **בנייה:** קומפילציה נקייה, בלי אזהרות חדשות מעבר ל-CA1416 (שעדיין מושתקת).
-- **סריקה ויזואלית:** לכל מסך — F5 ← התחברו כשחקן הרלוונטי ← היכנסו למסך ← ודאו שהתוויות בעברית נראות נכון (יישור לימין, בלי `?????`), שתצוגת הרשימה מציגה נתונים אמיתיים מנתוני הדמה, ושהכפתורים קיימים.
-- **בדיקת חיווט מדגמית:** צרו שורה, עדכנו שורה, מחקו שורה — בשניים-שלושה מסכים. אם שלוש הפעולות עובדות על ישות בסיס ועל מחלקת קישור, סביר מאוד שהשאר תקינים.
+- **סריקה ויזואלית:** לכל מסך: F5 ← התחברו כשחקן הרלוונטי ← היכנסו למסך ← ודאו שהתוויות בעברית נראות נכון (יישור לימין, בלי `?????`), שתצוגת הרשימה מציגה נתונים אמיתיים מנתוני הדמה, ושהכפתורים קיימים.
+- **בדיקת חיווט מדגמית:** צרו שורה, עדכנו שורה, מחקו שורה, בשניים-שלושה מסכים. אם שלוש הפעולות עובדות על ישות בסיס ועל מחלקת קישור, סביר מאוד שהשאר תקינים.
 - **כיסוי מסכי הבית:** מסך הבית של כל תפקיד צריך להכיל כפתורים מחוברים למסכים אמיתיים (בלי TODO שנותרו עבור UC שנמצאים בהיקף).
 
 כשאתם מוצאים בעיה שיטתית (למשל "כל המסכים משתמשים במוסכמת שמות שגויה ל-Stored Procedures"), התעקשו מול Claude עם Prompt אחד שמתקן הכול:
@@ -1108,7 +1095,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md` —
 
 ### שלב 7.2 — בחרו את מכונת המצבים הראשונה למימוש
 
-אותה לוגיקה כמו בבחירת מסך ה-CRUD הראשון: בחרו קודם את הישות עם המצבים הפשוטה ביותר. אמתו את התבנית, ואז הרחיבו.
+בחרו קודם את הישות עם המצבים הפשוטה ביותר. אמתו את התבנית, ואז הרחיבו.
 
 אם בפרויקט שלכם יש רק ישות אחת עם מצבים (מקרה נפוץ), השלב הזה טריוויאלי. אם יש יותר מאחת, התחילו עם זו שהמעברים שלה נוגעים בהכי מעט ישויות אחרות.
 
