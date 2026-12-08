@@ -19,7 +19,7 @@
 | DateTime | `DateTime` | `DATETIME` | תאריך + שעה |
 | Enum (ערכים קבועים) | `enum` | `NVARCHAR(50)` | ערך טקסטואלי, ראו סעיף 2 |
 
-### דוגמה מהפרויקט — Worker
+### דוגמה מהפרויקט: Worker
 
 ```
 Class Diagram:            C# (Worker.cs):              SQL (Workers table):
@@ -32,7 +32,7 @@ workerTitle: Title  →    Title workerTitle        →    workerTitle NVARCHAR(
 > **שימו לב:** כשבוחרים אורך ל-`VARCHAR`, חשבו על הערך הארוך ביותר שיכנס.
 > למשל, שם עובד של 20 תווים מספיק לרוב השמות, אבל כתובת תצטרך 100 תווים.
 
-## 2. Enum עם TitleHelper — מיפוי ערכים מוגדרים מראש
+## 2. Enum עם TitleHelper: מיפוי ערכים מוגדרים מראש
 
 כשיש ב-Class Diagram שדה עם ערכים קבועים (למשל תפקיד: מנהל משמרת/ראש צוות/עובד חדש), מגדירים אותם כ-**enum** ב-C#.
 
@@ -43,9 +43,9 @@ workerTitle: Title  →    Title workerTitle        →    workerTitle NVARCHAR(
 
 > **לא יוצרים טבלת Lookup למניות (enumerations).** אילוץ `CHECK` אוכף בדיוק את אותם ערכים,
 > בלי טבלה נוספת, בלי מפתח זר ובלי טעינה לזיכרון. טבלה נפרדת שמורה לנתונים שהמשתמשים
-> עצמם יוצרים ומשנים — לא לרשימת ערכים קבועה שממילא מוגדרת כ-enum בקוד.
+> עצמם יוצרים ומשנים, לא לרשימת ערכים קבועה שממילא מוגדרת כ-enum בקוד.
 
-### ב-C# — הגדרת ה-Enum וה-TitleHelper
+### ב-C#: הגדרת ה-Enum וה-TitleHelper
 
 ```csharp
 // ב-Title.cs
@@ -76,10 +76,10 @@ public static class TitleHelper
 > **שימו לב:** ב-enum של C# אי אפשר להשתמש ברווחים בשמות, לכן משתמשים בקו תחתון (`מנהל_משמרת`).
 > ה-`TitleHelper` אחראי על ההמרה בין הפורמט של ה-enum (עם `_`) לפורמט של ה-DB והתצוגה (עם רווחים).
 
-### ב-SQL — מבנה הטבלאות
+### ב-SQL: מבנה הטבלאות
 
 ```sql
--- טבלת Workers — שומרת את התפקיד כטקסט, עם CHECK שאוכף את הערכים החוקיים
+-- טבלת Workers: שומרת את התפקיד כטקסט, עם CHECK שאוכף את הערכים החוקיים
 CREATE TABLE Workers (
     workerId VARCHAR(20) PRIMARY KEY,
     workerName NVARCHAR(50),
@@ -89,10 +89,10 @@ CREATE TABLE Workers (
 ```
 
 > **שימו לב:** `workerTitle` נשמר כטקסט (`NVARCHAR(50)`) ולא כמפתח זר. הערכים החוקיים
-> מופיעים פעמיים — ב-enum שב-C# וב-`CHECK` שב-DB — וחייבים להישאר זהים. כשמוסיפים ערך,
+> מופיעים פעמיים (ב-enum שב-C# וב-`CHECK` שב-DB) וחייבים להישאר זהים. כשמוסיפים ערך,
 > מעדכנים את שניהם ומריצים מחדש את סקריפט הסכמה.
 
-### ב-Worker — טעינת Title מטקסט
+### ב-Worker: טעינת Title מטקסט
 
 ```csharp
 // ב-initWorkers:
@@ -101,14 +101,14 @@ Title t = TitleHelper.FromDisplayString(titleText);             // המרה ל-e
 Worker w = new Worker(id, name, t, false);
 ```
 
-**שמירה ל-DB** — שומרים את הטקסט:
+**שמירה ל-DB** (שומרים את הטקסט):
 ```csharp
 c.Parameters.AddWithValue("@title", TitleHelper.ToDisplayString(this.workerTitle));
 ```
 
 ### סדר הטעינה
 
-אין מה לטעון עבור המנייה — ה-enum מוגדר בקוד, וה-DB רק אוכף אותו:
+אין מה לטעון עבור המנייה. ה-enum מוגדר בקוד, וה-DB רק אוכף אותו:
 
 ```csharp
 // ב-Program.cs
@@ -134,7 +134,7 @@ foreach (Title t in Enum.GetValues(typeof(Title)))
 ### קריאה מ-ComboBox
 
 ```csharp
-// המשתמש בחר תפקיד — ממירים חזרה ל-enum
+// המשתמש בחר תפקיד, ממירים חזרה ל-enum
 Title title = TitleHelper.FromDisplayString(comboBox1.SelectedItem.ToString());
 ```
 
@@ -145,7 +145,7 @@ Title title = TitleHelper.FromDisplayString(comboBox1.SelectedItem.ToString());
 | ערכים קבועים שלא ישתנו (תפקידים, סטטוסים) | **Enum** ב-C# + אילוץ `CHECK` ב-DB |
 | נתונים שמשתמשים יוצרים (לקוחות, הזמנות) | **טבלה רגילה** |
 
-## 3. ירושה (Inheritance) — Table-per-Subclass
+## 3. ירושה (Inheritance): Table-per-Subclass
 
 כשיש ב-Class Diagram ירושה (חץ עם משולש ריק), צריך להחליט איך לייצג אותה בבסיס הנתונים.
 אנחנו משתמשים בשיטת **Table-per-Subclass**.
@@ -174,11 +174,11 @@ Title title = TitleHelper.FromDisplayString(comboBox1.SelectedItem.ToString());
 
 ### הכלל: טבלה לכל מחלקה
 
-- **טבלת אב** — מכילה את כל השדות המשותפים
-- **טבלת בן** — מכילה **רק** את השדות הייחודיים + Foreign Key לטבלת האב
+- **טבלת אב**: מכילה את כל השדות המשותפים
+- **טבלת בן**: מכילה **רק** את השדות הייחודיים + Foreign Key לטבלת האב
 
 ```sql
--- טבלת האב — כל השדות המשותפים
+-- טבלת האב: כל השדות המשותפים
 CREATE TABLE Orders (
     workerId VARCHAR(20),
     orderId INT PRIMARY KEY,
@@ -187,7 +187,7 @@ CREATE TABLE Orders (
     FOREIGN KEY (workerId) REFERENCES Workers(workerId)
 );
 
--- טבלת בן — רק שדות ייחודיים + FK לאב
+-- טבלת בן: רק שדות ייחודיים + FK לאב
 CREATE TABLE DeliveryOrders (
     orderId INT PRIMARY KEY,              -- גם PK וגם FK!
     deliveryAddress VARCHAR(100),
@@ -207,7 +207,7 @@ CREATE TABLE PickupOrders (
 > **נקודה חשובה:** ה-`orderId` בטבלת הבן הוא **גם Primary Key וגם Foreign Key**.
 > זה מבטיח שכל שורה בטבלת הבן קשורה בדיוק לשורה אחת בטבלת האב.
 
-### ב-C# — הגדרת הירושה:
+### ב-C# (הגדרת הירושה):
 
 **מחלקת האב (Order.cs):**
 ```csharp
@@ -270,7 +270,7 @@ public class DeliveryOrder : Order      // ירושה מ-Order
 | `: base(...)` | קריאה לבנאי של האב | `: base(w, Id, Date, price, false)` |
 | `is` | בדיקת סוג בזמן ריצה | `if (o is DeliveryOrder)` |
 
-### טעינה מ-DB — שימוש ב-LEFT JOIN
+### טעינה מ-DB: שימוש ב-LEFT JOIN
 
 כדי לטעון את כל ההזמנות כולל סוגי הירושה, משתמשים ב-LEFT JOIN:
 
@@ -296,7 +296,7 @@ else
     o = new Order(...);                      // → הזמנה רגילה
 ```
 
-### שמירה ב-DB — שתי שאילתות
+### שמירה ב-DB: שתי שאילתות
 
 כשיוצרים הזמנת בן (למשל DeliveryOrder), חייבים לשמור **בשתי טבלאות**:
 
@@ -307,7 +307,7 @@ else
 
 זו הסיבה שמתודת `createOrder()` ב-DeliveryOrder מבצעת **שתי קריאות** ל-DB.
 
-## 4. מחלקת קישור (Association Class) — קשר Many-to-Many
+## 4. מחלקת קישור (Association Class): קשר Many-to-Many
 
 כשיש ב-Class Diagram קשר Many-to-Many (למשל: הזמנה מכילה מוצרים רבים, ומוצר יכול להופיע בהזמנות רבות), צריך **מחלקת קישור** (Association Class).
 
@@ -320,9 +320,9 @@ Order ──── OrderItem ──── Product
             └── unitPrice (מחיר ליחידה)
 ```
 
-**OrderItem** היא לא סתם טבלת חיבור — יש לה **שדות משלה** (כמות, מחיר ליחידה).
+**OrderItem** היא לא סתם טבלת חיבור: יש לה **שדות משלה** (כמות, מחיר ליחידה).
 
-### ב-SQL — טבלה עם מפתח ראשי מורכב
+### ב-SQL: טבלה עם מפתח ראשי מורכב
 
 ```sql
 CREATE TABLE Products (
@@ -332,7 +332,7 @@ CREATE TABLE Products (
     category NVARCHAR(30)
 );
 
--- טבלת הקישור — המפתח הראשי מורכב משני FK
+-- טבלת הקישור: המפתח הראשי מורכב משני FK
 CREATE TABLE OrderItems (
     orderId INT NOT NULL,
     productId INT NOT NULL,
@@ -344,10 +344,10 @@ CREATE TABLE OrderItems (
 );
 ```
 
-> **נקודה חשובה:** המפתח הראשי של OrderItems הוא **מורכב** — שילוב של `orderId` + `productId`.
+> **נקודה חשובה:** המפתח הראשי של OrderItems הוא **מורכב**, שילוב של `orderId` + `productId`.
 > זה מבטיח שאותו מוצר לא יופיע פעמיים באותה הזמנה.
 
-### ב-C# — מחלקת הקישור
+### ב-C#: מחלקת הקישור
 
 ```csharp
 public class OrderItem
@@ -391,9 +391,9 @@ public void addOrderItem(OrderItem item)
 }
 ```
 
-### טעינה — סדר הטעינה קריטי!
+### טעינה: סדר הטעינה קריטי!
 
-מחלקת קישור מפנה ל**שני צדדים** — לכן חייבים לטעון אותה **אחרונה**:
+מחלקת קישור מפנה ל**שני צדדים**, לכן חייבים לטעון אותה **אחרונה**:
 
 ```csharp
 // ב-Program.cs
@@ -440,15 +440,15 @@ public static void initOrderItems()
 | Many-to-Many **בלי** שדות נוספים | טבלת חיבור פשוטה (נדיר) |
 | Many-to-Many **עם** שדות נוספים | **מחלקת קישור** (Association Class) |
 
-> **כלל אצבע:** אם הקשר עצמו מכיל מידע (כמות, תאריך, מחיר) — צריך מחלקת קישור.
+> **כלל אצבע:** אם הקשר עצמו מכיל מידע (כמות, תאריך, מחיר), צריך מחלקת קישור.
 
-## 5. סיכום — צ'קליסט למיפוי Class Diagram ל-DB
+## 5. סיכום: צ'קליסט למיפוי Class Diagram ל-DB
 
-- [ ] לכל מחלקה ב-Class Diagram — צרו טבלה
-- [ ] לכל שדה — בחרו טיפוס SQL מתאים (ראו טבלת ההמרה)
-- [ ] לכל ערך קבוע (תפקיד, סטטוס, קטגוריה) — הגדירו **enum** ב-C# עם **Helper class** להמרה בין enum לטקסט DB/תצוגה
-- [ ] לכל ירושה — צרו טבלת בן עם PK+FK שמצביע לטבלת האב
-- [ ] לכל קשר One-to-Many — הוסיפו Foreign Key + רשימה
-- [ ] לכל קשר Many-to-Many — צרו מחלקת קישור עם מפתח מורכב
-- [ ] לכל טבלה — כתבו Stored Procedures עבור CRUD
-- [ ] ב-`Program.cs` — טענו את כל הנתונים לרשימות בזיכרון **בסדר הנכון** (Worker ראשון, OrderItems אחרון)
+- [ ] לכל מחלקה ב-Class Diagram, צרו טבלה
+- [ ] לכל שדה, בחרו טיפוס SQL מתאים (ראו טבלת ההמרה)
+- [ ] לכל ערך קבוע (תפקיד, סטטוס, קטגוריה), הגדירו **enum** ב-C# עם **Helper class** להמרה בין enum לטקסט DB/תצוגה
+- [ ] לכל ירושה, צרו טבלת בן עם PK+FK שמצביע לטבלת האב
+- [ ] לכל קשר One-to-Many, הוסיפו Foreign Key + רשימה
+- [ ] לכל קשר Many-to-Many, צרו מחלקת קישור עם מפתח מורכב
+- [ ] לכל טבלה, כתבו Stored Procedures עבור CRUD
+- [ ] ב-`Program.cs`, טענו את כל הנתונים לרשימות בזיכרון **בסדר הנכון** (Worker ראשון, OrderItems אחרון)

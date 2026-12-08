@@ -1,12 +1,12 @@
-# PATTERNS.md — Shared Architecture Conventions for SAD Student Projects
+# PATTERNS.md: Shared Architecture Conventions for SAD Student Projects
 
-This file documents the conventions every SAD student project follows. **Inherit these patterns as-is in your own project's `CLAUDE.md` (by reference or by copy).** Your `CLAUDE.md` should describe your own domain — entities, use cases, decisions — and lean on this file for the architectural pieces that don't change between projects.
+This file documents the conventions every SAD student project follows. **Inherit these patterns as-is in your own project's `CLAUDE.md` (by reference or by copy).** Your `CLAUDE.md` should describe your own domain (entities, use cases, decisions) and lean on this file for the architectural pieces that don't change between projects.
 
 If you find yourself wanting to violate a rule here, raise it with the instructor first. These decisions are intentional for pedagogical reasons; the cost of deviating is paid by you and by anyone trying to read your code.
 
 ---
 
-## The Human vs. AI Distinction — Course-Wide Principle
+## The Human vs. AI Distinction: Course-Wide Principle
 
 This distinction is central to how you should approach work in this course. Do not blur it.
 
@@ -29,16 +29,16 @@ Project artifacts are produced in this order: organization/problem context → r
 
 ---
 
-## Architecture — Key Patterns
+## Architecture: Key Patterns
 
 ### Entity Pattern
 Every entity class is self-contained. Each one owns:
 - Private fields + getters/setters
-- Constructor with `bool is_new` — if `true`, calls `getNextXYZId()` to assign a new PK, then calls `createXYZ()`, then adds to `Program.list`; if `false`, just sets fields (used during loading)
-- `createXYZ()`, `updateXYZ()`, `deleteXYZ()` — each builds a `SqlCommand` with a stored procedure
-- `static initXYZs()` — loads all records from DB into `Program.XYZs`, always calls constructor with `is_new = false`
-- `static seekXYZ(id)` — searches `Program.XYZs` by ID
-- `static getNextXYZId()` — returns `max(id) + 1` over `Program.XYZs` (or `1` if the list is empty). See "Primary Key Strategy" below.
+- Constructor with `bool is_new`: if `true`, calls `getNextXYZId()` to assign a new PK, then calls `createXYZ()`, then adds to `Program.list`; if `false`, just sets fields (used during loading)
+- `createXYZ()`, `updateXYZ()`, `deleteXYZ()`: each builds a `SqlCommand` with a stored procedure
+- `static initXYZs()`: loads all records from DB into `Program.XYZs`, always calls constructor with `is_new = false`
+- `static seekXYZ(id)`: searches `Program.XYZs` by ID
+- `static getNextXYZId()`: returns `max(id) + 1` over `Program.XYZs` (or `1` if the list is empty). See "Primary Key Strategy" below.
 
 ### Primary Key Strategy
 **Primary keys are assigned in C#, not by the database.**
@@ -50,15 +50,15 @@ Every entity class is self-contained. Each one owns:
 
 This is deliberate: students can read the full lifecycle of an ID in one place (the C# constructor), and DB writes are deterministic from the entity's state. Concurrency is not a concern in the single-user teaching context.
 
-### Enumerations — CHECK Constraint, Never a Lookup Table
+### Enumerations: CHECK Constraint, Never a Lookup Table
 An attribute with a fixed set of values (status, type, role, category) is an **enumeration**, not a related entity.
 
 - **DB:** store it as text on the entity's own column (`NVARCHAR(20)`) with a `CHECK (<column> IN (N'…', N'…'))` constraint listing every legal value. **Do not create a lookup/reference table, and do not make it a foreign key.**
 - **C#:** declare a matching `enum`. Where the values contain spaces, use underscores in the enum and a small `XyzHelper` with `ToDisplayString()` / `FromDisplayString()` to convert.
-- **UI:** populate combo boxes from `Enum.GetValues(typeof(Xyz))` — never from a DB query.
+- **UI:** populate combo boxes from `Enum.GetValues(typeof(Xyz))`, never from a DB query.
 - The `CHECK` list and the `enum` must stay identical; adding a value means editing both and re-running the schema script.
 
-A separate table is for data users create and change. A fixed value list is already declared in code — a second copy in a table adds a join, a load step and a way for the two to drift apart. *(Sample project example: `Title` enum in `Title.cs` + `CK_WORKER_TITLE` on `Workers.workerTitle`.)*
+A separate table is for data users create and change. A fixed value list is already declared in code; a second copy in a table adds a join, a load step and a way for the two to drift apart. *(Sample project example: `Title` enum in `Title.cs` + `CK_WORKER_TITLE` on `Workers.workerTitle`.)*
 
 ### In-Memory Lists
 All data lives in `Program.*` static lists after startup. No DB calls during normal use except writes.
@@ -71,31 +71,31 @@ All DB access goes through stored procedures. **No ad-hoc SQL strings in applica
 ### Panel Navigation
 Single-window model. All screens are `UserControl` panels. Navigation: `mainForm.showPanel(new XYZPanel())`. Every panel has a Back button. **No additional Forms or dialogs during normal operation.**
 
-### Inheritance — Table-per-Subclass
+### Inheritance: Table-per-Subclass
 When an entity has subtypes, use table-per-subclass: a base table for the parent + one table per subclass holding only the subclass's unique fields + a FK to the base table. Load with a LEFT JOIN and check for `DBNull.Value` to determine subtype. *(Sample project example: `Order` base with `DeliveryOrder` / `PickupOrder` subclasses.)*
 
 ### Association Class
 When a many-to-many relationship has its own attributes, model it as an association class linking the two sides. In the C# class, both sides are stored as **object references, not IDs**. *(Sample project example: `OrderItem` linking `Order` ↔ `Product` with quantity and unit price.)*
 
 ### No Service Layer
-Entity classes own their own DB methods. One file per entity. This is intentional for teaching — students see the full lifecycle of an entity in one place.
+Entity classes own their own DB methods. One file per entity. This is intentional for teaching: students see the full lifecycle of an entity in one place.
 
 ---
 
-## UC Diagram — Conventions
+## UC Diagram: Conventions
 
 The diagram is generated from inline JavaScript data and rendered by an external shared script. Rules:
 
 - All data globals must use `var` (not `const`/`let`) so they become `window` properties
-- Wireframes are embedded as `useCaseDocs[id].wireframe` HTML strings — **not** as separate files
+- Wireframes are embedded as `useCaseDocs[id].wireframe` HTML strings, **not** as separate files
 - All wireframe visible text must be in Hebrew; all form fields use `disabled`; no `<script>` tags inside wireframes
 - The `[hidden] { display: none !important; }` style override is required in `<head>` for tab switching to work
 - **Login/authentication must never appear as a UC.** Note it only in the `assumptions` array.
 
 ### Two-Layer UC Spec Format
 Each detailed UC has two sections:
-1. **Formal spec** (analysis level) — behavioral, technology-neutral. No class names, SP names, or field names.
-2. **Implementation Notes** (design level, clearly labelled) — maps behavioral steps to specific classes, methods, and stored procedures.
+1. **Formal spec** (analysis level): behavioral, technology-neutral. No class names, SP names, or field names.
+2. **Implementation Notes** (design level, clearly labelled): maps behavioral steps to specific classes, methods, and stored procedures.
 
 This separation is intentional and pedagogically important. Do not merge them.
 
@@ -107,7 +107,7 @@ This separation is intentional and pedagogically important. Do not merge them.
 |---|---|
 | C# code (classes, methods, variables) | English |
 | UI labels, button text, MessageBox text | Hebrew |
-| DB text fields | Hebrew — use `NVARCHAR`, never `VARCHAR` |
+| DB text fields | Hebrew (use `NVARCHAR`, never `VARCHAR`) |
 | Student guide docs (`docs/*.md`) | Hebrew |
 | Requirements and UC spec documents | English |
 | UC diagram text (actor labels, UC names, flow steps) | Hebrew |
@@ -118,9 +118,9 @@ Every `Form` and `UserControl` with Hebrew visible text **must** be set up for r
 
 - `RightToLeft = Yes` on the form/panel (mirrors text direction, button alignment, scrollbar position).
 - `RightToLeftLayout = true` on the root form (mirrors the entire layout, including TabControl direction and DataGridView column order).
-- Set these on the parent — children inherit unless overridden.
+- Set these on the parent; children inherit unless overridden.
 
-Generate panels with these properties set from the start. Retrofitting RTL onto LTR-built panels is painful — labels overlap, alignment breaks, the designer file fights you.
+Generate panels with these properties set from the start. Retrofitting RTL onto LTR-built panels is painful: labels overlap, alignment breaks, the designer file fights you.
 
 ---
 
@@ -132,11 +132,11 @@ needs in order to reproduce the project must be committed.
 - **Commit at the phase boundaries** listed in `LESSON_STEPS`. `git pull` before starting
   work, push when the phase is done.
 - **Never commit credentials or build output:** `.mcp.json`, `app.config`, `cloned/`,
-  `bin/`, `obj/`. The `.gitignore` already covers these — do not override it. If
+  `bin/`, `obj/`. The `.gitignore` already covers these; do not override it. If
   credentials are pushed by mistake, rotate the password: deleting the file does not
   remove it from history.
 - **Schema changes go into `scripts/*.sql` and get committed.** Never apply a change by
-  hand to the database alone — the database is a derived artifact, and a teammate who
+  hand to the database alone: the database is a derived artifact, and a teammate who
   pulls and re-runs the scripts would silently lose the change.
 - **Claude runs the git commands.** Students should not run git in the terminal: it is
   often not on the terminal's PATH on student machines, which produces a confusing
@@ -144,7 +144,7 @@ needs in order to reproduce the project must be committed.
 
 ---
 
-## Decisions Already Made — Do Not Revisit Without Discussion
+## Decisions Already Made: Do Not Revisit Without Discussion
 
 These apply across all SAD projects:
 

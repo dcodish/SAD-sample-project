@@ -3,7 +3,7 @@
 Superseded on 2026-09-08, when the student handouts moved from Word to
 self-contained HTML.
 
-These files are kept for reference only. **Do not hand them out** — they were
+These files are kept for reference only. **Do not hand them out**: they were
 generated before the course moved from a local SQL Server Express instance to
 Azure SQL Database, so their setup instructions are wrong.
 
@@ -22,6 +22,6 @@ The current handouts are built by `build-docs.sh` into `dist/`:
 `html/template.html` (documents) and `html/slides.html` (the deck).
 
 The archived `SLIDE_DECK.pptx` is superseded too: the deck is now HTML. Pandoc
-can still emit a .pptx if a room ever demands it — see the commented line at the
-end of `build-docs.sh` — but it does not set RTL direction in PowerPoint, so
+can still emit a .pptx if a room ever demands it (see the commented line at the
+end of `build-docs.sh`), but it does not set RTL direction in PowerPoint, so
 Hebrew comes out left-aligned.

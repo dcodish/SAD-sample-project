@@ -1,20 +1,20 @@
 # Roadmap and Rollout Notes
 
-This document captures **why** the lesson is structured the way it is, and **what's deferred** for future iterations. Read it before changing the architecture or the lesson flow — the design decisions here are intentional, and some have non-obvious tradeoffs.
+This document captures **why** the lesson is structured the way it is, and **what's deferred** for future iterations. Read it before changing the architecture or the lesson flow: the design decisions here are intentional, and some have non-obvious tradeoffs.
 
 ---
 
-## Lesson Rollout — Key Design Decisions
+## Lesson Rollout: Key Design Decisions
 
 ### Separation of patterns from project-specific docs
 
-`PATTERNS.md` holds cross-project architectural conventions (entity pattern, panel navigation, language rules, RTL, primary key strategy, etc.) — inherited verbatim by every student project's `CLAUDE.md` in Phase 3. The sample's own `CLAUDE.md` is slim and project-specific (what the sample order-management project is, its document map, its entities).
+`PATTERNS.md` holds cross-project architectural conventions (entity pattern, panel navigation, language rules, RTL, primary key strategy, etc.), inherited verbatim by every student project's `CLAUDE.md` in Phase 3. The sample's own `CLAUDE.md` is slim and project-specific (what the sample order-management project is, its document map, its entities).
 
 **Why:** without this split, students who generated a `CLAUDE.md` either (a) copied the sample's domain by accident, or (b) skipped the conventions. The split forces each project's CLAUDE.md to inline patterns + describe its own domain.
 
 ### Students stay in Claude Code
 
-Once the lesson begins, students never leave Claude Code except for one round trip to Visual Studio for F5. All SQL — DDL, SPs, seed data, verification — runs through the MSSQL MCP server.
+Once the lesson begins, students never leave Claude Code except for one round trip to Visual Studio for F5. All SQL (DDL, SPs, seed data, verification) runs through the MSSQL MCP server.
 
 **Why:** context-switching between SSMS, the terminal, and Claude Code burns time and breaks the flow. Keeping Claude as the operator also lets it observe errors and self-correct without students copy-pasting between tools.
 
@@ -38,21 +38,21 @@ DDL uses `INT NOT NULL PRIMARY KEY` (no `IDENTITY`). The entity class owns `stat
 
 ### Entry flow: login + per-role homes, not flat menu
 
-Step 5.5 has Claude inspect the project's actors (from the UC diagram) and design an entry flow appropriate to the domain — login + per-role home panels for multi-actor projects, flat menu otherwise. This happens before the first CRUD panel, so panels wire under the correct role's home.
+Step 5.5 has Claude inspect the project's actors (from the UC diagram) and design an entry flow appropriate to the domain: login + per-role home panels for multi-actor projects, flat menu otherwise. This happens before the first CRUD panel, so panels wire under the correct role's home.
 
-**Why:** the sample project doesn't have authentication, but most student projects do (and want it to feel like a real first run). Deferring this to "later" produced apps that opened to a flat list of buttons regardless of the user's role — not what any group wanted.
+**Why:** the sample project doesn't have authentication, but most student projects do (and want it to feel like a real first run). Deferring this to "later" produced apps that opened to a flat list of buttons regardless of the user's role, not what any group wanted.
 
-Per `PATTERNS.md`, Login is still not a UC — it's an NFR precondition. `LoginPanel` is a technical artifact, not a use case.
+Per `PATTERNS.md`, Login is still not a UC; it's an NFR precondition. `LoginPanel` is a technical artifact, not a use case.
 
 ### RTL layout as a PATTERNS.md rule
 
 Every `Form` and `UserControl` with Hebrew text sets `RightToLeft=Yes` and `RightToLeftLayout=true`. Documented in PATTERNS.md so it's generated into panels from the start.
 
-**Why:** retrofitting RTL onto LTR-built panels is painful — labels overlap, alignment breaks, the designer fights you. Setting it on creation is a one-property change; setting it after is a redesign.
+**Why:** retrofitting RTL onto LTR-built panels is painful: labels overlap, alignment breaks, the designer fights you. Setting it on creation is a one-property change; setting it after is a redesign.
 
 ### CA1416 suppression in csproj
 
-The .NET 8 platform-compat analyzer flags every WinForms call (`MessageBox.Show`, `DataGridView.Rows`, `Control.Dock`, etc.) as "only supported on Windows 6.1+". For a project that targets `net8.0-windows`, this is noise — WinForms only runs on Windows. The sample's csproj includes `<NoWarn>CA1416</NoWarn>` so students don't see ~100 warnings per build.
+The .NET 8 platform-compat analyzer flags every WinForms call (`MessageBox.Show`, `DataGridView.Rows`, `Control.Dock`, etc.) as "only supported on Windows 6.1+". For a project that targets `net8.0-windows`, this is noise: WinForms only runs on Windows. The sample's csproj includes `<NoWarn>CA1416</NoWarn>` so students don't see ~100 warnings per build.
 
 ### Phase 4.5 seed data is its own phase
 
@@ -83,7 +83,7 @@ WinForms is dated, the designer is fragile on newer .NET versions, and the panel
 
 Tradeoffs to think through before committing:
 - XAML adds a layer for students new to .NET UI; need to compare cognitive load against WinForms' Designer quirks.
-- The sample project would need a full rewrite — entity pattern is portable, panel pattern is not.
+- The sample project would need a full rewrite: entity pattern is portable, panel pattern is not.
 - MVVM is the WPF idiom; entity-owns-its-DB-methods conflicts with strict MVVM. Need to decide whether to relax the "no service layer" rule.
 
 ### Integrate Figma MCP for UI design
@@ -91,7 +91,7 @@ Tradeoffs to think through before committing:
 [Figma's MCP server](https://www.figma.com/blog/introducing-figmas-dev-mode-mcp-server/) lets Claude read Figma designs directly. For groups that produce wireframes in Figma (instead of inline in the UC diagram modal), Claude could generate panel layouts from the actual design rather than guessing from text descriptions.
 
 Tradeoffs:
-- Adds a tool to the student-facing stack — more setup, more failure modes.
+- Adds a tool to the student-facing stack: more setup, more failure modes.
 - Conflicts with the current "wireframes live in the UC diagram modal" convention. PATTERNS.md would need a "or Figma" alternative.
 - Worth piloting with one group before rolling out.
 
@@ -100,6 +100,6 @@ Tradeoffs:
 A Blazor (Server or WASM) or ASP.NET Core MVC version of the project would be more relevant for groups whose target domain is web (most of them). It would also remove the WinForms-runtime install hurdle students hit in Phase 5.
 
 Tradeoffs to think through:
-- The single-window panel navigation pattern doesn't translate to web routing — students would have to learn URL-driven navigation.
+- The single-window panel navigation pattern doesn't translate to web routing; students would have to learn URL-driven navigation.
 - The all-in-memory `Program.*` lists pattern doesn't survive multi-request stateless web servers; would need to either (a) load lists per request (kills the pattern's purpose) or (b) accept that the teaching benefits change.
 - Could co-exist: keep WinForms as the default, offer Blazor as an alternative for groups whose domain demands it.

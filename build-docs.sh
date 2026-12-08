@@ -2,7 +2,7 @@
 # Regenerate the distributable student handouts from their markdown sources.
 # Run from the repo root after editing any of the source .md files.
 #
-# Output: self-contained single-file HTML in dist/ — no external assets, no
+# Output: self-contained single-file HTML in dist/: no external assets, no
 # fonts to download, works offline, opens in any browser, and prints to PDF
 # cleanly (Ctrl+P -> Save as PDF) if a paper copy is wanted.
 #

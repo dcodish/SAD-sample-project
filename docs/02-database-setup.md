@@ -8,7 +8,7 @@
 כבר נוצר ב-Azure (ראו [`PREREQS.md`](../PREREQS.md) חלק C).
 
 > **בסיס הנתונים עצמו כבר קיים.** ב-Azure יוצרים אותו דרך הפורטל, לא דרך סקריפט.
-> לכן הסקריפט `create_database.sql` **לא** מכיל `CREATE DATABASE` ולא `USE` —
+> לכן הסקריפט `create_database.sql` **לא** מכיל `CREATE DATABASE` ולא `USE`.
 > הוא רק יוצר את הטבלאות והנתונים בתוך בסיס הנתונים שאליו התחברתם.
 > Azure SQL אינו תומך בפקודת `USE`: כל חיבור מתבצע ישירות לבסיס נתונים אחד.
 
@@ -19,7 +19,7 @@
 אם הגדרתם את ה-MCP (ראו [`MCP_SETUP.md`](../MCP_SETUP.md)), פשוט בקשו מ-Claude:
 
 > הרץ את `scripts/create_database.sql` מול בסיס הנתונים דרך ה-mssql MCP.
-> שים לב ש-`GO` הוא מפריד של SSMS ולא פקודת T-SQL — פצל את הקובץ לפי `GO`
+> שים לב ש-`GO` הוא מפריד של SSMS ולא פקודת T-SQL. פצל את הקובץ לפי `GO`
 > ושלח כל בלוק בקריאת execute_sql נפרדת.
 
 ### אפשרות ב׳: דרך SSMS
@@ -39,7 +39,7 @@
 ### ב-SSMS
 1. בצד שמאל, פתחו את **Databases > בסיס הנתונים שלכם > Tables**
 2. ודאו שקיימות שבע טבלאות:
-   - `dbo.Titles` — טבלת עזר (reference) לתפקידים
+   - `dbo.Titles`: טבלת עזר (reference) לתפקידים
    - `dbo.Workers`
    - `dbo.Orders`
    - `dbo.DeliveryOrders`
@@ -49,8 +49,8 @@
 3. פתחו את **Programmability > Stored Procedures** וודאו שקיימים:
    - `dbo.Get_all_Titles`
    - `dbo.Get_all_Workers`
-   - `dbo.Get_all_Orders` — שאילתה בסיסית
-   - `dbo.Get_all_Orders_Full` — עם LEFT JOIN לטבלאות הירושה
+   - `dbo.Get_all_Orders`: שאילתה בסיסית
+   - `dbo.Get_all_Orders_Full`: עם LEFT JOIN לטבלאות הירושה
    - `dbo.Get_all_Products`
    - `dbo.Get_all_OrderItems`
    - `dbo.SP_add_worker`
@@ -74,14 +74,14 @@
 
 ## 3. מבנה בסיס הנתונים
 
-### טבלת Titles (תפקידים — טבלת עזר / Reference Table)
+### טבלת Titles (תפקידים, טבלת עזר / Reference Table)
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | titleId | INT | מזהה תפקיד (Primary Key) |
 | titleName | NVARCHAR(50) | שם התפקיד |
 
-> **טבלת עזר (Reference Table)** — טבלה שמכילה את רשימת הערכים האפשריים לצורך התייחסות בלבד.
-> הטבלה **לא נטענת** לזיכרון — התפקידים מוגדרים כ-enum ב-C#.
+> **טבלת עזר (Reference Table)**: טבלה שמכילה את רשימת הערכים האפשריים לצורך התייחסות בלבד.
+> הטבלה **לא נטענת** לזיכרון: התפקידים מוגדרים כ-enum ב-C#.
 
 ### טבלת Workers (עובדים)
 | שדה | סוג | תיאור |
@@ -90,7 +90,7 @@
 | workerName | NVARCHAR(20) | שם העובד |
 | workerTitle | NVARCHAR(50) | תפקיד העובד (טקסט, למשל "מנהל משמרת") |
 
-### טבלת Orders (הזמנות) — טבלת אב
+### טבלת Orders (הזמנות): טבלת אב
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key) |
@@ -98,14 +98,14 @@
 | orderDate | DATE | תאריך ההזמנה |
 | orderTotalPrice | INT | סכום כולל |
 
-### טבלת DeliveryOrders (הזמנות משלוח) — ירושה מ-Orders
+### טבלת DeliveryOrders (הזמנות משלוח): ירושה מ-Orders
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key + Foreign Key → Orders) |
 | deliveryAddress | VARCHAR(100) | כתובת למשלוח |
 | deliveryDate | DATE | תאריך משלוח |
 
-### טבלת PickupOrders (הזמנות איסוף) — ירושה מ-Orders
+### טבלת PickupOrders (הזמנות איסוף): ירושה מ-Orders
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key + Foreign Key → Orders) |
@@ -120,7 +120,7 @@
 | price | FLOAT | מחיר |
 | category | NVARCHAR(30) | קטגוריה |
 
-### טבלת OrderItems (פריטי הזמנה) — Association Class
+### טבלת OrderItems (פריטי הזמנה): Association Class
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key + Foreign Key → Orders) |
@@ -131,11 +131,11 @@
 > **מפתח ראשי מורכב (Composite PK):** טבלת OrderItems משתמשת בשילוב של `orderId` + `productId` כמפתח ראשי.
 
 ### קשרים
-- **Workers ↔ Orders:** קשר One-to-Many — לעובד אחד יכולות להיות הזמנות רבות
+- **Workers ↔ Orders:** קשר One-to-Many: לעובד אחד יכולות להיות הזמנות רבות
   - Foreign Key: `Orders.workerId` → `Workers.workerId`
-- **Orders ↔ DeliveryOrders:** ירושה (Table-per-Subclass) — הזמנת משלוח מרחיבה הזמנה
+- **Orders ↔ DeliveryOrders:** ירושה (Table-per-Subclass): הזמנת משלוח מרחיבה הזמנה
   - Foreign Key: `DeliveryOrders.orderId` → `Orders.orderId`
-- **Orders ↔ PickupOrders:** ירושה (Table-per-Subclass) — הזמנת איסוף מרחיבה הזמנה
+- **Orders ↔ PickupOrders:** ירושה (Table-per-Subclass): הזמנת איסוף מרחיבה הזמנה
   - Foreign Key: `PickupOrders.orderId` → `Orders.orderId`
 - **Orders ↔ Products:** קשר Many-to-Many דרך טבלת OrderItems
   - Foreign Key: `OrderItems.orderId` → `Orders.orderId`
@@ -143,7 +143,7 @@
 
 ## 4. עדכון Connection String בפרויקט
 
-הפרויקט מגיע עם שלוש אפשרויות חיבור בקובץ `SQL_CON.cs` — אחת פעילה ושתיים בהערה:
+הפרויקט מגיע עם שלוש אפשרויות חיבור בקובץ `SQL_CON.cs`, אחת פעילה ושתיים בהערה:
 
 ```csharp
 // אפשרות 1 (ברירת מחדל) - SQL Server מקומי

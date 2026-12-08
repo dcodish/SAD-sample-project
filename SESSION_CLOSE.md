@@ -1,4 +1,4 @@
-# Session Close-Out — 2026-05-16
+# Session Close-Out: 2026-05-16
 
 State of the SAD lesson rollout at the close of this design session. Read this when picking up next time to remember where things stand.
 
@@ -9,16 +9,16 @@ State of the SAD lesson rollout at the close of this design session. Read this w
 ### In the sample repo (`github.com/dcodish/SAD-sample-project`)
 
 **Architecture conventions:**
-- `PATTERNS.md` — entity pattern, in-memory lists, SP-only DB, panel navigation, language conventions, RTL rule, primary key strategy, decisions
-- `CLAUDE.md` (sample-specific) — what this sample is, doc map, sample's entities/load order
-- `ROADMAP.md` — design rationale + future considerations (WPF, Figma MCP, web version)
+- `PATTERNS.md`: entity pattern, in-memory lists, SP-only DB, panel navigation, language conventions, RTL rule, primary key strategy, decisions
+- `CLAUDE.md` (sample-specific): what this sample is, doc map, sample's entities/load order
+- `ROADMAP.md`: design rationale + future considerations (WPF, Figma MCP, web version)
 
 **Lesson materials:**
-- `PREREQS.md` + `PREREQS.docx` — pre-class install guide (7 tools)
-- `LESSON_STEPS.md` — full lesson plan, Phases 1–10 (in-class 1–7, homework 8–10)
-- `PROMPTS_CHEATSHEET.md` + `PROMPTS_CHEATSHEET.docx` — copy-paste prompts
-- `SLIDE_DECK.md` + `SLIDE_DECK.pptx` + `SLIDE_DECK.docx` — 24-slide deck for in-class delivery
-- `MCP_SETUP.md` — MSSQL MCP server troubleshooting reference
+- `PREREQS.md` + `PREREQS.docx`: pre-class install guide (7 tools)
+- `LESSON_STEPS.md`: full lesson plan, Phases 1–10 (in-class 1–7, homework 8–10)
+- `PROMPTS_CHEATSHEET.md` + `PROMPTS_CHEATSHEET.docx`: copy-paste prompts
+- `SLIDE_DECK.md` + `SLIDE_DECK.pptx` + `SLIDE_DECK.docx`: 24-slide deck for in-class delivery
+- `MCP_SETUP.md`: MSSQL MCP server troubleshooting reference
 
 **Sample code:**
 - `example_project/` C# WinForms reference implementation (unchanged from before this session except `NoWarn=CA1416` added to csproj)
@@ -35,7 +35,7 @@ Folder contains: `CLAUDE.md`, `docs/`, `scripts/`, `SharonaPilates/`, `SharonaPi
 
 1. **`example_project/SQL_CON.cs` is uncommitted in the sample repo.** Pre-existed this session. Decided to leave alone. Run `git diff example_project/SQL_CON.cs` if you want to see what's there before next session.
 
-2. **Slide deck visual styling is pandoc default** (plain, ugly). Open `SLIDE_DECK.pptx` in PowerPoint and apply a Design template — content reflows into branded slides in ~30 seconds. If you want a permanent BGU/IEM theme baked in, drop a reference `.pptx` next to the source and tell me to use it as `--reference-doc`.
+2. **Slide deck visual styling is pandoc default** (plain, ugly). Open `SLIDE_DECK.pptx` in PowerPoint and apply a Design template; content reflows into branded slides in ~30 seconds. If you want a permanent BGU/IEM theme baked in, drop a reference `.pptx` next to the source and tell me to use it as `--reference-doc`.
 
 3. **No `.gitignore` for the sample repo's generated docx/pptx.** They are currently tracked. If you ever regenerate and don't want a noisy diff, either add them to `.gitignore` (and rely on a separate distribution path) or commit the regenerated versions normally.
 
@@ -55,7 +55,7 @@ In rough priority order:
 
 3. **Apply a Design template to `SLIDE_DECK.pptx`** so it doesn't look pandoc-default in front of students. ~30 seconds in PowerPoint.
 
-4. **Decide on Azure for Students rollout.** Are you recommending the BGU central server or Azure to your groups? If Azure, point at `PREREQS` part גˈ track אˈ — the database choice is made at setup time, not migrated later. If both, students choose per group.
+4. **Decide on Azure for Students rollout.** Are you recommending the BGU central server or Azure to your groups? If Azure, point at `PREREQS` part גˈ track אˈ: the database choice is made at setup time, not migrated later. If both, students choose per group.
 
 5. **Decide whether to share the `PROMPTS_CHEATSHEET.docx` URL or the `.md` version** with students. The `.md` lives on GitHub (clickable, link previews work); the `.docx` lives locally (must be emailed/uploaded). Most students prefer the `.docx`; some prefer the GitHub link. Pick one canonical reference.
 

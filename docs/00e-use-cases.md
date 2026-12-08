@@ -1,18 +1,18 @@
-# Use Case Specifications — Order Management System
+# Use Case Specifications: Order Management System
 
 **Phase:** Analysis (Phase A)  
 **Version:** 2.1 | **Date:** May 2026  
-**Course:** Software Analysis and Design — Ben-Gurion University
+**Course:** Software Analysis and Design, Ben-Gurion University
 
 > **Purpose of this document:**  
 > This file is the primary analytical input for the development phase. It maps each functional requirement to a Use Case and provides detailed VP18-style specifications for 5 representative UCs. An AI coding agent given any single UC specification below has sufficient information to generate the corresponding panel, entity method, and stored procedure without additional clarification.
 
 > **How to read the specs:**  
-> Each detailed UC has two layers. The formal spec (preconditions, flow of events, extensions) is written at the **analysis level** — behavioral and technology-neutral. A clearly marked **Implementation Notes** section below each spec maps the behavioral steps to specific classes, methods, and stored procedures. This separation reflects the order of thinking: understand *what* the system must do before deciding *how* to build it.
+> Each detailed UC has two layers. The formal spec (preconditions, flow of events, extensions) is written at the **analysis level**: behavioral and technology-neutral. A clearly marked **Implementation Notes** section below each spec maps the behavioral steps to specific classes, methods, and stored procedures. This separation reflects the order of thinking: understand *what* the system must do before deciding *how* to build it.
 
 ---
 
-## 0. Authentication — Non-Functional Requirement
+## 0. Authentication: Non-Functional Requirement
 
 **Login/Logout are NOT use cases in this system.**
 
@@ -29,9 +29,9 @@ Authentication is a cross-cutting non-functional requirement (security). The `Lo
 
 | Actor | Type | Role in the System |
 |---|---|---|
-| **Worker** | Human — Primary (left) | Views assigned orders and order details. Can mark orders as completed. |
-| **Shift Manager** | Human — Primary (right) | Extends Worker via actor generalization. Additionally creates orders and manages workers and the product catalog. |
-| **System Admin** | Human — Secondary (right) | Manages lookup master data: worker titles. |
+| **Worker** | Human, Primary (left) | Views assigned orders and order details. Can mark orders as completed. |
+| **Shift Manager** | Human, Primary (right) | Extends Worker via actor generalization. Additionally creates orders and manages workers and the product catalog. |
+| **System Admin** | Human, Secondary (right) | Manages lookup master data: worker titles. |
 
 **Actor Generalization:** Shift Manager IS-A Worker. Shift Manager inherits all Worker use cases and adds management-specific ones.
 
@@ -41,17 +41,17 @@ Authentication is a cross-cutting non-functional requirement (security). The `Lo
 
 | UC ID | Diagram ID | Name | Primary Actor | Status | Detailed Spec |
 |---|---|---|---|---|---|
-| UC-01 | uc-view-orders | View My Orders | Worker | ✅ Implemented | — |
+| UC-01 | uc-view-orders | View My Orders | Worker | ✅ Implemented | none |
 | UC-02 | uc-view-details | View Order Details | Worker | ✅ Implemented | ✅ §5.3 |
 | UC-03 | uc-mark-complete | Mark Order as Completed | Worker | ✅ Implemented | ✅ §5.1 |
 | UC-04 | uc-create-delivery | Create Delivery Order | Shift Manager | ✅ Implemented | ✅ §5.2 |
-| UC-05 | uc-create-pickup | Create Pickup Order | Shift Manager | ✅ Implemented | — |
-| UC-06 | uc-add-worker | Add New Worker | Shift Manager | ✅ Implemented | — |
+| UC-05 | uc-create-pickup | Create Pickup Order | Shift Manager | ✅ Implemented | none |
+| UC-06 | uc-add-worker | Add New Worker | Shift Manager | ✅ Implemented | none |
 | UC-07 | uc-update-worker | Update Worker Details | Shift Manager | ✅ Implemented | ✅ §5.4 (CRUD #1) |
-| UC-08 | uc-delete-worker | Delete Worker | Shift Manager | ✅ Implemented | — |
-| UC-09 | uc-find-worker | Find Worker by ID | Shift Manager | ✅ Implemented | — (include target) |
+| UC-08 | uc-delete-worker | Delete Worker | Shift Manager | ✅ Implemented | none |
+| UC-09 | uc-find-worker | Find Worker by ID | Shift Manager | ✅ Implemented | none (include target) |
 | UC-10 | uc-manage-product | Manage Product Catalog | Shift Manager | 🔮 Future | ✅ §5.5 (CRUD #2) |
-| UC-11 | uc-manage-titles | Manage Worker Titles | System Admin | 🔮 Future | — |
+| UC-11 | uc-manage-titles | Manage Worker Titles | System Admin | 🔮 Future | none |
 
 ---
 
@@ -61,8 +61,8 @@ See [order_management_use_case_diagram.html](../order_management_use_case_diagra
 
 The diagram is split into two tabs because the total UC count (11) exceeds 8:
 
-- **Tab 1 — Orders:** Worker, Shift Manager
-- **Tab 2 — Worker & Catalog Management:** Shift Manager, System Admin
+- **Tab 1 (Orders):** Worker, Shift Manager
+- **Tab 2 (Worker & Catalog Management):** Shift Manager, System Admin
 
 ---
 
@@ -82,13 +82,13 @@ Shift Manager IS-A Worker. Arrow direction: child to parent (hollow triangle at 
 - UC-07: Update Worker Details
 - UC-08: Delete Worker
 
-**Justification:** Both Update and Delete require the Shift Manager to first locate the worker by ID. This sub-behavior is *mandatory* (always executes) and *shared* by exactly two base UCs. UC-09 has no direct actor association — it is a sub-behavior only.
+**Justification:** Both Update and Delete require the Shift Manager to first locate the worker by ID. This sub-behavior is *mandatory* (always executes) and *shared* by exactly two base UCs. UC-09 has no direct actor association: it is a sub-behavior only.
 
 ### 4.3 «extend»
 
 **UC-03: Mark Order as Completed** `«extend»`s UC-02: View Order Details.
 
-**Justification:** The base UC (View Order Details) runs correctly and completely without this extension. The extension is conditional — it occurs only when the assigned worker *decides* to mark the order complete while viewing it, and only when the order status is "Open". The base UC does not depend on this action.
+**Justification:** The base UC (View Order Details) runs correctly and completely without this extension. The extension is conditional: it occurs only when the assigned worker *decides* to mark the order complete while viewing it, and only when the order status is "Open". The base UC does not depend on this action.
 
 ---
 
@@ -98,7 +98,7 @@ The five UCs below follow the Visual Paradigm 18 specification format as taught 
 
 ---
 
-### 5.1 UC-03 — Mark Order as Completed
+### 5.1 UC-03: Mark Order as Completed
 
 | Field | Value |
 |---|---|
@@ -106,11 +106,11 @@ The five UCs below follow the Visual Paradigm 18 specification format as taught 
 | **Diagram ID** | uc-mark-complete |
 | **Name** | Mark Order as Completed |
 | **Primary Actor** | Worker |
-| **Secondary Actors** | — |
+| **Secondary Actors** | none |
 | **Status** | ✅ Implemented |
 | **Linked USs** | US-31 |
 | **Relationship** | «extend» of UC-02 (View Order Details) |
-| **Raised by** | דן מזרחי (עובד שטח) — ראיון 2; רינת לוי (מנהלת משמרת) — ראיון 1 |
+| **Raised by** | דן מזרחי (עובד שטח), ראיון 2; רינת לוי (מנהלת משמרת), ראיון 1 |
 
 **Description:** While viewing an open order, the worker marks it as completed. The extension fires only when the order status is "Open" and the worker actively chooses to mark it.
 
@@ -126,7 +126,7 @@ The five UCs below follow the Visual Paradigm 18 specification format as taught 
 **Postconditions (failure / abort):**
 - The order's status remains "Open". The system displays an error message.
 
-**Main Success Scenario — Flow of Events:**
+**Main Success Scenario (Flow of Events):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -152,18 +152,18 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-> **Implementation Notes** *(Design phase — not part of the UC spec)*
+> **Implementation Notes** *(Design phase, not part of the UC spec)*
 >
 > | Behavioral step | Implementation |
 > |---|---|
 > | Order details screen | `OrderDetailsPanel` |
-> | Change status in memory (step 2) | `Program.orders` list — set `order.Status = "Completed"` |
+> | Change status in memory (step 2) | `Program.orders` list: set `order.Status = "Completed"` |
 > | Persist to permanent storage (step 3) | `SP_UpdateOrderStatus(orderId, status)` |
 > | Revert on failure (ext. 3a) | Reset `order.Status = "Open"` on the in-memory object |
 
 ---
 
-### 5.2 UC-04 — Create Delivery Order
+### 5.2 UC-04: Create Delivery Order
 
 | Field | Value |
 |---|---|
@@ -171,10 +171,10 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 | **Diagram ID** | uc-create-delivery |
 | **Name** | Create Delivery Order |
 | **Primary Actor** | Shift Manager |
-| **Secondary Actors** | — |
+| **Secondary Actors** | none |
 | **Status** | ✅ Implemented |
 | **Linked USs** | US-19 |
-| **Raised by** | רינת לוי (מנהלת משמרת) — ראיון 1 |
+| **Raised by** | רינת לוי (מנהלת משמרת), ראיון 1 |
 
 **Description:** A shift manager creates a new delivery order, assigning it to a worker and specifying delivery address, date, and total price.
 
@@ -190,7 +190,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 **Postconditions (failure / abort):**
 - No order is created. No data is modified.
 
-**Main Success Scenario — Flow of Events:**
+**Main Success Scenario (Flow of Events):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -219,7 +219,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-> **Implementation Notes** *(Design phase — not part of the UC spec)*
+> **Implementation Notes** *(Design phase, not part of the UC spec)*
 >
 > | Behavioral step | Implementation |
 > |---|---|
@@ -232,7 +232,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-### 5.3 UC-02 — View Order Details
+### 5.3 UC-02: View Order Details
 
 | Field | Value |
 |---|---|
@@ -240,11 +240,11 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 | **Diagram ID** | uc-view-details |
 | **Name** | View Order Details |
 | **Primary Actor** | Worker |
-| **Secondary Actors** | — |
+| **Secondary Actors** | none |
 | **Status** | ✅ Implemented |
 | **Linked USs** | US-22 |
 | **Extension point** | UC-03 (Mark Order as Completed) may extend this UC |
-| **Raised by** | דן מזרחי (עובד שטח) — ראיון 2 |
+| **Raised by** | דן מזרחי (עובד שטח), ראיון 2 |
 
 **Description:** A worker selects an order from their assigned-orders list and views its full details: type-specific fields and an itemized product table.
 
@@ -256,7 +256,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 - No data is modified.
 - The order details screen is displayed with full order and item data.
 
-**Main Success Scenario — Flow of Events:**
+**Main Success Scenario (Flow of Events):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -286,7 +286,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-> **Implementation Notes** *(Design phase — not part of the UC spec)*
+> **Implementation Notes** *(Design phase, not part of the UC spec)*
 >
 > | Behavioral step | Implementation |
 > |---|---|
@@ -299,7 +299,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-### 5.4 UC-07 — Update Worker Details *(CRUD UC #1)*
+### 5.4 UC-07: Update Worker Details *(CRUD UC #1)*
 
 | Field | Value |
 |---|---|
@@ -307,11 +307,11 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 | **Diagram ID** | uc-update-worker |
 | **Name** | Update Worker Details |
 | **Primary Actor** | Shift Manager |
-| **Secondary Actors** | — |
+| **Secondary Actors** | none |
 | **Status** | ✅ Implemented |
 | **Linked USs** | US-10, US-11 |
 | **Includes** | UC-09: Find Worker by ID |
-| **Raised by** | רינת לוי (מנהלת משמרת) — ראיון 1 |
+| **Raised by** | רינת לוי (מנהלת משמרת), ראיון 1 |
 
 **Description:** A shift manager locates a worker by ID (via `«include»` UC-09) and updates their name and/or title.
 
@@ -327,7 +327,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 **Postconditions (failure / abort):**
 - Neither the stored data nor the system's in-session state is modified.
 
-**Main Success Scenario — Flow of Events:**
+**Main Success Scenario (Flow of Events):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -368,20 +368,20 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-> **Implementation Notes** *(Design phase — not part of the UC spec)*
+> **Implementation Notes** *(Design phase, not part of the UC spec)*
 >
 > | Behavioral step | Implementation |
 > |---|---|
 > | Management dashboard (steps 1, 11) | `CRUDPanel` |
 > | Worker search screen (step 2) | `UpdateDeletePanel` |
-> | Find worker (step 4) | `Worker.Seek(id)` — searches `Program.workers` |
+> | Find worker (step 4) | `Worker.Seek(id)`, which searches `Program.workers` |
 > | Persist changes (step 9) | `worker.updateWorker(newName, newTitle)` → `SP_update_worker` |
 > | Reflect in system (step 10) | Update `name` and `title` on the in-memory `Worker` object in `Program.workers` |
 > | Title dropdown values | `TitleHelper.GetTitles()` (from `Title` enum) |
 
 ---
 
-### 5.5 UC-10 — Manage Product Catalog *(CRUD UC #2)*
+### 5.5 UC-10: Manage Product Catalog *(CRUD UC #2)*
 
 | Field | Value |
 |---|---|
@@ -389,10 +389,10 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 | **Diagram ID** | uc-manage-product |
 | **Name** | Manage Product Catalog |
 | **Primary Actor** | Shift Manager |
-| **Secondary Actors** | — |
+| **Secondary Actors** | none |
 | **Status** | 🔮 Future (structure exists; UI panels not yet implemented) |
 | **Linked USs** | US-37, US-38, US-39, US-40, US-41 |
-| **Raised by** | רינת לוי (מנהלת משמרת) — ראיון 1; עמי בן-דוד (מנכ"ל) — ראיון 3 |
+| **Raised by** | רינת לוי (מנהלת משמרת), ראיון 1; עמי בן-דוד (מנכ"ל), ראיון 3 |
 
 **Description:** A shift manager performs create, update, or delete operations on products in the catalog. Deletion is blocked when the product is referenced by existing order items.
 
@@ -403,19 +403,19 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 - The authenticated user has the Shift Manager role.
 - The product to act on has been identified.
 
-**Postconditions (Create — success):**
+**Postconditions (Create, success):**
 - A new product is persisted to permanent storage.
 - The new product is immediately available in the system.
 
-**Postconditions (Update — success):**
+**Postconditions (Update, success):**
 - The product's updated data is persisted to permanent storage.
 - The change is immediately reflected in the system.
 
-**Postconditions (Delete — success):**
+**Postconditions (Delete, success):**
 - The product is removed from permanent storage.
 - The product is no longer available in the system.
 
-**Main Success Scenario — Create Product:**
+**Main Success Scenario (Create Product):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -428,7 +428,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 | 7 | **System** | Makes the product immediately available in the system. |
 | 8 | **System** | Returns to the product catalog screen. |
 
-**Alternative Scenario — Delete Product:**
+**Alternative Scenario (Delete Product):**
 
 | # | Actor / System | Action |
 |---|---|---|
@@ -464,7 +464,7 @@ This UC extends UC-02 at extension point `EP-1`. The condition is:
 
 ---
 
-> **Implementation Notes** *(Design phase — not part of the UC spec)*
+> **Implementation Notes** *(Design phase, not part of the UC spec)*
 >
 > | Behavioral step | Implementation |
 > |---|---|

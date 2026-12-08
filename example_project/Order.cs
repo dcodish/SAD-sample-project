@@ -8,7 +8,7 @@ namespace Example_Project
     {
         // =====================================================================
         // שדות
-        // protected — כדי שמחלקות הבן (DeliveryOrder, PickupOrder) יוכלו לגשת
+        // protected, כדי שמחלקות הבן (DeliveryOrder, PickupOrder) יוכלו לגשת
         // =====================================================================
         private Worker worker;
         protected int orderId;
@@ -43,7 +43,7 @@ namespace Example_Project
         public void setWorker(Worker w) { this.worker = w; }
 
         // =====================================================================
-        // ניהול רשימת פריטים (OrderItems) — קשר Many-to-Many עם Product
+        // ניהול רשימת פריטים (OrderItems): קשר Many-to-Many עם Product
         // =====================================================================
         public void addOrderItem(OrderItem item)
         {
@@ -62,7 +62,7 @@ namespace Example_Project
 
         // =====================================================================
         // פעולות מול בסיס הנתונים
-        // virtual — כדי שמחלקות הבן יוכלו לדרוס (override)
+        // virtual, כדי שמחלקות הבן יוכלו לדרוס (override)
         // =====================================================================
         public virtual void createOrder()
         {
@@ -77,10 +77,10 @@ namespace Example_Project
         }
 
         // =====================================================================
-        // מתודות סטטיות — טעינה וחיפוש
+        // מתודות סטטיות: טעינה וחיפוש
         // =====================================================================
 
-        //טעינת כל ההזמנות מבסיס הנתונים — כולל ירושה (DeliveryOrder, PickupOrder)
+        //טעינת כל ההזמנות מבסיס הנתונים, כולל ירושה (DeliveryOrder, PickupOrder)
         public static void initOrders()
         {
             SqlCommand cmd = new SqlCommand();

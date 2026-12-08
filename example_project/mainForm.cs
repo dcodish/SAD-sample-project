@@ -10,12 +10,12 @@ using System.Windows.Forms;
 namespace Example_Project
 {
     /// <summary>
-    /// הטופס הראשי — חלון יחיד שמחליף תוכן בתוכו.
+    /// הטופס הראשי: חלון יחיד שמחליף תוכן בתוכו.
     /// כל המסכים במערכת הם UserControl שנטענים לתוך panelMain.
     /// </summary>
     public partial class mainForm : Form
     {
-        //הפניה סטטית לטופס הראשי — כדי שכל מסך יוכל לנווט
+        //הפניה סטטית לטופס הראשי, כדי שכל מסך יוכל לנווט
         private static mainForm instance;
 
         public mainForm()

@@ -1,9 +1,9 @@
 -- ============================================================
--- SAD_0 — סקריפט יצירת בסיס הנתונים לפרויקט הדוגמה
+-- SAD_0: סקריפט יצירת בסיס הנתונים לפרויקט הדוגמה
 -- ============================================================
 --
 -- הקורס עובד מול Azure SQL Database (ראו PREREQS.md חלק C).
--- ב-Azure בסיס הנתונים כבר קיים — נוצר דרך הפורטל — ולכן אין כאן
+-- ב-Azure בסיס הנתונים כבר קיים (נוצר דרך הפורטל), ולכן אין כאן
 -- CREATE DATABASE ואין USE:
 --
 --   * Azure SQL אינו תומך בפקודת USE. כל חיבור מתבצע ישירות
@@ -11,8 +11,8 @@
 --   * CREATE DATABASE ב-Azure מתבצע דרך הפורטל, לא מתוך סקריפט.
 --
 -- איך להריץ:
---   * ב-SSMS  — התחברו לבסיס הנתונים של הקבוצה שלכם ב-Azure והריצו את הקובץ.
---   * דרך Claude Code (MCP) — בקשו מ-Claude להריץ את הקובץ. שימו לב:
+--   * ב-SSMS: התחברו לבסיס הנתונים של הקבוצה שלכם ב-Azure והריצו את הקובץ.
+--   * דרך Claude Code (MCP): בקשו מ-Claude להריץ את הקובץ. שימו לב:
 --     ה-MCP אינו מכיר את המפריד GO (הוא פקודה של SSMS, לא של T-SQL),
 --     ולכן Claude צריך לפצל את הקובץ לפי GO ולשלוח כל בלוק בנפרד.
 --
@@ -159,7 +159,7 @@ CREATE TABLE Products (
 );
 GO
 
--- טבלת קישור (Association Class) — פריטי הזמנה
+-- טבלת קישור (Association Class): פריטי הזמנה
 -- מייצגת קשר Many-to-Many בין Orders ל-Products
 -- המפתח הראשי מורכב משני Foreign Keys
 CREATE TABLE OrderItems (
@@ -205,10 +205,10 @@ GO
 
 -- Sample data
 
--- Lookup values — תפקידים
+-- Lookup values: תפקידים
 GO
 
--- Workers — workerTitle נשמר כטקסט (תואם את ערכי ה-Enum ב-C#)
+-- Workers: workerTitle נשמר כטקסט (תואם את ערכי ה-Enum ב-C#)
 INSERT INTO Workers VALUES ('1111', N'admin', N'מנהל משמרת');
 INSERT INTO Workers VALUES ('123', N'shelly', N'מנהל משמרת');
 INSERT INTO Workers VALUES ('345', N'liel', N'ראש צוות');
@@ -235,7 +235,7 @@ INSERT INTO Products VALUES (3, N'מסך', 1200.00, N'אלקטרוניקה');
 INSERT INTO Products VALUES (4, N'כיסא משרדי', 450.00, N'ריהוט');
 GO
 
--- פריטי הזמנה (Association Class) — קשר Many-to-Many בין Orders ל-Products
+-- פריטי הזמנה (Association Class): קשר Many-to-Many בין Orders ל-Products
 -- הזמנה 1 מכילה מקלדת ועכבר
 INSERT INTO OrderItems VALUES (1, 1, 2, 150.00);   -- 2 מקלדות
 INSERT INTO OrderItems VALUES (1, 2, 1, 80.00);    -- 1 עכבר

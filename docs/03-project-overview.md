@@ -19,7 +19,7 @@
 
 ```
 Example_Project/
-├── Program.cs               ← נקודת ההתחלה — רשימות + initLists + Main
+├── Program.cs               ← נקודת ההתחלה: רשימות + initLists + Main
 ├── SQL_CON.cs               ← חיבור וביצוע שאילתות לבסיס הנתונים
 │
 │  מחלקות Entity (כל ישות מכילה: שדות, CRUD, טעינה, חיפוש)
@@ -73,15 +73,15 @@ public static List<Order> Orders;        // רשימת כל ההזמנות (כו
 public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמנות (מחלקת קישור)
 ```
 
-> **שימו לב:** אין רשימה של `Title` — התפקידים מוגדרים כ-enum ב-C# ולא נטענים מה-DB.
+> **שימו לב:** אין רשימה של `Title`, כי התפקידים מוגדרים כ-enum ב-C# ולא נטענים מה-DB.
 
-רשימות אלו הן `static` — כלומר נגישות מכל מקום בתוכנית דרך `Program.Workers`, `Program.Orders` וכו'.
+רשימות אלו הן `static`, כלומר נגישות מכל מקום בתוכנית דרך `Program.Workers`, `Program.Orders` וכו'.
 
 > **שימו לב:** הרשימות מוגדרות ב-`Program.cs`, אבל פעולות הטעינה (`initWorkers`, `initOrders`) והחיפוש (`seekWorker`) מוגדרות כפעולות סטטיות בתוך מחלקות ה-Entity עצמן (`Worker.cs`, `Order.cs`). תפקידים (Title) הם enum ולכן אינם נטענים מה-DB ואין להם רשימה ב-Program.cs.
 
 ## 4. המחלקות (Classes)
 
-### Worker — עובד
+### Worker: עובד
 
 **שדות:**
 | שדה | סוג | הרשאה | תיאור |
@@ -92,32 +92,32 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | orders | List\<Order\> | private | רשימת ההזמנות של העובד (קשר One-to-Many) |
 
 **בנאי:**
-- `Worker(string id, string name, Title title, bool is_new)` — אם `is_new = true`: שומר ב-DB ומוסיף לרשימה. אם `false`: מופע שנטען מה-DB.
+- `Worker(string id, string name, Title title, bool is_new)`: אם `is_new = true`: שומר ב-DB ומוסיף לרשימה. אם `false`: מופע שנטען מה-DB.
 
 **Getters & Setters:**
-- `getId()` — מחזיר `string` (תעודת זהות)
-- `getName()` — מחזיר `string` (שם העובד)
-- `getTitle()` — מחזיר `Title` (תפקיד)
-- `setName(string name)` — עדכון שם העובד
-- `setTitle(Title t)` — עדכון תפקיד
+- `getId()`: מחזיר `string` (תעודת זהות)
+- `getName()`: מחזיר `string` (שם העובד)
+- `getTitle()`: מחזיר `Title` (תפקיד)
+- `setName(string name)`: עדכון שם העובד
+- `setTitle(Title t)`: עדכון תפקיד
 
 **פעולות ניהול קשר (One-to-Many עם Order):**
-- `getOrders()` — מחזיר `List<Order>` (רשימת ההזמנות של העובד)
-- `addOrder(Order newOrder)` — הוספת הזמנה לרשימה + קריאה ל-`newOrder.setWorker(this)`
-- `removeOrder(Order oldOrder)` — הסרת הזמנה מהרשימה
+- `getOrders()`: מחזיר `List<Order>` (רשימת ההזמנות של העובד)
+- `addOrder(Order newOrder)`: הוספת הזמנה לרשימה + קריאה ל-`newOrder.setWorker(this)`
+- `removeOrder(Order oldOrder)`: הסרת הזמנה מהרשימה
 
 **פעולות CRUD (מול בסיס הנתונים):**
-- `createWorker()` — הוספה לבסיס הנתונים דרך Stored Procedure (`SP_add_worker`)
-- `updateWorker()` — עדכון בבסיס הנתונים דרך Stored Procedure (`SP_Update_worker`)
-- `deleteWorker()` — מחיקה מהרשימה בזיכרון ומבסיס הנתונים (`SP_delete_worker`)
+- `createWorker()`: הוספה לבסיס הנתונים דרך Stored Procedure (`SP_add_worker`)
+- `updateWorker()`: עדכון בבסיס הנתונים דרך Stored Procedure (`SP_Update_worker`)
+- `deleteWorker()`: מחיקה מהרשימה בזיכרון ומבסיס הנתונים (`SP_delete_worker`)
 
 **פעולות סטטיות (שייכות למחלקה, לא למופע):**
-- `Worker.initWorkers()` — טעינת כל העובדים מה-DB לרשימה `Program.Workers`
-- `Worker.seekWorker(string id)` — חיפוש עובד לפי ת.ז. ברשימת הזיכרון, מחזיר `Worker` או `null`
+- `Worker.initWorkers()`: טעינת כל העובדים מה-DB לרשימה `Program.Workers`
+- `Worker.seekWorker(string id)`: חיפוש עובד לפי ת.ז. ברשימת הזיכרון, מחזיר `Worker` או `null`
 
 ---
 
-### Order — הזמנה (מחלקת אב לירושה)
+### Order: הזמנה (מחלקת אב לירושה)
 
 **שדות:**
 | שדה | סוג | הרשאה | תיאור |
@@ -129,32 +129,32 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | orderItems | List\<OrderItem\> | private | רשימת הפריטים בהזמנה (קשר Many-to-Many עם Product) |
 
 **בנאי:**
-- `Order(Worker w, int id, DateTime date, int totalPrice, bool is_new)` — אם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
+- `Order(Worker w, int id, DateTime date, int totalPrice, bool is_new)`: אם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
 
 **Getters & Setters:**
-- `getOrderId()` — מחזיר `int`
-- `getOrderDate()` — מחזיר `DateTime`
-- `getOrderTotalPrice()` — מחזיר `int`
-- `getWorker()` — מחזיר `Worker`
-- `setWorker(Worker w)` — עדכון העובד
+- `getOrderId()`: מחזיר `int`
+- `getOrderDate()`: מחזיר `DateTime`
+- `getOrderTotalPrice()`: מחזיר `int`
+- `getWorker()`: מחזיר `Worker`
+- `setWorker(Worker w)`: עדכון העובד
 
 **פעולות ניהול קשר (Many-to-Many עם Product דרך OrderItem):**
-- `addOrderItem(OrderItem item)` — הוספת פריט לרשימת הפריטים
-- `getOrderItems()` — מחזיר `List<OrderItem>`
+- `addOrderItem(OrderItem item)`: הוספת פריט לרשימת הפריטים
+- `getOrderItems()`: מחזיר `List<OrderItem>`
 
 **פעולות CRUD:**
-- `virtual createOrder()` — שמירה בטבלת Orders ב-DB דרך `SP_add_order`. הפעולה מוגדרת כ-**virtual** כדי שמחלקות הבן (`DeliveryOrder`, `PickupOrder`) יוכלו לדרוס (override) אותה.
+- `virtual createOrder()`: שמירה בטבלת Orders ב-DB דרך `SP_add_order`. הפעולה מוגדרת כ-**virtual** כדי שמחלקות הבן (`DeliveryOrder`, `PickupOrder`) יוכלו לדרוס (override) אותה.
 
 **פעולות סטטיות:**
-- `Order.initOrders()` — טעינת כל ההזמנות מה-DB, כולל זיהוי סוג הירושה (DeliveryOrder / PickupOrder / Order רגיל) לפי שדות ב-DB
-- `Order.seekOrder(int id)` — חיפוש הזמנה לפי מזהה, מחזיר `Order` או `null`
-- `Order.getNextOrderId()` — מחשב את מזהה ההזמנה הבא (MAX + 1)
+- `Order.initOrders()`: טעינת כל ההזמנות מה-DB, כולל זיהוי סוג הירושה (DeliveryOrder / PickupOrder / Order רגיל) לפי שדות ב-DB
+- `Order.seekOrder(int id)`: חיפוש הזמנה לפי מזהה, מחזיר `Order` או `null`
+- `Order.getNextOrderId()`: מחשב את מזהה ההזמנה הבא (MAX + 1)
 
 ---
 
-### DeliveryOrder — הזמנת משלוח (יורש מ-Order)
+### DeliveryOrder: הזמנת משלוח (יורש מ-Order)
 
-> מחלקה שיורשת מ-`Order`. הבנאי קורא ל-`base(w, id, date, totalPrice, false)` — שולח `false` לבנאי האב כדי שהאב לא ישמור ב-DB, ומחלקת הבן מנהלת את השמירה בעצמה.
+> מחלקה שיורשת מ-`Order`. הבנאי קורא ל-`base(w, id, date, totalPrice, false)`. הוא שולח `false` לבנאי האב כדי שהאב לא ישמור ב-DB, ומחלקת הבן מנהלת את השמירה בעצמה.
 
 **שדות נוספים (מעבר לשדות שיורש מ-Order):**
 | שדה | סוג | הרשאה | תיאור |
@@ -163,20 +163,20 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | deliveryDate | DateTime | private | תאריך משלוח |
 
 **בנאי:**
-- `DeliveryOrder(Worker w, int id, DateTime date, int totalPrice, string deliveryAddress, DateTime deliveryDate, bool is_new)` — קורא ל-`base(...)` עם `false`, ואם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
+- `DeliveryOrder(Worker w, int id, DateTime date, int totalPrice, string deliveryAddress, DateTime deliveryDate, bool is_new)`: קורא ל-`base(...)` עם `false`, ואם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
 
 **Getters:**
-- `getDeliveryAddress()` — מחזיר `string`
-- `getDeliveryDate()` — מחזיר `DateTime`
+- `getDeliveryAddress()`: מחזיר `string`
+- `getDeliveryDate()`: מחזיר `DateTime`
 
 **פעולות CRUD:**
-- `override createOrder()` — דורס את הפעולה של האב. שומר **בשתי טבלאות**: קודם בטבלת Orders (`SP_add_order`) ואז בטבלת DeliveryOrders (`SP_add_delivery_order`).
+- `override createOrder()`: דורס את הפעולה של האב. שומר **בשתי טבלאות**: קודם בטבלת Orders (`SP_add_order`) ואז בטבלת DeliveryOrders (`SP_add_delivery_order`).
 
 ---
 
-### PickupOrder — הזמנת איסוף (יורש מ-Order)
+### PickupOrder: הזמנת איסוף (יורש מ-Order)
 
-> מחלקה שיורשת מ-`Order`. הבנאי קורא ל-`base(w, id, date, totalPrice, false)` — שולח `false` לבנאי האב כדי שהאב לא ישמור ב-DB, ומחלקת הבן מנהלת את השמירה בעצמה.
+> מחלקה שיורשת מ-`Order`. הבנאי קורא ל-`base(w, id, date, totalPrice, false)`. הוא שולח `false` לבנאי האב כדי שהאב לא ישמור ב-DB, ומחלקת הבן מנהלת את השמירה בעצמה.
 
 **שדות נוספים (מעבר לשדות שיורש מ-Order):**
 | שדה | סוג | הרשאה | תיאור |
@@ -185,18 +185,18 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | branchLocation | string | private | סניף |
 
 **בנאי:**
-- `PickupOrder(Worker w, int id, DateTime date, int totalPrice, DateTime pickupTime, string branchLocation, bool is_new)` — קורא ל-`base(...)` עם `false`, ואם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
+- `PickupOrder(Worker w, int id, DateTime date, int totalPrice, DateTime pickupTime, string branchLocation, bool is_new)`: קורא ל-`base(...)` עם `false`, ואם `is_new = true`: קורא ל-`createOrder()`, מוסיף לרשימת העובד ול-`Program.Orders`.
 
 **Getters:**
-- `getPickupTime()` — מחזיר `DateTime`
-- `getBranchLocation()` — מחזיר `string`
+- `getPickupTime()`: מחזיר `DateTime`
+- `getBranchLocation()`: מחזיר `string`
 
 **פעולות CRUD:**
-- `override createOrder()` — דורס את הפעולה של האב. שומר **בשתי טבלאות**: קודם בטבלת Orders (`SP_add_order`) ואז בטבלת PickupOrders (`SP_add_pickup_order`).
+- `override createOrder()`: דורס את הפעולה של האב. שומר **בשתי טבלאות**: קודם בטבלת Orders (`SP_add_order`) ואז בטבלת PickupOrders (`SP_add_pickup_order`).
 
 ---
 
-### Product — מוצר
+### Product: מוצר
 
 **שדות:**
 | שדה | סוג | הרשאה | תיאור |
@@ -207,27 +207,27 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | category | string | private | קטגוריה |
 
 **בנאי:**
-- `Product(int id, string name, double price, string category, bool is_new)` — אם `is_new = true`: שומר ב-DB ומוסיף ל-`Program.Products`.
+- `Product(int id, string name, double price, string category, bool is_new)`: אם `is_new = true`: שומר ב-DB ומוסיף ל-`Program.Products`.
 
 **Getters & Setters:**
-- `getProductId()` — מחזיר `int`
-- `getProductName()` — מחזיר `string`
-- `getPrice()` — מחזיר `double`
-- `getCategory()` — מחזיר `string`
-- `setProductName(string name)` — עדכון שם המוצר
-- `setPrice(double price)` — עדכון מחיר
-- `setCategory(string category)` — עדכון קטגוריה
+- `getProductId()`: מחזיר `int`
+- `getProductName()`: מחזיר `string`
+- `getPrice()`: מחזיר `double`
+- `getCategory()`: מחזיר `string`
+- `setProductName(string name)`: עדכון שם המוצר
+- `setPrice(double price)`: עדכון מחיר
+- `setCategory(string category)`: עדכון קטגוריה
 
 **פעולות CRUD:**
-- `createProduct()` — הוספה לבסיס הנתונים דרך `SP_add_product`
+- `createProduct()`: הוספה לבסיס הנתונים דרך `SP_add_product`
 
 **פעולות סטטיות:**
-- `Product.initProducts()` — טעינת כל המוצרים מה-DB לרשימה `Program.Products`
-- `Product.seekProduct(int id)` — חיפוש מוצר לפי מזהה, מחזיר `Product` או `null`
+- `Product.initProducts()`: טעינת כל המוצרים מה-DB לרשימה `Program.Products`
+- `Product.seekProduct(int id)`: חיפוש מוצר לפי מזהה, מחזיר `Product` או `null`
 
 ---
 
-### OrderItem — פריט בהזמנה (מחלקת קישור / Association Class)
+### OrderItem: פריט בהזמנה (מחלקת קישור / Association Class)
 
 > **מחלקת קישור (Association Class):** מייצגת את הקשר **Many-to-Many** בין `Order` ל-`Product`. בנוסף להפניות לשני הצדדים, היא מכילה שדות ייחודיים לקשר (כמות, מחיר ליחידה). ב-DB: טבלת `OrderItems` עם מפתח ראשי מורכב (`orderId` + `productId`).
 
@@ -236,28 +236,28 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 |-----|------|--------|--------|
 | order | Order | private | הפניה להזמנה (צד אחד של הקשר) |
 | product | Product | private | הפניה למוצר (צד שני של הקשר) |
-| quantity | int | private | כמות — שדה ייחודי לקשר |
-| unitPrice | double | private | מחיר ליחידה — שדה ייחודי לקשר |
+| quantity | int | private | כמות (שדה ייחודי לקשר) |
+| unitPrice | double | private | מחיר ליחידה (שדה ייחודי לקשר) |
 
 **בנאי:**
-- `OrderItem(Order order, Product product, int quantity, double unitPrice, bool is_new)` — אם `is_new = true`: שומר ב-DB, מוסיף לרשימת הפריטים של ההזמנה (`order.addOrderItem`) ול-`Program.OrderItems`.
+- `OrderItem(Order order, Product product, int quantity, double unitPrice, bool is_new)`: אם `is_new = true`: שומר ב-DB, מוסיף לרשימת הפריטים של ההזמנה (`order.addOrderItem`) ול-`Program.OrderItems`.
 
 **Getters:**
-- `getOrder()` — מחזיר `Order`
-- `getProduct()` — מחזיר `Product`
-- `getQuantity()` — מחזיר `int`
-- `getUnitPrice()` — מחזיר `double`
-- `getTotalPrice()` — מחזיר `double` (מחושב: `quantity * unitPrice`)
+- `getOrder()`: מחזיר `Order`
+- `getProduct()`: מחזיר `Product`
+- `getQuantity()`: מחזיר `int`
+- `getUnitPrice()`: מחזיר `double`
+- `getTotalPrice()`: מחזיר `double` (מחושב: `quantity * unitPrice`)
 
 **פעולות CRUD:**
-- `createOrderItem()` — הוספה לבסיס הנתונים דרך `SP_add_order_item`
+- `createOrderItem()`: הוספה לבסיס הנתונים דרך `SP_add_order_item`
 
 **פעולות סטטיות:**
-- `OrderItem.initOrderItems()` — טעינת כל פריטי ההזמנות מה-DB. **חשוב:** חייבים לטעון קודם Products ו-Orders, כי `initOrderItems` משתמש ב-`Order.seekOrder()` וב-`Product.seekProduct()` כדי לקשר כל פריט להזמנה ולמוצר שלו.
+- `OrderItem.initOrderItems()`: טעינת כל פריטי ההזמנות מה-DB. **חשוב:** חייבים לטעון קודם Products ו-Orders, כי `initOrderItems` משתמש ב-`Order.seekOrder()` וב-`Product.seekProduct()` כדי לקשר כל פריט להזמנה ולמוצר שלו.
 
 ---
 
-### Title — תפקיד (Enum)
+### Title: תפקיד (Enum)
 
 > `Title` הוא **enum** (מנייה) שמגדיר את התפקידים האפשריים. הערכים ב-enum משתמשים בקו תחתון (underscore), למשל `מנהל_משמרת`.
 >
@@ -271,8 +271,8 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 | `עובד_חדש` | עובד חדש |
 
 **TitleHelper (static class):**
-- `TitleHelper.ToDisplayString(Title title)` — ממיר ערך enum לטקסט תצוגה (מחליף `_` ברווח)
-- `TitleHelper.FromDisplayString(string displayString)` — ממיר טקסט תצוגה לערך enum (מחליף רווח ב-`_`)
+- `TitleHelper.ToDisplayString(Title title)`: ממיר ערך enum לטקסט תצוגה (מחליף `_` ברווח)
+- `TitleHelper.FromDisplayString(string displayString)`: ממיר טקסט תצוגה לערך enum (מחליף רווח ב-`_`)
 
 > **שימו לב:** בבסיס הנתונים קיימת טבלת `Titles` כטבלת עזר/reference, אך היא **לא נטענת** לזיכרון ואין לה רשימה ב-`Program.cs`. העובדים שומרים את התפקיד כטקסט (`NVARCHAR(50)`) בטבלת Workers, ו-`initWorkers()` ממיר אותו ל-enum באמצעות `TitleHelper.FromDisplayString()`.
 
@@ -280,10 +280,10 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 
 מחלקת `SQL_CON` אחראית על כל התקשורת עם בסיס הנתונים:
 
-- **`execute_query()`** — להרצת שאילתות שמחזירות נתונים (SELECT)
-- **`execute_non_query()`** — להרצת פקודות שמשנות נתונים (INSERT, UPDATE, DELETE)
+- **`execute_query()`**: להרצת שאילתות שמחזירות נתונים (SELECT)
+- **`execute_non_query()`**: להרצת פקודות שמשנות נתונים (INSERT, UPDATE, DELETE)
 
-שתי הפעולות עובדות עם **Stored Procedures** — שאילתות מוכנות שנמצאות בבסיס הנתונים.
+שתי הפעולות עובדות עם **Stored Procedures** (שאילתות מוכנות שנמצאות בבסיס הנתונים).
 
 ## 6. זרימת התוכנית (Flow)
 
@@ -321,4 +321,4 @@ public static List<OrderItem> OrderItems; // רשימת כל פריטי ההזמ
 
 כדי לבנות את המערכת שלכם על בסיס פרויקט הדוגמה:
 
-ראו את המדריך המפורט: [סדר פיתוח — 5 הצעדים הראשונים](06-development-order.md)
+ראו את המדריך המפורט: [סדר פיתוח: 5 הצעדים הראשונים](06-development-order.md)

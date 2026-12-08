@@ -5,7 +5,7 @@ using Microsoft.Data.SqlClient;
 namespace Example_Project
 {
     /// <summary>
-    /// מחלקת קישור (Association Class) — מייצגת את הקשר Many-to-Many בין Order ל-Product.
+    /// מחלקת קישור (Association Class) שמייצגת את הקשר Many-to-Many בין Order ל-Product.
     /// כל OrderItem מכיל הפניה להזמנה, הפניה למוצר, וכן שדות ייחודיים לקשר: כמות ומחיר ליחידה.
     ///
     /// ב-DB: טבלת OrderItems עם מפתח ראשי מורכב (orderId + productId).
@@ -18,8 +18,8 @@ namespace Example_Project
         // =====================================================================
         private Order order;        // הפניה להזמנה
         private Product product;    // הפניה למוצר
-        private int quantity;       // כמות — שדה ייחודי לקשר
-        private double unitPrice;   // מחיר ליחידה — שדה ייחודי לקשר
+        private int quantity;       // כמות: שדה ייחודי לקשר
+        private double unitPrice;   // מחיר ליחידה: שדה ייחודי לקשר
 
         // =====================================================================
         // בנאי
@@ -64,7 +64,7 @@ namespace Example_Project
         }
 
         // =====================================================================
-        // מתודות סטטיות — טעינה
+        // מתודות סטטיות: טעינה
         //
         // שימו לב לסדר הטעינה! חייבים לטעון קודם:
         //   1. Products (כי OrderItem מפנה ל-Product)

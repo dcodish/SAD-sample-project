@@ -48,7 +48,7 @@ namespace Example_Project
             }
         }
 
-        //הצגת פריטי ההזמנה (מחלקת קישור — Association Class)
+        //הצגת פריטי ההזמנה (מחלקת קישור, Association Class)
         private void loadOrderItems()
         {
             DataTable dt = new DataTable();

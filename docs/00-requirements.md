@@ -1,8 +1,8 @@
-﻿# Requirements Document — Order Management System
+﻿# Requirements Document: Order Management System
 
 **Version:** 2.0  
 **Date:** April 2026  
-**Course:** Software Analysis and Design (SAD) — Ben-Gurion University, Industrial Engineering and Management  
+**Course:** Software Analysis and Design (SAD), Ben-Gurion University, Industrial Engineering and Management  
 **Project Type:** Desktop Application (Windows Forms / C# / SQL Server)
 
 ---
@@ -23,13 +23,13 @@ The system is an internal **Order Management System** for a small retail busines
 
 ---
 
-## 3. Functional Requirements — User Stories
+## 3. Functional Requirements: User Stories
 
 Each user story is labeled with its implementation status:
 
-- ✅ **Implemented** — fully built in the current version
-- 🚧 **Partially Implemented** — data/structure exists but no complete UI
-- 🔮 **Future** — planned for a future version, not yet implemented
+- ✅ **Implemented**: fully built in the current version
+- 🚧 **Partially Implemented**: data/structure exists but no complete UI
+- 🔮 **Future**: planned for a future version, not yet implemented
 
 ---
 
@@ -37,7 +37,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-01 — Worker Login** ✅
+**US-01: Worker Login** ✅
 
 > As a **worker**, I want to log in using my ID and password, so that I can access the system and see the features appropriate to my role.
 
@@ -49,7 +49,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-02 — Role-Based Routing After Login** ✅
+**US-02: Role-Based Routing After Login** ✅
 
 > As a **shift manager**, I want to be taken to the management dashboard after login, so that I can immediately access all management functions.
 
@@ -62,7 +62,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-03 — Logout** ✅
+**US-03: Logout** ✅
 
 > As a **worker**, I want to be able to log out, so that my session is closed and the login screen is shown for the next user.
 
@@ -73,7 +73,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-04 — Change My Password** 🔮
+**US-04: Change My Password** 🔮
 
 > As a **worker**, I want to change my own password, so that I can maintain the security of my account.
 
@@ -87,7 +87,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-05 — Manager Resets a Worker's Password** 🔮
+**US-05: Manager Resets a Worker's Password** 🔮
 
 > As a **shift manager**, I want to reset another worker's password, so that a locked-out worker can regain access without technical support.
 
@@ -99,7 +99,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-06 — Account Lockout After Failed Login Attempts** 🔮
+**US-06: Account Lockout After Failed Login Attempts** 🔮
 
 > As a **system administrator**, I want the system to lock an account after 5 consecutive failed login attempts, so that brute-force attacks are prevented.
 
@@ -111,7 +111,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-07 — View My Profile** 🔮
+**US-07: View My Profile** 🔮
 
 > As a **worker**, I want to view my own profile (name, ID, title), so that I can confirm my account information is correct.
 
@@ -122,7 +122,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-08 — Session Timeout** 🔮
+**US-08: Session Timeout** 🔮
 
 > As a **system administrator**, I want inactive sessions to automatically expire after 30 minutes, so that unattended terminals do not remain logged in.
 
@@ -137,7 +137,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-09 — Add a New Worker** ✅
+**US-09: Add a New Worker** ✅
 
 > As a **shift manager**, I want to add new workers to the system, so that they can log in and be assigned to orders.
 
@@ -150,7 +150,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-10 — Search for a Worker by ID** ✅
+**US-10: Search for a Worker by ID** ✅
 
 > As a **shift manager**, I want to search for a worker by their ID, so that I can view or modify their details.
 
@@ -161,7 +161,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-11 — Update Worker Details** ✅
+**US-11: Update Worker Details** ✅
 
 > As a **shift manager**, I want to update a worker's name or title, so that the system reflects changes in their role or personal information.
 
@@ -172,7 +172,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-12 — Delete a Worker** ✅
+**US-12: Delete a Worker** ✅
 
 > As a **shift manager**, I want to delete a worker, so that former employees no longer appear in the system.
 
@@ -184,7 +184,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-13 — Assign a Role Title to a Worker** ✅
+**US-13: Assign a Role Title to a Worker** ✅
 
 > As a **shift manager**, when creating or updating a worker, I want to assign a role from a fixed list of titles, so that roles are consistent across the system.
 
@@ -195,7 +195,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-14 — View All Workers** 🔮
+**US-14: View All Workers** 🔮
 
 > As a **shift manager**, I want to see a list of all workers, so that I can get an overview of the team without searching one by one.
 
@@ -206,7 +206,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-15 — Search Workers by Name** 🔮
+**US-15: Search Workers by Name** 🔮
 
 > As a **shift manager**, I want to search for workers by name, so that I can find a worker even if I do not know their ID.
 
@@ -217,7 +217,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-16 — Filter Workers by Title** 🔮
+**US-16: Filter Workers by Title** 🔮
 
 > As a **shift manager**, I want to filter the workers list by title, so that I can quickly see all workers of a specific role.
 
@@ -228,7 +228,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-17 — Deactivate a Worker (Soft Delete)** 🔮
+**US-17: Deactivate a Worker (Soft Delete)** 🔮
 
 > As a **shift manager**, I want to deactivate a worker instead of permanently deleting them, so that their historical order data is preserved while they can no longer log in.
 
@@ -241,7 +241,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-18 — View a Worker's Full Order History** 🔮
+**US-18: View a Worker's Full Order History** 🔮
 
 > As a **shift manager**, I want to view all orders ever assigned to a specific worker, so that I can assess their workload and history.
 
@@ -256,7 +256,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-19 — Create a Delivery Order** ✅
+**US-19: Create a Delivery Order** ✅
 
 > As a **shift manager**, I want to create a delivery order assigned to a worker, so that the order is recorded with a delivery address and expected delivery date.
 
@@ -270,7 +270,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-20 — Create a Pickup Order** ✅
+**US-20: Create a Pickup Order** ✅
 
 > As a **shift manager**, I want to create a pickup order so that a customer can collect their order from a specific branch at a scheduled time.
 
@@ -282,7 +282,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-21 — View My Assigned Orders** ✅
+**US-21: View My Assigned Orders** ✅
 
 > As a **regular worker**, after logging in, I want to see all orders assigned to me, so that I know what I am responsible for.
 
@@ -293,7 +293,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-22 — View Order Details** ✅
+**US-22: View Order Details** ✅
 
 > As a **worker**, I want to click on an order to see its full details including the products in it, so that I have all the information I need.
 
@@ -305,7 +305,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-23 — View All Orders (Manager View)** 🔮
+**US-23: View All Orders (Manager View)** 🔮
 
 > As a **shift manager**, I want to see all orders across all workers in a single table, so that I have a complete picture of business activity.
 
@@ -316,7 +316,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-24 — Search for an Order by ID** 🔮
+**US-24: Search for an Order by ID** 🔮
 
 > As a **shift manager**, I want to search for a specific order by its ID, so that I can quickly retrieve it without scrolling.
 
@@ -327,7 +327,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-25 — Filter Orders by Date Range** 🔮
+**US-25: Filter Orders by Date Range** 🔮
 
 > As a **shift manager**, I want to filter orders by a date range, so that I can focus on orders relevant to a specific period.
 
@@ -338,7 +338,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-26 — Filter Orders by Order Type** 🔮
+**US-26: Filter Orders by Order Type** 🔮
 
 > As a **shift manager**, I want to filter orders by type (Delivery / Pickup), so that I can manage each type separately.
 
@@ -348,7 +348,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-27 — Filter Orders by Assigned Worker** 🔮
+**US-27: Filter Orders by Assigned Worker** 🔮
 
 > As a **shift manager**, I want to filter the orders list by worker, so that I can quickly see all orders belonging to a specific person.
 
@@ -359,7 +359,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-28 — Update an Existing Order** 🔮
+**US-28: Update an Existing Order** 🔮
 
 > As a **shift manager**, I want to update the details of an existing order, so that I can correct mistakes or reflect changes requested by the customer.
 
@@ -371,7 +371,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-29 — Cancel (Delete) an Order** 🔮
+**US-29: Cancel (Delete) an Order** 🔮
 
 > As a **shift manager**, I want to cancel an order, so that erroneous or cancelled customer orders are removed.
 
@@ -383,7 +383,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-30 — Track Order Status** 🔮
+**US-30: Track Order Status** 🔮
 
 > As a **shift manager**, I want each order to have a status (Pending, In Progress, Completed, Cancelled), so that I can track where each order is in its lifecycle.
 
@@ -395,7 +395,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-31 — Mark an Order as Completed** ✅
+**US-31: Mark an Order as Completed** ✅
 
 > As a **worker**, I want to mark one of my orders as "Completed" once I have fulfilled it, so that the system reflects real-world progress.
 
@@ -406,7 +406,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-32 — Duplicate an Order** 🔮
+**US-32: Duplicate an Order** 🔮
 
 > As a **shift manager**, I want to duplicate an existing order as a starting point for a new one, so that I can save time when creating similar orders.
 
@@ -417,7 +417,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-33 — Print an Order** 🔮
+**US-33: Print an Order** 🔮
 
 > As a **shift manager**, I want to print the details of an order, so that a physical copy can accompany a delivery or be filed.
 
@@ -427,7 +427,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-34 — Reassign an Order to a Different Worker** 🔮
+**US-34: Reassign an Order to a Different Worker** 🔮
 
 > As a **shift manager**, I want to reassign an order from one worker to another, so that workloads can be balanced or absences covered.
 
@@ -442,7 +442,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-35 — Load Product Catalog at Startup** 🚧
+**US-35: Load Product Catalog at Startup** 🚧
 
 > As a **worker**, I want the product catalog to be available as soon as I log in, so that product information is immediately accessible when I view order details.
 
@@ -453,7 +453,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-36 — View the Full Product Catalog** 🔮
+**US-36: View the Full Product Catalog** 🔮
 
 > As a **shift manager**, I want to see all products in a table, so that I can review the current catalog.
 
@@ -464,7 +464,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-37 — Add a New Product** 🔮
+**US-37: Add a New Product** 🔮
 
 > As a **shift manager**, I want to add a new product to the catalog, so that it becomes available for inclusion in orders.
 
@@ -475,7 +475,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-38 — Update Product Details** 🔮
+**US-38: Update Product Details** 🔮
 
 > As a **shift manager**, I want to update a product's name, price, or category, so that the catalog stays accurate.
 
@@ -486,7 +486,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-39 — Delete a Product** 🔮
+**US-39: Delete a Product** 🔮
 
 > As a **shift manager**, I want to delete a product from the catalog, so that discontinued items are no longer available.
 
@@ -497,7 +497,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-40 — Search for a Product by Name** 🔮
+**US-40: Search for a Product by Name** 🔮
 
 > As a **shift manager**, I want to search for a product by name, so that I can quickly find it in a large catalog.
 
@@ -507,7 +507,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-41 — Filter Products by Category** 🔮
+**US-41: Filter Products by Category** 🔮
 
 > As a **shift manager**, I want to filter products by category, so that I can browse only the relevant subset.
 
@@ -518,7 +518,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-42 — Add Products to an Order** 🔮
+**US-42: Add Products to an Order** 🔮
 
 > As a **shift manager**, when creating an order, I want to add one or more products with quantities, so that the order has an itemized product list.
 
@@ -532,7 +532,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-43 — Remove a Product from an Order** 🔮
+**US-43: Remove a Product from an Order** 🔮
 
 > As a **shift manager**, I want to remove a product line from an order, so that incorrect items can be corrected.
 
@@ -543,7 +543,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-44 — Update Product Quantity in an Order** 🔮
+**US-44: Update Product Quantity in an Order** 🔮
 
 > As a **shift manager**, I want to change the quantity of a product within an order, so that corrections can be made without removing and re-adding the item.
 
@@ -553,7 +553,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-45 — Auto-Calculate Order Total from Items** 🔮
+**US-45: Auto-Calculate Order Total from Items** 🔮
 
 > As a **shift manager**, when I add or update products in an order, I want the total price to be calculated automatically, so that I do not have to enter it manually.
 
@@ -564,7 +564,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-46 — Apply a Discount to an Order** 🔮
+**US-46: Apply a Discount to an Order** 🔮
 
 > As a **shift manager**, I want to apply a percentage or fixed discount to an order, so that promotional pricing can be reflected.
 
@@ -579,7 +579,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-47 — Manage Branch Locations** 🔮
+**US-47: Manage Branch Locations** 🔮
 
 > As a **system administrator**, I want to maintain a list of valid branch locations, so that pickup orders use consistent, standardized branch names.
 
@@ -590,7 +590,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-48 — View Upcoming Deliveries** 🔮
+**US-48: View Upcoming Deliveries** 🔮
 
 > As a **shift manager**, I want to see all delivery orders with a delivery date in the next 7 days, so that I can plan logistics proactively.
 
@@ -601,7 +601,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-49 — View Scheduled Pickups** 🔮
+**US-49: View Scheduled Pickups** 🔮
 
 > As a **shift manager**, I want to see all pickup orders scheduled for today and tomorrow, so that staff can be ready at the right branches.
 
@@ -612,7 +612,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-50 — Flag Overdue Deliveries** 🔮
+**US-50: Flag Overdue Deliveries** 🔮
 
 > As a **shift manager**, I want the system to highlight orders whose expected delivery date has passed and are not yet completed, so that I can follow up immediately.
 
@@ -626,7 +626,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-51 — View an Order Summary Dashboard** 🔮
+**US-51: View an Order Summary Dashboard** 🔮
 
 > As a **shift manager**, I want to see a summary of key metrics (total orders, total revenue, breakdown by type), so that I can monitor business performance at a glance.
 
@@ -636,7 +636,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-52 — View Orders per Worker Report** 🔮
+**US-52: View Orders per Worker Report** 🔮
 
 > As a **shift manager**, I want to see how many orders are assigned to each worker, so that I can identify uneven workload distribution.
 
@@ -646,7 +646,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-53 — View Revenue per Product Report** 🔮
+**US-53: View Revenue per Product Report** 🔮
 
 > As a **shift manager**, I want to see which products generate the most revenue, so that I can make informed pricing and purchasing decisions.
 
@@ -656,7 +656,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-54 — View Daily Orders Summary** 🔮
+**US-54: View Daily Orders Summary** 🔮
 
 > As a **shift manager**, I want to see the total number of orders and total revenue for each day in a selected month, so that I can identify busy and slow days.
 
@@ -667,7 +667,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-55 — View Top Products Report** 🔮
+**US-55: View Top Products Report** 🔮
 
 > As a **shift manager**, I want to see the top 5 best-selling products, so that I can quickly identify the highest-demand items.
 
@@ -677,7 +677,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-56 — Export Orders to CSV** 🔮
+**US-56: Export Orders to CSV** 🔮
 
 > As a **shift manager**, I want to export the orders list to a CSV file, so that I can analyze the data in Excel or share it with others.
 
@@ -689,7 +689,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-57 — Export a Report to PDF** 🔮
+**US-57: Export a Report to PDF** 🔮
 
 > As a **shift manager**, I want to export any report to a PDF file, so that I can print or archive it in a standardized format.
 
@@ -700,7 +700,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-58 — Filter Reports by Date Range** 🔮
+**US-58: Filter Reports by Date Range** 🔮
 
 > As a **shift manager**, when viewing any report, I want to filter the data by a date range, so that the report reflects only the period I care about.
 
@@ -715,7 +715,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-59 — Add a New Worker Title** 🔮
+**US-59: Add a New Worker Title** 🔮
 
 > As a **system administrator**, I want to add new worker titles to the lookup table, so that the system can accommodate new role types without a code change.
 
@@ -727,7 +727,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-60 — Add a Product Category** 🔮
+**US-60: Add a Product Category** 🔮
 
 > As a **system administrator**, I want to maintain a list of product categories, so that categories are standardized and reusable across all products.
 
@@ -739,7 +739,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-61 — View Audit Log** 🔮
+**US-61: View Audit Log** 🔮
 
 > As a **system administrator**, I want to see a log of all create, update, and delete operations, so that I can trace who did what and when.
 
@@ -749,7 +749,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-62 — View Currently Loaded Data Summary** 🔮
+**US-62: View Currently Loaded Data Summary** 🔮
 
 > As a **system administrator**, I want to see how many records are in each in-memory list at startup, so that I can quickly verify that the database loaded correctly.
 
@@ -759,7 +759,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-63 — Database Connection Configuration** 🔮
+**US-63: Database Connection Configuration** 🔮
 
 > As a **system administrator**, I want to configure the database connection string from the application's settings file, so that the application can be deployed to different environments without recompiling.
 
@@ -769,7 +769,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-64 — Backup Data Export** 🔮
+**US-64: Backup Data Export** 🔮
 
 > As a **system administrator**, I want to export all system data to a structured file, so that a backup can be taken without direct SQL Server access.
 
@@ -780,7 +780,7 @@ Each user story is labeled with its implementation status:
 
 ---
 
-**US-65 — Restore Data from Backup** 🔮
+**US-65: Restore Data from Backup** 🔮
 
 > As a **system administrator**, I want to restore system data from a previously exported backup file, so that the system can be recovered after data loss.
 
@@ -809,7 +809,7 @@ Each user story is labeled with its implementation status:
 |---|---|---|
 | NFR-05 | Access to management functions shall be restricted to workers with the "Shift Manager" role. | ✅ Implemented |
 | NFR-06 | All database operations shall use parameterized Stored Procedures to prevent SQL injection. | ✅ Implemented |
-| NFR-07 | Passwords shall be stored in hashed form (e.g., bcrypt or SHA-256 with salt) in the database — never in plain text. | 🔮 Future |
+| NFR-07 | Passwords shall be stored in hashed form (e.g., bcrypt or SHA-256 with salt) in the database, never in plain text. | 🔮 Future |
 | NFR-08 | A session shall automatically expire after 30 minutes of inactivity (see US-08). | 🔮 Future |
 | NFR-09 | An account shall be locked after 5 consecutive failed login attempts (see US-06). | 🔮 Future |
 
@@ -861,68 +861,68 @@ Each user story is labeled with its implementation status:
 | US-01 Login | ✅ | NFR | `LoginPanel.cs`, `Worker.cs` (seekWorker) |
 | US-02 Role-Based Routing | ✅ | NFR | `LoginPanel.cs`, `mainForm.cs` (showPanel) |
 | US-03 Logout | ✅ | NFR | All panels (back_Click → LoginPanel) |
-| US-04 Change Password | 🔮 | — | — |
-| US-05 Manager Reset Password | 🔮 | — | — |
-| US-06 Account Lockout | 🔮 | — | — |
-| US-07 View My Profile | 🔮 | — | — |
-| US-08 Session Timeout | 🔮 | — | — |
+| US-04 Change Password | 🔮 | none | none |
+| US-05 Manager Reset Password | 🔮 | none | none |
+| US-06 Account Lockout | 🔮 | none | none |
+| US-07 View My Profile | 🔮 | none | none |
+| US-08 Session Timeout | 🔮 | none | none |
 | US-09 Add Worker | ✅ | UC-06 | `CreateWorkerPanel.cs`, `Worker.cs` (createWorker) |
 | US-10 Search Worker by ID | ✅ | UC-09 | `UpdateDeletePanel.cs`, `Worker.cs` (seekWorker) |
 | US-11 Update Worker | ✅ | UC-07 | `UpdateDeletePanel.cs`, `Worker.cs` (updateWorker) |
 | US-12 Delete Worker | ✅ | UC-08 | `UpdateDeletePanel.cs`, `Worker.cs` (deleteWorker) |
 | US-13 Worker Titles | ✅ | UC-11 | `Title.cs`, `TitleHelper`, `Titles` DB table |
-| US-14 View All Workers | 🔮 | — | — |
-| US-15 Search Workers by Name | 🔮 | — | — |
-| US-16 Filter Workers by Title | 🔮 | — | — |
-| US-17 Deactivate Worker | 🔮 | — | — |
-| US-18 Worker Order History | 🔮 | — | — |
+| US-14 View All Workers | 🔮 | none | none |
+| US-15 Search Workers by Name | 🔮 | none | none |
+| US-16 Filter Workers by Title | 🔮 | none | none |
+| US-17 Deactivate Worker | 🔮 | none | none |
+| US-18 Worker Order History | 🔮 | none | none |
 | US-19 Create Delivery Order | ✅ | UC-04 | `CreateDeliveryOrderPanel.cs`, `DeliveryOrder.cs` |
 | US-20 Create Pickup Order | ✅ | UC-05 | `CreatePickupOrderPanel.cs`, `PickupOrder.cs` |
 | US-21 View My Orders | ✅ | UC-01 | `WatchOrdersPanel.cs`, `Order.cs` (getOrders) |
 | US-22 View Order Details | ✅ | UC-02 | `OrderDetailsPanel.cs`, `OrderItem.cs`, `Product.cs` |
-| US-23 View All Orders (Manager) | 🔮 | — | — |
-| US-24 Search Order by ID | 🔮 | — | — |
-| US-25 Filter Orders by Date | 🔮 | — | — |
-| US-26 Filter by Order Type | 🔮 | — | — |
-| US-27 Filter by Worker | 🔮 | — | — |
-| US-28 Update Order | 🔮 | — | — |
-| US-29 Cancel Order | 🔮 | — | — |
-| US-30 Order Status Tracking | 🔮 | — | — |
+| US-23 View All Orders (Manager) | 🔮 | none | none |
+| US-24 Search Order by ID | 🔮 | none | none |
+| US-25 Filter Orders by Date | 🔮 | none | none |
+| US-26 Filter by Order Type | 🔮 | none | none |
+| US-27 Filter by Worker | 🔮 | none | none |
+| US-28 Update Order | 🔮 | none | none |
+| US-29 Cancel Order | 🔮 | none | none |
+| US-30 Order Status Tracking | 🔮 | none | none |
 | US-31 Mark Order Completed | ✅ | UC-03 | `OrderDetailsPanel.cs`, `Order.cs` (SP_UpdateOrderStatus) |
-| US-32 Duplicate Order | 🔮 | — | — |
-| US-33 Print Order | 🔮 | — | — |
-| US-34 Reassign Order | 🔮 | — | — |
-| US-35 Load Product Catalog | 🚧 | — | `Product.cs` (initProducts), `Program.cs` |
-| US-36 View Product Catalog | 🔮 | UC-10 | — |
+| US-32 Duplicate Order | 🔮 | none | none |
+| US-33 Print Order | 🔮 | none | none |
+| US-34 Reassign Order | 🔮 | none | none |
+| US-35 Load Product Catalog | 🚧 | none | `Product.cs` (initProducts), `Program.cs` |
+| US-36 View Product Catalog | 🔮 | UC-10 | none |
 | US-37 Add Product | 🔮 | UC-10 | `Product.cs` (structure), `SP_add_product` |
-| US-38 Update Product | 🔮 | UC-10 | — |
-| US-39 Delete Product | 🔮 | UC-10 | — |
-| US-40 Search Product by Name | 🔮 | UC-10 | — |
-| US-41 Filter Products by Category | 🔮 | UC-10 | — |
-| US-42 Add Products to Order | 🔮 | — | `OrderItem.cs` (structure), `SP_add_order_item` |
-| US-43 Remove Product from Order | 🔮 | — | — |
-| US-44 Update Product Quantity | 🔮 | — | — |
-| US-45 Auto-Calculate Order Total | 🔮 | — | — |
-| US-46 Apply Discount | 🔮 | — | — |
-| US-47 Manage Branch Locations | 🔮 | — | — |
-| US-48 View Upcoming Deliveries | 🔮 | — | — |
-| US-49 View Scheduled Pickups | 🔮 | — | — |
-| US-50 Flag Overdue Deliveries | 🔮 | — | — |
-| US-51 Order Summary Dashboard | 🔮 | — | — |
-| US-52 Orders per Worker Report | 🔮 | — | — |
-| US-53 Revenue per Product | 🔮 | — | — |
-| US-54 Daily Orders Summary | 🔮 | — | — |
-| US-55 Top Products Report | 🔮 | — | — |
-| US-56 Export to CSV | 🔮 | — | — |
-| US-57 Export to PDF | 🔮 | — | — |
-| US-58 Filter Reports by Date | 🔮 | — | — |
+| US-38 Update Product | 🔮 | UC-10 | none |
+| US-39 Delete Product | 🔮 | UC-10 | none |
+| US-40 Search Product by Name | 🔮 | UC-10 | none |
+| US-41 Filter Products by Category | 🔮 | UC-10 | none |
+| US-42 Add Products to Order | 🔮 | none | `OrderItem.cs` (structure), `SP_add_order_item` |
+| US-43 Remove Product from Order | 🔮 | none | none |
+| US-44 Update Product Quantity | 🔮 | none | none |
+| US-45 Auto-Calculate Order Total | 🔮 | none | none |
+| US-46 Apply Discount | 🔮 | none | none |
+| US-47 Manage Branch Locations | 🔮 | none | none |
+| US-48 View Upcoming Deliveries | 🔮 | none | none |
+| US-49 View Scheduled Pickups | 🔮 | none | none |
+| US-50 Flag Overdue Deliveries | 🔮 | none | none |
+| US-51 Order Summary Dashboard | 🔮 | none | none |
+| US-52 Orders per Worker Report | 🔮 | none | none |
+| US-53 Revenue per Product | 🔮 | none | none |
+| US-54 Daily Orders Summary | 🔮 | none | none |
+| US-55 Top Products Report | 🔮 | none | none |
+| US-56 Export to CSV | 🔮 | none | none |
+| US-57 Export to PDF | 🔮 | none | none |
+| US-58 Filter Reports by Date | 🔮 | none | none |
 | US-59 Add Worker Title | 🔮 | UC-11 | `Titles` DB table (structure exists) |
-| US-60 Add Product Category | 🔮 | — | — |
-| US-61 Audit Log | 🔮 | — | — |
-| US-62 Loaded Data Summary | 🔮 | — | — |
-| US-63 DB Connection Config | 🔮 | — | `app.config` (partial) |
-| US-64 Backup Export | 🔮 | — | — |
-| US-65 Restore from Backup | 🔮 | — | — |
+| US-60 Add Product Category | 🔮 | none | none |
+| US-61 Audit Log | 🔮 | none | none |
+| US-62 Loaded Data Summary | 🔮 | none | none |
+| US-63 DB Connection Config | 🔮 | none | `app.config` (partial) |
+| US-64 Backup Export | 🔮 | none | none |
+| US-65 Restore from Backup | 🔮 | none | none |
 
 ---
 

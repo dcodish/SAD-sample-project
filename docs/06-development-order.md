@@ -1,11 +1,11 @@
-# סדר פיתוח — 5 הצעדים הראשונים
+# סדר פיתוח: 5 הצעדים הראשונים
 
 קיבלתם את פרויקט הדוגמה, יש לכם User Stories, Class Diagram ובסיס נתונים מוכן.
 עכשיו צריך לבנות את המערכת שלכם. מאיפה מתחילים?
 
 > **המסמך הזה מפרק את העבודה הידנית ל-5 צעדים**, והם **אינם** שלבי השיעור.
 > ‏"שלב N" מופיע רק ב-[`LESSON_STEPS`](../LESSON_STEPS.md) ומתייחס לשלבי השיעור (0–11).
-> כל התוכן כאן נכנס לשלב 5 של השיעור — כאן הוא מוסבר צעד-צעד כדי שתבינו מה Claude מייצר.
+> כל התוכן כאן נכנס לשלב 5 של השיעור. כאן הוא מוסבר צעד-צעד כדי שתבינו מה Claude מייצר.
 
 ## סדר העבודה המומלץ
 
@@ -42,11 +42,11 @@ conn = new SqlConnection("Server=tcp:<servername>.database.windows.net,1433;Init
 
 ## צעד 2: בניית מחלקות ה-Entity
 
-**מה עושים:** יוצרים מחלקת C# לכל ישות (Entity) ב-Class Diagram — **בלי** קוד של בסיס נתונים בשלב זה.
+**מה עושים:** יוצרים מחלקת C# לכל ישות (Entity) ב-Class Diagram, **בלי** קוד של בסיס נתונים בשלב זה.
 
 **למה?** כדי לוודא שהמבנה נכון לפני שמתחילים לחבר ל-DB. קל יותר לתקן טעויות במבנה עכשיו.
 
-**איך — לכל ישות ב-Class Diagram:**
+**איך, לכל ישות ב-Class Diagram:**
 
 1. צרו קובץ חדש (Right Click על הפרויקט > Add > Class)
 2. הגדירו את השדות לפי ה-Class Diagram:
@@ -77,25 +77,25 @@ public class Customer
 }
 ```
 
-3. אם יש **Enum** — צרו אותו בקובץ נפרד עם Helper:
+3. אם יש **Enum**, צרו אותו בקובץ נפרד עם Helper:
 ```csharp
 public enum OrderStatus { ממתין_לאישור, בטיפול, הושלם, בוטל }
 ```
 
-4. אם יש **ירושה** — צרו מחלקת אב ומחלקות בן:
+4. אם יש **ירושה**, צרו מחלקת אב ומחלקות בן:
 ```csharp
 public class Product { ... }                  // אב
 public class PhysicalProduct : Product { ... } // בן
 public class DigitalProduct : Product { ... }  // בן
 ```
 
-5. אם יש **קשרים (Associations)** — הוסיפו רשימות:
+5. אם יש **קשרים (Associations)**, הוסיפו רשימות:
 ```csharp
 // לקוח מכיל רשימת הזמנות (One-to-Many)
 public List<Order> orders;
 ```
 
-6. הוסיפו **מתודת חיפוש סטטית** — תצטרכו אותה בהמשך:
+6. הוסיפו **מתודת חיפוש סטטית** (תצטרכו אותה בהמשך):
 ```csharp
 public static Customer seekCustomer(string id)
 {
@@ -118,11 +118,11 @@ public static Customer seekCustomer(string id)
 
 **למה עכשיו?** כי המחלקות כבר מוכנות, אז אנחנו יודעים בדיוק אילו פרמטרים צריך.
 
-**איך — לכל ישות:**
+**איך, לכל ישות:**
 
 ### א. כתבו Stored Procedures והריצו אותם מ-Claude Code:
 
-> **כל ה-SQL רץ מתוך Claude Code**, דרך שרת ה-MSSQL MCP שהגדרתם בשלב 1 של השיעור —
+> **כל ה-SQL רץ מתוך Claude Code**, דרך שרת ה-MSSQL MCP שהגדרתם בשלב 1 של השיעור,
 > לא מתוך SSMS. השמרו את ה-SQL בקובץ `.sql` תחת `scripts/` (הוא מקור האמת ונשמר ב-git),
 > ובקשו מ-Claude להריץ אותו. ‏SSMS שימושי להצצה מהירה בנתונים, אבל אינו המקום שבו
 > מריצים את הסקריפטים.
@@ -191,7 +191,7 @@ public Customer(string id, string name, string phone, bool is_new)
 
 **מה עושים:** ב-`Program.cs` יוצרים רשימות ומילאים אותן מבסיס הנתונים בעת הפעלת התוכנית.
 
-**למה?** כדי לעבוד מהר — כל הנתונים בזיכרון, לא צריך לפנות ל-DB בכל פעולה.
+**למה?** כדי לעבוד מהר: כל הנתונים בזיכרון, לא צריך לפנות ל-DB בכל פעולה.
 
 **איך:**
 
@@ -204,7 +204,7 @@ public static List<Order> Orders;
 
 ### ב. כתבו מתודת טעינה סטטית **בתוך מחלקת ה-Entity** (לא ב-Program!):
 ```csharp
-// בתוך Customer.cs — מתודה סטטית
+// בתוך Customer.cs: מתודה סטטית
 public static void initCustomers()
 {
     SqlCommand cmd = new SqlCommand();
@@ -227,10 +227,10 @@ public static void initCustomers()
 ```
 
 > **למה בתוך Customer.cs ולא ב-Program.cs?**
-> כי כל מה שקשור ל-Customer נמצא במקום אחד — שדות, CRUD, טעינה, חיפוש.
+> כי כל מה שקשור ל-Customer נמצא במקום אחד: שדות, CRUD, טעינה, חיפוש.
 > ככה כשמוסיפים ישות חדשה, עובדים רק על קובץ אחד.
 
-### ג. ב-Program.cs — הוסיפו רשימה וקריאה ב-initLists:
+### ג. ב-Program.cs, הוסיפו רשימה וקריאה ב-initLists:
 ```csharp
 // ב-Program.cs
 public static List<Customer> Customers;  // הוסיפו רשימה
@@ -253,7 +253,7 @@ public static void initLists()
 
 **מה עושים:** יוצרים טופס WinForms שמציג נתונים מהרשימות בזיכרון.
 
-**למה להתחיל מתצוגה?** כי זו הדרך הכי מהירה לוודא שהכל עובד — אם אתם רואים נתונים על המסך, סימן שהחיבור, הטעינה והמחלקות עובדים נכון.
+**למה להתחיל מתצוגה?** כי זו הדרך הכי מהירה לוודא שהכל עובד: אם אתם רואים נתונים על המסך, סימן שהחיבור, הטעינה והמחלקות עובדים נכון.
 
 **איך:**
 
@@ -278,7 +278,7 @@ private void MyForm_Load(object sender, EventArgs e)
 }
 ```
 
-4. הריצו — אם רואים נתונים, הכל עובד!
+4. הריצו. אם רואים נתונים, הכל עובד!
 
 **תוצאה:** טופס שמציג נתונים מבסיס הנתונים על המסך ✓
 
@@ -287,13 +287,13 @@ private void MyForm_Load(object sender, EventArgs e)
 ## מה אחרי 5 הצעדים?
 
 לאחר שהצעדים האלה עובדים, אפשר להמשיך ל:
-- טפסי יצירה (Create) — הוספת רשומות חדשות
+- טפסי יצירה (Create): הוספת רשומות חדשות
 - טפסי עדכון ומחיקה (Update/Delete)
 - טופס כניסה (Login)
 - טפסים נוספים לפי ה-User Stories שלכם
 
 **הכלל:** תמיד בנו מלמטה למעלה (DB → מחלקות → זיכרון → UI).
-אל תתחילו מהטפסים — בלי שכבת הנתונים הם ריקים ולא מועילים.
+אל תתחילו מהטפסים: בלי שכבת הנתונים הם ריקים ולא מועילים.
 
 ---
 
@@ -307,23 +307,23 @@ private void MyForm_Load(object sender, EventArgs e)
 - [ ] הוספת נתוני דוגמה לבדיקה
 - [ ] עדכון `create_database.sql` עם הטבלה וה-SPs
 
-### קובץ 2: `Customer.cs` (הקובץ העיקרי — הכל כאן!)
+### קובץ 2: `Customer.cs` (הקובץ העיקרי, הכל כאן!)
 - [ ] שדות (fields)
 - [ ] בנאי עם `is_new`
 - [ ] Getters & Setters
 - [ ] רשימות קשרים (אם יש One-to-Many)
 - [ ] פעולות DB: `createCustomer()`, `updateCustomer()`, `deleteCustomer()`
-- [ ] מתודה סטטית: `initCustomers()` — טעינה מה-DB
-- [ ] מתודה סטטית: `seekCustomer(id)` — חיפוש ברשימה
+- [ ] מתודה סטטית: `initCustomers()` (טעינה מה-DB)
+- [ ] מתודה סטטית: `seekCustomer(id)` (חיפוש ברשימה)
 
 ### קובץ 3: `Program.cs` (רק 2 שורות!)
 - [ ] הוספת רשימה: `public static List<Customer> Customers;`
 - [ ] הוספת קריאה ב-`initLists()`: `Customer.initCustomers();`
 
 ### קובץ 4: טפסים (לפי הצורך)
-- [ ] טופס תצוגה — DataGridView שמציג מהרשימה
-- [ ] טופס יצירה — שדות קלט + קריאה לבנאי עם `is_new = true`
-- [ ] טופס עדכון/מחיקה — חיפוש + עדכון/מחיקה
+- [ ] טופס תצוגה: DataGridView שמציג מהרשימה
+- [ ] טופס יצירה: שדות קלט + קריאה לבנאי עם `is_new = true`
+- [ ] טופס עדכון/מחיקה: חיפוש + עדכון/מחיקה
 
 ### מבנה הקובץ של ישות (תבנית):
 
@@ -374,9 +374,9 @@ namespace Example_Project
             SC.execute_non_query(cmd);
         }
 
-        // updateCustomer(), deleteCustomer() — אותו דפוס...
+        // updateCustomer(), deleteCustomer(): אותו דפוס...
 
-        // === מתודות סטטיות — טעינה וחיפוש ===
+        // === מתודות סטטיות: טעינה וחיפוש ===
         public static void initCustomers()
         {
             SqlCommand cmd = new SqlCommand();
@@ -413,7 +413,7 @@ namespace Example_Project
 
 ## טיפ חשוב: תמיד בדקו null אחרי חיפוש!
 
-כשמחפשים ישות ברשימה (למשל `seekWorker`, `seekCustomer`), התוצאה יכולה להיות `null` אם הישות לא נמצאה. אם תנסו לגשת לשדות של `null` — **התוכנית תקרוס**.
+כשמחפשים ישות ברשימה (למשל `seekWorker`, `seekCustomer`), התוצאה יכולה להיות `null` אם הישות לא נמצאה. אם תנסו לגשת לשדות של `null`, **התוכנית תקרוס**.
 
 ### הדרך הלא נכונה:
 ```csharp
@@ -421,13 +421,13 @@ Worker w = Worker.seekWorker(textBox_id.Text);
 textBox_name.Text = w.getName();  // 💥 קריסה אם w == null!
 ```
 
-### הדרך הנכונה — בדיקת null ראשונה:
+### הדרך הנכונה (בדיקת null ראשונה):
 ```csharp
 Worker w = Worker.seekWorker(textBox_id.Text);
 if (w == null)
 {
     MessageBox.Show("עובד לא נמצא", "שגיאה", MessageBoxButtons.OK);
-    return;  // יציאה מהמתודה — לא ממשיכים!
+    return;  // יציאה מהמתודה, לא ממשיכים!
 }
 // מכאן בטוח ש-w קיים
 textBox_name.Text = w.getName();
@@ -449,5 +449,5 @@ if (result == null)
 result.doSomething();
 ```
 
-> **כלל אצבע:** בכל מקום שאתם קוראים ל-seek — הוסיפו בדיקת null מיד אחריו.
-> אל תניחו שהחיפוש תמיד יצליח — המשתמש יכול להזין מזהה שלא קיים.
+> **כלל אצבע:** בכל מקום שאתם קוראים ל-seek, הוסיפו בדיקת null מיד אחריו.
+> אל תניחו שהחיפוש תמיד יצליח: המשתמש יכול להזין מזהה שלא קיים.

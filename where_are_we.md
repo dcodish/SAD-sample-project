@@ -1,6 +1,6 @@
-# Where Are We — SAD project
+# Where Are We: SAD project
 
-**Last updated:** 2026-06-03 (stub created 2026-06-06 — fill in on your next working session)
+**Last updated:** 2026-06-03 (stub created 2026-06-06; fill in on your next working session)
 **Status:** 🟢 active
 **What it is:** SAD sample .NET project
 

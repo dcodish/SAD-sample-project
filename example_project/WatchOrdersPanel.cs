@@ -53,10 +53,10 @@ namespace Example_Project
             dataGridView1.DataSource = dt;
         }
 
-        //לחיצה על שורה בטבלה — מעבר למסך פרטי הזמנה
+        //לחיצה על שורה בטבלה: מעבר למסך פרטי הזמנה
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;  //לחיצה על כותרת — מתעלמים
+            if (e.RowIndex < 0) return;  //לחיצה על כותרת: מתעלמים
 
             int orderId = int.Parse(dataGridView1.Rows[e.RowIndex].Cells["orderId"].Value.ToString());
             Order order = Order.seekOrder(orderId);

@@ -28,11 +28,12 @@ dir: rtl
 | **‎.NET 8 Desktop Runtime** | מה שמריץ את האפליקציה אחרי שנבנתה. נפרד מה-SDK, וקל לשכוח אותו. |
 | **בסיס נתונים** | Azure SQL (ברירת המחדל בקורס): שם יישמרו הטבלאות והנתונים של הקבוצה. |
 | **SSMS** | כלי גרפי להצצה בבסיס הנתונים בעיניים שלכם. שימושי לאימות שמה ש-Claude עשה באמת קרה. |
-| **Git + GitHub** | ניהול גרסאות ושיתוף בין חברי הקבוצה. **נדרש רק אם הקבוצה בחרה לעבוד עם git.** בשיעור נדגים אותו. |
+| **Git** | **נדרש מכולם:** בשלב 1 של השיעור משכפלים (clone) איתו את פרויקט הדוגמה של הקורס. |
+| **GitHub** | ניהול גרסאות ושיתוף בין חברי הקבוצה. **נדרש רק אם הקבוצה בחרה לעבוד עם git.** בשיעור נדגים אותו. |
 | **uv** | מריץ חבילות Python. בשיעור הוא יפעיל את הרכיב שמחבר את Claude לבסיס הנתונים. |
 
 **התמונה הגדולה:** VSCode ו-Claude Code הם מקום העבודה; Visual Studio ו-‎.NET בונים
-ומריצים; בסיס הנתונים ו-SSMS מחזיקים ומציגים את הנתונים; Git (אם בחרתם בו) שומר הכול ומשתף.
+ומריצים; בסיס הנתונים ו-SSMS מחזיקים ומציגים את הנתונים; Git מוריד את פרויקט הדוגמה, ו-GitHub (אם בחרתם בו) שומר הכול ומשתף.
 
 ---
 
@@ -43,7 +44,7 @@ dir: rtl
 אז זרימת העבודה היא:
 
 1. **חלק א׳, הקמה בסיסית (ידני):** VSCode + Claude Code + המנוי שלכם ל-Claude. כ-10 דקות.
-2. **חלק ב׳, התקנה בעזרת Claude:** מדביקים Prompt אחד; Claude מתקין ומאמת את כל השאר (uv, ‎.NET, Visual Studio, SSMS, ו-Git אם הקבוצה עובדת איתו), ופותר תקלות תוך כדי.
+2. **חלק ב׳, התקנה בעזרת Claude:** מדביקים Prompt אחד; Claude מתקין ומאמת את כל השאר (uv, ‎.NET, Visual Studio, SSMS ו-Git), ופותר תקלות תוך כדי.
 3. **חלק ג׳, הקמת בסיס הנתונים:** **Azure SQL בענן**, המסלול המומלץ וברירת המחדל בקורס. חבר אחד מקים אותו לכל הקבוצה.
 4. **חלק ד׳, קובצי הניתוח:** מוודאים שה-PDF של הקבוצה קריא ל-Claude.
 
@@ -152,7 +153,7 @@ dir: rtl
 > 3. **.NET 8 Windows Desktop Runtime.** Separate from the SDK, and required to run our .NET 8 app even when the SDK is newer. Verify `dotnet --list-runtimes` shows `Microsoft.WindowsDesktop.App 8.x`. If missing, install it with `winget install Microsoft.DotNet.DesktopRuntime.8`.
 > 4. **Visual Studio Community** with the ".NET desktop development" workload, **2022 or 2026, either is fine**. If I already have Visual Studio 2022 installed, do NOT make me upgrade: just verify the ".NET desktop development" workload is present and add it via the VS Installer if it is missing. Only install 2026 if I have no Visual Studio at all. This is a large GUI install: guide me and help me pick the right workload.
 > 5. **SQL Server Management Studio (SSMS)**: any recent version works (20, 21, 22). We use it to connect to the course database. If SSMS is already installed from a previous course, just verify it opens; do not reinstall or upgrade it.
-> 6. **Git**: ask me first whether our group decided to work with git. If yes, install it (any recent version) and verify `git --version`. If not, skip it.
+> 6. **Git** (package id `Git.Git`): required for everyone, because in class we clone the course's sample project with `git clone`. Install any recent version and verify `git --version` in a new terminal.
 > 7. **SQL Server Express**: ONLY if I tell you we are taking the local route. Ask me first: our group is either using Azure SQL in the cloud (the course default, in which case skip this entirely) or a local SQL Server Express instance. If I confirm the local route, first check whether SQL Server is ALREADY installed (`Get-Service MSSQL*` and the registry key `HKLM:\SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL`) and list what you find. Do not install a second instance if a usable one already exists; tell me which existing instance to use instead.
 >
 > After each install, run the verification command and tell me if it passed. If anything fails, diagnose it before moving on. At the end, give me a summary table of what's installed and what (if anything) still needs my attention.
@@ -559,7 +560,7 @@ gh auth status
 > 3. `uvx --version`: any 0.x
 > 4. Visual Studio is installed (2022 or 2026 are both fine) and has the ".NET desktop development" workload
 > 5. SSMS is installed
-> 6. `git --version`: any 2.x. Check this only if our group decided to work with git; ask me.
+> 6. `git --version`: any 2.x (everyone needs it, to clone the sample project)
 >
 > Important: run each command in a **fresh** shell so PATH changes from recent installs are picked up. If a command is missing only because PATH has not refreshed in your current session, say so rather than reinstalling.
 >
@@ -582,7 +583,8 @@ gh auth status
 - [ ] ‏Visual Studio נפתח (2022 או 2026)
 - [ ] ‏SSMS מתחבר לבסיס הנתונים של הקבוצה: Azure (SQL Server Authentication), או מקומי (Windows Authentication) במסלול החלופי
 - [ ] הפקודות `dotnet --list-sdks` ו-`uvx --version` עובדות בטרמינל חדש
-- [ ] אם הקבוצה עובדת עם git: `git --version` עובד, יש לכם חשבון GitHub ואתם יכולים לבצע push
+- [ ] ‏`git --version` עובד (כולם: בשלב 1 משכפלים איתו את פרויקט הדוגמה)
+- [ ] אם הקבוצה עובדת עם git: יש לכם חשבון GitHub ואתם יכולים לבצע push
 - [ ] קובצי ה-PDF של חלק א׳ וחלק ב׳ של הקבוצה נגישים לכם, **ואפשר לסמן בהם טקסט עם העכבר** (חלק ד׳)
 - [ ] קובצי ה-Word המקוריים (`.docx`) של חלק א׳ וחלק ב׳ נמצאים איתכם כגיבוי
 - [ ] ☁️ ‏`Test-NetConnection <servername>.database.windows.net -Port 1433` מחזיר `True` **מהרשת שבה תשבו בשיעור** (ג2.5)
@@ -635,9 +637,9 @@ winget install Microsoft.DotNet.DesktopRuntime.8
 
 <https://learn.microsoft.com/en-us/ssms/install/install>. התקינו עם הגדרות ברירת מחדל. **כל גרסה עדכנית מתאימה** (20, 21, 22). אם כבר מותקן אצלכם SSMS מקורס קודם, אל תשדרגו, רק ודאו שהוא נפתח. SSMS הוא כלי לקוח בלבד: הוא מתחבר לבסיס הנתונים שלכם, בענן או מקומי.
 
-## Git (רק לקבוצות שעובדות עם git)
+## Git (נדרש מכולם)
 
-<https://git-scm.com/download/win>. הגדרות ברירת המחדל מתאימות; אשרו "Checkout Windows-style, commit Unix-style" עבור סופי שורות; בחרו VSCode כעורך ברירת המחדל אם מוצע. אימות: `git --version`.
+נדרש כדי לשכפל את פרויקט הדוגמה בשלב 1, גם אם הקבוצה לא עובדת עם git. ‏`winget install Git.Git`, או ידנית: <https://git-scm.com/download/win>. הגדרות ברירת המחדל מתאימות; אשרו "Checkout Windows-style, commit Unix-style" עבור סופי שורות; בחרו VSCode כעורך ברירת המחדל אם מוצע. אימות: `git --version`.
 
 ## uv (מריץ Python, ישמש בשיעור לחיבור Claude Code לבסיס הנתונים)
 

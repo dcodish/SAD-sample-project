@@ -1,4 +1,4 @@
-# ניווט בין מסכים — Panel Navigation
+# ניווט בין מסכים: Panel Navigation
 
 מדריך זה מסביר כיצד עובד הניווט בין מסכים בפרויקט.
 
@@ -25,7 +25,7 @@
 
 ## 2. איך זה עובד
 
-### mainForm — המעטפת
+### mainForm: המעטפת
 ```csharp
 public partial class mainForm : Form
 {
@@ -48,7 +48,7 @@ public partial class mainForm : Form
 }
 ```
 
-### כל מסך — UserControl
+### כל מסך: UserControl
 ```csharp
 public partial class CRUDPanel : UserControl  // לא Form!
 {
@@ -56,7 +56,7 @@ public partial class CRUDPanel : UserControl  // לא Form!
 }
 ```
 
-## 3. ניווט — שורה אחת
+## 3. ניווט: שורה אחת
 
 כדי לעבור למסך אחר, שורה אחת:
 
@@ -66,7 +66,7 @@ mainForm.showPanel(new LoginPanel());         // חזרה למסך כניסה
 mainForm.showPanel(new CreateWorkerPanel());  // מעבר ליצירת עובד
 ```
 
-### דוגמה — כפתור ניווט:
+### דוגמה: כפתור ניווט
 ```csharp
 private void button_new_Click(object sender, EventArgs e)
 {
@@ -74,7 +74,7 @@ private void button_new_Click(object sender, EventArgs e)
 }
 ```
 
-### דוגמה — חזרה אחרי פעולה:
+### דוגמה: חזרה אחרי פעולה
 ```csharp
 private void Add_button_Click(object sender, EventArgs e)
 {
@@ -83,7 +83,7 @@ private void Add_button_Click(object sender, EventArgs e)
 }
 ```
 
-## 4. UserControl vs Form — מה ההבדל?
+## 4. UserControl vs Form: מה ההבדל?
 
 | | Form | UserControl |
 |---|------|-------------|
@@ -123,7 +123,7 @@ private void back_Click(object sender, EventArgs e)
     mainForm.showPanel(new CRUDPanel());  // או למסך שממנו הגעתם
 }
 ```
-5. מהמסך שממנו רוצים להגיע — הוסיפו כפתור:
+5. מהמסך שממנו רוצים להגיע, הוסיפו כפתור:
 ```csharp
 private void button_customers_Click(object sender, EventArgs e)
 {
@@ -151,7 +151,7 @@ public partial class WatchOrdersPanel : UserControl
 }
 ```
 
-## 8. סיכום — חוקי הניווט
+## 8. סיכום: חוקי הניווט
 
 1. **לנווט למסך** → `mainForm.showPanel(new MyPanel())`
 2. **לחזור** → `mainForm.showPanel(new PreviousPanel())`
