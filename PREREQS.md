@@ -49,6 +49,55 @@ dir: rtl
 
 אם אתם מעדיפים להתקין הכול ידנית, **נספח ההתקנה הידנית** בסוף המסמך מכיל את כל השלבים לכל כלי.
 
+**🍎 עובדים על Mac?** התחילו בסעיף **"משתמשי Mac"** שמיד אחרי זה: קודם מקימים Windows במכונה וירטואלית, ואז הכול נעשה בתוכה.
+
+---
+
+# 🍎 משתמשי Mac: קודם Windows בתוך מכונה וירטואלית
+
+האפליקציה שנבנה בשיעור היא אפליקציית Windows Forms, ו-Visual Studio ו-SSMS קיימים רק ל-Windows. על Mac היא לא תיבנה ולא תרוץ. לכן על Mac מתקינים **Windows בתוך מכונה וירטואלית (VM)**, ועושים בתוכה את **כל** ההכנה ואת **כל** השיעור, לפי ההוראות ל-Windows שבהמשך המסמך. גם VSCode ו-Claude Code מותקנים בתוך ה-VM, לא על ה-Mac.
+
+**לפני שמתחילים, בדקו את ה-Mac שלכם:** תפריט Apple ← **About This Mac**.
+
+- **זיכרון (Memory):** צריך **16GB לפחות**. עם 8GB ה-VM איטי מדי לשיעור: עבדו על המחשב של חבר קבוצה עם Windows.
+- **דיסק:** כ-**80GB פנויים**.
+- **מעבד:** כתוב **Chip: Apple M…** (רוב המחשבים מ-2020 ואילך) או **Processor: Intel**. זה קובע איזו גרסת Windows מתקינים.
+
+## M1. תוכנת VM
+
+| התוכנה | מחיר | הערות |
+|---|---|---|
+| **VMware Fusion** | חינם | מוריד את Windows 11 בעצמו מתוך התוכנה. **ההמלצה שלנו.** |
+| **UTM** | חינם | הקמה ידנית יותר: מורידים את Windows ומגדירים את החומרה לבד. |
+| **Parallels Desktop** | בתשלום (ניסיון חינם ל-14 יום) | הפשוט ביותר להקמה, והפתרון היחיד ש-Microsoft מאשרת רשמית. |
+
+- **‏Mac עם Apple M:** מתקינים **Windows 11 בגרסת ARM**. זו הגרסה היחידה שרצה על המעבדים האלה. Visual Studio,‏ ‎.NET ו-SSMS 22 עובדים עליה.
+- **‏Mac עם Intel:** מתקינים Windows 11 רגיל (x64).
+
+## M2. הגדרות ה-VM
+
+- **זיכרון:** 8GB לפחות. **מעבדים:** 4. **דיסק:** 80GB.
+- **רשת:** משאירים את ברירת המחדל (NAT / Shared). ה-VM יוצא לאינטרנט דרך ה-Mac, ולכן בדיקת פורט 1433 (ג2.5) רצה **בתוך** ה-VM, ואם צריך hotspot מחברים אליו את **ה-Mac**.
+- **מפתח מוצר:** אפשר לדלג עליו בהתקנת Windows. ‏Windows יעבוד, עם תזכורת להפעלה.
+
+## M3. מכאן: ההוראות ל-Windows, בתוך ה-VM
+
+פתחו את Windows ב-VM ועשו בו את חלקים א׳ עד ד׳ בדיוק כמו שכתוב. ב-Prompt של חלק ב׳, Claude יזהה שזה Windows על ARM ויתקין את הגרסאות המתאימות.
+
+**קובצי ה-PDF והקבצים של הקבוצה:** גוררים אותם מה-Mac לתוך חלון ה-VM, או מגדירים תיקייה משותפת בהגדרות ה-VM.
+
+**המקלדת:** בתוך ה-VM המקש **Control** של ה-Mac הוא Ctrl של Windows (לא Command), ומקשי F צריכים **fn**:
+
+| פעולה | ‏🪟 Windows | ‏🍎 Mac, בתוך ה-VM |
+|---|---|---|
+| הרצת האפליקציה ב-Visual Studio | ‏`F5` | ‏`fn+F5` |
+| עצירת ההרצה | ‏`Shift+F5` | ‏`fn+Shift+F5` |
+| בנייה | ‏`Ctrl+Shift+B` | ‏`Control+Shift+B` |
+| חיפוש בטקסט | ‏`Ctrl+F` | ‏`Control+F` |
+| חלון הפקודות של VSCode | ‏`Ctrl+Shift+P` | ‏`Control+Shift+P` |
+| התוספים של VSCode | ‏`Ctrl+Shift+X` | ‏`Control+Shift+X` |
+| פתיחת PowerShell | מקש **Windows** ← `powershell` | מקש **Command** ← `powershell` (ב-VM הוא מקש ה-Windows) |
+
 ---
 
 # חלק א׳: הקמה בסיסית (בצעו ידנית)
@@ -94,7 +143,7 @@ dir: rtl
 
 פתחו תיקייה ב-VSCode (בשלב הזה כל תיקייה ריקה מתאימה; את תיקיית הפרויקט האמיתית תיצרו במהלך השיעור). בפאנל של Claude Code, הדביקו את ה-Prompt הבא:
 
-> Help me install and verify the development tools for a course. I'm on Windows. For each tool, first check whether it's already installed (and the right version); if not, install it (prefer `winget` and run the command for me), then verify. If a tool needs a GUI installer you can't drive, give me the exact steps and wait while I do it, then help me verify and troubleshoot. Work through them one at a time and tell me the status of each.
+> Help me install and verify the development tools for a course. I'm on Windows. If this is Windows on ARM (for example a virtual machine on a Mac), install the ARM64 build of every tool. For each tool, first check whether it's already installed (and the right version); if not, install it (prefer `winget` and run the command for me), then verify. If a tool needs a GUI installer you can't drive, give me the exact steps and wait while I do it, then help me verify and troubleshoot. Work through them one at a time and tell me the status of each.
 >
 > The tools:
 >
@@ -528,6 +577,7 @@ gh auth status
 
 ביום השיעור:
 
+- [ ] 🍎 על Mac: ה-VM עם Windows עולה, וכל הסעיפים שלמטה בוצעו **בתוכו**
 - [ ] ‏Claude Code מחובר (הודעת בדיקה מקבלת תשובה)
 - [ ] ‏Visual Studio נפתח (2022 או 2026)
 - [ ] ‏SSMS מתחבר לבסיס הנתונים של הקבוצה: Azure (SQL Server Authentication), או מקומי (Windows Authentication) במסלול החלופי
