@@ -99,7 +99,7 @@ git --version          # רק אם הקבוצה עובדת עם git
 | 2 | כל ה-markdown ב-`docs/` | `Phase 2: extract analysis docs to markdown` |
 | 3 | `CLAUDE.md` | `Phase 3: add CLAUDE.md` |
 | 4 | `scripts/*.sql` | `Phase 4: database schema and stored procedures` |
-| 5 | שלד ה-C#, ישות ראשונה, מסך כניסה | `Phase 5: C# scaffold and first entity end-to-end` |
+| 5 | שלד ה-C#, כל מחלקות הישויות, מסך כניסה, מסך ראשון | `Phase 5: C# scaffold, entity classes and first screen` |
 | 6 | כל מסכי ה-CRUD | `Phase 6: all CRUD panels` |
 
 ## כשיש קונפליקט
@@ -600,24 +600,19 @@ git --version          # רק אם הקבוצה עובדת עם git
 
 > 🔄 **התחילו Session חדש לפני השלב הזה.** `/clear` לפני יצירת המסכים — שלב 5 השאיר הרבה הקשר.
 
-# שלב 6 — יצירת שאר מסכי ה-CRUD
+# שלב 6: יצירת כל שאר מסכי ה-CRUD בבת אחת
 
-בחרו מסלול אחד.
+‏Prompt אחד לכל המסכים הנותרים:
 
-## אפשרות א׳ — אחד-אחד (זהירה)
-
-> Generate `<EntityName>Panel.cs` (+ Designer + resx) for `<EntityName>`, following the same pattern as `<AlreadyDonePanel>.cs`. Wire it under `<RoleHomePanel>` (replacing the TODO placeholder). Match the entity pattern, RTL settings, and Hebrew labels from existing panels.
-
-## אפשרות ב׳ — הכול בבת אחת (מסלול ה-"וואו")
-
-> Generate CRUD panels for every entity in `CLAUDE.md` that doesn't already have one. For each:
-> - Follow the same pattern as `<AlreadyDonePanel>.cs` exactly — entity-method wiring, RTL settings, Hebrew labels, Back-button mechanism.
+> For every entity in `CLAUDE.md` that doesn't have a CRUD panel yet, generate its panel `<EntityName>Panel.cs` (+ Designer + resx). For each:
+> - Follow the same pattern as `<AlreadyDonePanel>.cs` exactly: entity-method wiring, RTL settings, Hebrew labels, Back-button mechanism.
+> - If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as `<AlreadyDoneEntity>.cs`, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
 > - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and `CLAUDE.md` to decide).
 > - Replace each role home's TODO placeholder buttons with real handlers as you go.
 >
-> Report at the end which panels you generated and which role home each was wired under.
+> Report at the end which panels (and any entity classes) you generated, and which role home each panel was wired under.
 
-בשני המסלולים: בנו, לחצו F5, ועברו על כל המסכים.
+אחר כך: בנו, לחצו F5, ועברו על כל המסכים.
 
 ---
 
