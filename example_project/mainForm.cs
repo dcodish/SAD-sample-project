@@ -38,8 +38,8 @@ namespace Example_Project
         public static void showPanel(UserControl panel)
         {
             Theme.Apply(panel);
-            //ניקוי המסך הקודם
-            instance.panelMain.Controls.Clear();
+            //ניקוי המסך הקודם ושחרור המשאבים שלו
+            Theme.ClearControls(instance.panelMain);
             //הוספת המסך החדש
             panel.Dock = DockStyle.Fill;
             instance.panelMain.Controls.Add(panel);

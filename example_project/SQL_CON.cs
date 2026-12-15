@@ -21,6 +21,12 @@ namespace Example_Project
     {
         SqlConnection conn;
 
+        /// <summary>
+        /// מה שמתודה של ישות מחזירה כשבסיס הנתונים סירב לשמור: ההודעה כבר הוצגה כאן, ולכן הטקסט ריק.
+        /// Theme.Error לא מציג טקסט ריק, וכך המשתמש רואה הודעה אחת ולא שתיים.
+        /// </summary>
+        public const string AlreadyShown = "";
+
         public SQL_CON()
         {
             // ------------------------------------------------------------
@@ -67,14 +73,15 @@ namespace Example_Project
         /// 4. סגירת החיבור (תמיד! גם אם הייתה שגיאה)
         /// </summary>
         /// <param name="cmd">פקודת SQL מוכנה עם פרמטרים</param>
+        /// <param name="announce">false לשינוי שהמשתמש לא ביקש (סימון התראה כנקראה): נשמר בלי הודעת הצלחה</param>
         /// <returns>true אם הפעולה הצליחה</returns>
-        public bool execute_non_query(SqlCommand cmd)
+        public bool execute_non_query(SqlCommand cmd, bool announce = true)
         {
             try
             {
                 connect(cmd);             // שלבים 1-2: פתיחת חיבור וקישור הפקודה אליו
                 cmd.ExecuteNonQuery();     // שלב 3: ביצוע (INSERT/UPDATE/DELETE)
-                Theme.Info("הפעולה בוצעה בהצלחה");
+                if (announce) Theme.Info("הפעולה בוצעה בהצלחה");
                 return true;
             }
             catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
@@ -114,7 +121,8 @@ namespace Example_Project
         /// 4. החזרת ה-Reader לשימוש הקוד הקורא
         ///
         /// שימו לב: החיבור לא נסגר כאן! הוא נשאר פתוח כי ה-Reader צריך אותו
-        /// כדי לקרוא את השורות. החיבור ייסגר כשה-Reader יסיים.
+        /// כדי לקרוא את השורות. מי שקורא חייב לסגור את ה-Reader בסוף (rdr.Close()),
+        /// והסגירה שלו סוגרת גם את החיבור (CloseConnection).
         /// </summary>
         /// <param name="cmd">פקודת SQL מוכנה עם פרמטרים</param>
         /// <returns>SqlDataReader לקריאת התוצאות, או null אם הייתה שגיאה</returns>
@@ -123,12 +131,14 @@ namespace Example_Project
             try
             {
                 connect(cmd);             // שלבים 1-2: פתיחת חיבור וקישור הפקודה אליו
-                SqlDataReader reader = cmd.ExecuteReader();  // שלב 3: ביצוע SELECT
+                SqlDataReader reader = cmd.ExecuteReader(     // שלב 3: ביצוע SELECT
+                    testTransaction == null ? CommandBehavior.CloseConnection : CommandBehavior.Default);
                 if (testTransaction != null) testReader = reader;
                 return reader;            // שלב 4: החזרת התוצאות
             }
             catch (Exception ex)
             {
+                conn.Close();
                 Theme.Error("שגיאה בביצוע השאילתה: " + ex.Message);
                 return null;
             }
@@ -139,7 +149,7 @@ namespace Example_Project
         /// אם אחת מהן נכשלת, אף אחת לא נשמרת. מוצגת הודעה אחת לכל הפעולות.
         /// </summary>
         /// <returns>true אם כל הפעולות נשמרו</returns>
-        public bool execute_transaction(List<SqlCommand> commands)
+        public bool execute_transaction(List<SqlCommand> commands, bool announce = true)
         {
             SqlTransaction transaction = null;
             bool testing = testTransaction != null;
@@ -162,7 +172,7 @@ namespace Example_Project
                     cmd.ExecuteNonQuery();
                 }
                 if (!testing) transaction.Commit();
-                Theme.Info("הפעולה בוצעה בהצלחה");
+                if (announce) Theme.Info("הפעולה בוצעה בהצלחה");
                 return true;
             }
             catch (Exception ex)

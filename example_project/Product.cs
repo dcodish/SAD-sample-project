@@ -78,6 +78,7 @@ namespace Example_Project
                 Product p = new Product(id, name, price, category, false);
                 Program.Products.Add(p);
             }
+            rdr.Close();   //סוגר גם את החיבור לבסיס הנתונים
         }
 
         public static Product seekProduct(int id)

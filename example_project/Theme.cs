@@ -106,10 +106,36 @@ namespace Example_Project
                 c.BackColor = behind;
                 c.ForeColor = Ink;
                 c.Font = MakeFont(BaseSize, FontStyle.Regular);
+                if (c is TabControl) StyleTabs((TabControl)c);
             }
 
             foreach (Control child in c.Controls)
-                Style(child, c.BackColor);
+                Style(child, c is TabControl ? behind : c.BackColor);    // ל-TabControl אין צבע רקע משלו
+        }
+
+        // לשוניות: הראשונה מימין, והלשונית שנבחרה בצבע הראשי
+        private static void StyleTabs(TabControl tabs)
+        {
+            tabs.RightToLeft = RightToLeft.Yes;
+            tabs.RightToLeftLayout = true;
+            tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabs.SizeMode = TabSizeMode.Fixed;
+            int width = Px(tabs, 90);
+            foreach (TabPage page in tabs.TabPages)
+            {
+                page.UseVisualStyleBackColor = false;
+                width = Math.Max(width, TextRenderer.MeasureText(page.Text, tabs.Font).Width + Px(tabs, 28));
+            }
+            tabs.ItemSize = new Size(width, Px(tabs, Compact ? 28 : 34));
+            tabs.DrawItem += (sender, e) =>
+            {
+                bool chosen = e.Index == tabs.SelectedIndex;
+                using (SolidBrush back = new SolidBrush(chosen ? Primary : Surface))
+                    e.Graphics.FillRectangle(back, e.Bounds);
+                // TextRenderer ולא DrawString: בפקד שהפריסה שלו הפוכה DrawString מצייר כתב ראי
+                TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text, tabs.Font, e.Bounds, chosen ? OnPrimary : Ink,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.RightToLeft);
+            };
         }
 
         private static void StyleLabel(Label l, string role, Color behind)
@@ -370,7 +396,7 @@ namespace Example_Project
         // =====================================================================
         public static void FillTiles(FlowLayoutPanel flow, List<MenuEntry> menu)
         {
-            flow.Controls.Clear();
+            ClearControls(flow);
             foreach (MenuEntry entry in menu)
             {
                 MenuEntry target = entry;
@@ -382,12 +408,27 @@ namespace Example_Project
             }
         }
 
+        /// <summary>
+        /// מרוקן מיכל ומשחרר את הפקדים שהיו בו. Controls.Clear לבדו לא משחרר אותם, ואחרי הרבה מעברים
+        /// בין מסכים נגמרים ל-Windows המשאבים (Error creating window handle).
+        /// השחרור נדחה לסוף הפעולה הנוכחית, כי הכפתור שנלחץ נמצא בדרך כלל במסך שמתחלף.
+        /// </summary>
+        public static void ClearControls(Control container)
+        {
+            Control[] old = container.Controls.Cast<Control>().ToArray();
+            container.Controls.Clear();
+            if (old.Length == 0) return;
+            Action release = () => { foreach (Control c in old) c.Dispose(); };
+            if (container.IsHandleCreated) container.BeginInvoke(release);
+            else release();
+        }
+
         public static void BuildMenu(Panel nav, List<MenuEntry> menu, string userName, Action logout)
         {
             bool side = Navigation == NavStyle.Side;
             int itemWidth = Px(nav, 200);
 
-            nav.Controls.Clear();
+            ClearControls(nav);
             nav.RightToLeft = RightToLeft.Yes;
             nav.BackColor = Primary;
             nav.Dock = side ? DockStyle.Right : DockStyle.Top;
@@ -483,8 +524,9 @@ namespace Example_Project
         //התשובה לשאלות אישור כשההודעות נאספות (בשימוש של ScreenTests)
         public static bool TestAnswer = false;
 
-        public static void Info(string text) { ShowMessage(text, "הודעה", MessageBoxIcon.Information); }
-        public static void Error(string text) { ShowMessage(text, "שגיאה", MessageBoxIcon.Warning); }
+        //טקסט ריק לא מוצג: כך מסומן שההודעה כבר הוצגה (SQL_CON.AlreadyShown)
+        public static void Info(string text) { if (!string.IsNullOrEmpty(text)) ShowMessage(text, "הודעה", MessageBoxIcon.Information); }
+        public static void Error(string text) { if (!string.IsNullOrEmpty(text)) ShowMessage(text, "שגיאה", MessageBoxIcon.Warning); }
 
         /// <summary>שאלת כן/לא. מחזירה true רק אם המשתמש אישר. חובה לפני מחיקה.</summary>
         public static bool Confirm(string text)

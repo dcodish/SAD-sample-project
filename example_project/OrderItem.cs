@@ -98,6 +98,7 @@ namespace Example_Project
                     Program.OrderItems.Add(item);
                 }
             }
+            rdr.Close();   //סוגר גם את החיבור לבסיס הנתונים
         }
     }
 }

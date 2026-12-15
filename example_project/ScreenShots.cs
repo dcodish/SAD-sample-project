@@ -73,12 +73,31 @@ namespace Example_Project
                 Application.DoEvents();
                 form.saveImage(Path.Combine(folder, (++count).ToString("00") + "-" + name + ".png"));
                 report.Add("OK      " + count.ToString("00") + " " + name);
+
+                // במסך עם לשוניות: תמונה נוספת לכל לשונית
+                foreach (TabControl tabs in Tabs(screen).ToList())
+                    for (int i = 1; i < tabs.TabCount; i++)
+                    {
+                        tabs.SelectedIndex = i;
+                        Application.DoEvents();
+                        form.saveImage(Path.Combine(folder, count.ToString("00") + "-" + name + "-tab" + (i + 1) + ".png"));
+                        report.Add("OK         " + name + ", tab " + tabs.TabPages[i].Text);
+                    }
             }
             catch (Exception ex)
             {
                 report.Add("ERROR   " + name + ": " + (ex.InnerException ?? ex));
             }
             foreach (string m in Theme.Messages) report.Add("        message: " + m);
+        }
+
+        private static IEnumerable<TabControl> Tabs(Control parent)
+        {
+            foreach (Control c in parent.Controls)
+            {
+                if (c is TabControl) yield return (TabControl)c;
+                foreach (TabControl inner in Tabs(c)) yield return inner;
+            }
         }
 
         private static int count;

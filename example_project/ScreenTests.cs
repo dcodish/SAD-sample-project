@@ -200,7 +200,18 @@ namespace Example_Project
         {
             T c = Screen().Controls.Find(name, true).OfType<T>().FirstOrDefault();
             if (c == null) throw new Exception("במסך " + Screen().GetType().Name + " אין פקד בשם " + name);
+            ShowTabOf(c);
             return c;
+        }
+
+        //אם הפקד נמצא בלשונית אחרת, עוברים אליה, כמו שהמשתמש היה עושה
+        private static void ShowTabOf(Control c)
+        {
+            if (c.Parent != null) ShowTabOf(c.Parent);
+            TabPage page = c as TabPage;
+            if (page == null) return;
+            ((TabControl)page.Parent).SelectedTab = page;
+            Application.DoEvents();
         }
 
         //פתיחת מסך מהתפריט של המשתמש המחובר
@@ -229,7 +240,10 @@ namespace Example_Project
                 {
                     Open(entry.Text);
                     foreach (DataGridView grid in All(Screen()).OfType<DataGridView>().ToList())
+                    {
+                        ShowTabOf(grid);
                         for (int i = 0; i < Math.Min(grid.Rows.Count, 20); i++) Select(grid, i);
+                    }
                     if (Message() != "") result = Message();
                 }
                 catch (Exception ex) { result = "שגיאה: " + (ex.InnerException ?? ex).Message; }

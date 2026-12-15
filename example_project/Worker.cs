@@ -135,6 +135,7 @@ namespace Example_Project
                 Worker w = new Worker(id, name, title, false);
                 Program.Workers.Add(w);
             }
+            rdr.Close();   //סוגר גם את החיבור לבסיס הנתונים
         }
 
         //חיפוש עובד לפי תעודת זהות

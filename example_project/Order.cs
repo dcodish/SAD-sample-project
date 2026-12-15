@@ -123,6 +123,7 @@ namespace Example_Project
                 Program.Orders.Add(o);
                 w.addOrder(o);
             }
+            rdr.Close();   //סוגר גם את החיבור לבסיס הנתונים
         }
 
         //חיפוש הזמנה לפי מזהה

@@ -68,6 +68,9 @@ All data lives in `Program.*` static lists after startup. No DB calls during nor
 ### DB Operations
 All DB access goes through stored procedures. **No ad-hoc SQL strings in application code.** This is an NFR.
 
+- **Close every reader.** Each `initXyz()` ends with `rdr.Close()` after its `while` loop. `SQL_CON.execute_query` opens the reader with `CloseConnection`, so this also closes the connection. Without it, every list that is loaded leaves a connection open.
+- **One message per action.** `SQL_CON` shows the message when the database refuses. An entity method then returns `SQL_CON.AlreadyShown` (an empty text, which `Theme.Error` does not show), not a message of its own.
+
 ### Business Logic Lives in C#
 Every rule, validation, calculation, report aggregation and multi-entity action is a method on an entity class, with the source rule (`BR-n`) in a comment. Stored procedures only load and save rows: no conditions, no calculations, no `GROUP BY`, no updates of other tables. This is a requirement of Part C.
 
@@ -137,7 +140,8 @@ RTL and the visual design come from one place, `Theme.cs`. `mainForm.showPanel` 
 ### Visual Design
 - The choices (palette, font, menu, buttons, tables, density) are the `DESIGN CHOICES` block at the top of `Theme.cs`, produced by `design/design-picker.html`. To change the design, choose again and replace that block only.
 - Panels say what a control **is** with `Tag`, and `Theme` decides how it looks: `title`, `subtitle`, `muted`, `card`, `brand`, `primary`, `danger`, `ltr`.
-- Each role's home panel defines one list of `MenuEntry`; the tiles and the menu are both built from it.
+- Each role's home panel defines one list of `MenuEntry`; the tiles and the menu are both built from it. An entry is a screen, not a use case: use cases on the same subject share one entry, about 10 entries at most.
+- **A screen with several parts** uses a `TabControl`. `Theme` gives it Hebrew direction and colors, so the panel only adds the pages.
 - Every use case in scope has a screen, or a button on one (`docs/design/screen-map.md`): manage, view (read-only), action, or report.
 - `WorkerPanel` is the model for every screen that manages or views data. What must be copied from it:
   - **Back** always calls `mainForm.showHome()`, never a fixed home panel, because the same screen can serve several roles.
