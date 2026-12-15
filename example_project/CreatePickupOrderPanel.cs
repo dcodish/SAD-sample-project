@@ -27,17 +27,17 @@ namespace Example_Project
         {
             if (comboBox_worker.SelectedIndex == -1)
             {
-                MessageBox.Show("יש לבחור עובד", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("יש לבחור עובד");
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox_totalPrice.Text))
             {
-                MessageBox.Show("יש להזין מחיר", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("יש להזין מחיר");
                 return;
             }
             if (string.IsNullOrWhiteSpace(textBox_branch.Text))
             {
-                MessageBox.Show("יש להזין סניף", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("יש להזין סניף");
                 return;
             }
 

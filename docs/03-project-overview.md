@@ -33,13 +33,19 @@ Example_Project/
 │
 │  פאנלים (WinForms Panels)
 ├── LoginPanel.cs            ← פאנל כניסה (Login)
-├── CRUDPanel.cs             ← פאנל ניהול ראשי
+├── CRUDPanel.cs             ← מסך הבית של המנהל
+├── WorkerPanel.cs           ← ניהול עובדים: רשימה + פרטים. התבנית לכל מסך CRUD
 ├── CreateWorkerPanel.cs     ← יצירת עובד חדש
 ├── UpdateDeletePanel.cs     ← עדכון/מחיקת עובד
 ├── CreateDeliveryOrderPanel.cs ← יצירת הזמנת משלוח
 ├── CreatePickupOrderPanel.cs   ← יצירת הזמנת איסוף
 ├── WatchOrdersPanel.cs      ← צפייה בהזמנות
-└── OrderDetailsPanel.cs     ← פרטי הזמנה
+├── OrderDetailsPanel.cs     ← פרטי הזמנה
+│
+│  עיצוב ותשתית ממשק
+├── Theme.cs                 ← כל העיצוב במקום אחד: צבעים, גופן, עברית, הודעות
+├── MenuEntry.cs             ← פריט בתפריט: טקסט + המסך שנפתח
+└── ScreenShots.cs           ← כלי בדיקה: מצלם את כל המסכים
 ```
 
 ## 3. ארכיטקטורה - איך הפרויקט עובד

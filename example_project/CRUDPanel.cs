@@ -1,49 +1,31 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Example_Project
 {
+    /// <summary>
+    /// מסך הבית של המנהל. רשימת הפריטים מוגדרת פעם אחת,
+    /// וממנה נבנים גם האריחים במסך הזה וגם תפריט הניווט.
+    /// </summary>
     public partial class CRUDPanel : UserControl
     {
+        //שם המשתמש המחובר, לתצוגה בתפריט. נקבע במסך הכניסה
+        public static string userName = "";
+
         public CRUDPanel()
         {
             InitializeComponent();
-        }
 
-        private void button_exit_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new LoginPanel());
-        }
+            List<MenuEntry> menu = new List<MenuEntry>();
+            menu.Add(new MenuEntry("ניהול עובדים", () => new WorkerPanel()));
+            menu.Add(new MenuEntry("יצירת עובד חדש", () => new CreateWorkerPanel()));
+            menu.Add(new MenuEntry("עדכון או מחיקת עובד", () => new UpdateDeletePanel()));
+            menu.Add(new MenuEntry("הזמנת משלוח חדשה", () => new CreateDeliveryOrderPanel()));
+            menu.Add(new MenuEntry("הזמנת איסוף חדשה", () => new CreatePickupOrderPanel()));
 
-        private void button_new_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new CreateWorkerPanel());
-        }
-
-        private void button_exist_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new UpdateDeletePanel());
-        }
-
-        private void button_delivery_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new CreateDeliveryOrderPanel());
-        }
-
-        private void button_pickup_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new CreatePickupOrderPanel());
-        }
-
-        private void back_Click(object sender, EventArgs e)
-        {
-            mainForm.showPanel(new LoginPanel());
+            Theme.FillTiles(flow_tiles, menu);
+            mainForm.showMenu(menu, userName, () => new CRUDPanel());
         }
     }
 }

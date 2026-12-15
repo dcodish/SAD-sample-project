@@ -26,6 +26,7 @@ The sections below describe the parts that are specific to *this* sample project
 | `docs/00e-use-cases.md` | VP18-style UC specs for 5 representative UCs. Two-layer format: behavioral spec + implementation notes. |
 | `order_management_use_case_diagram.html` | Interactive UC diagram. Two tabs. Click a UC to see its full spec + wireframe. |
 | `docs/01` – `docs/11` | Student guides: setup, DB, architecture, class diagram, CRUD patterns, navigation, Git, AI tools, checklist |
+| `design/` | `design-picker.html`: the page where a team chooses the look of its system. `DESIGN_DATA.md`: how Claude fills it for a project. The colour maths in the page mirrors `Theme.cs`; change both together. |
 | `example_project/` | C# WinForms source code, the reference implementation |
 | `scripts/create_database.sql` | Full DB creation script |
 

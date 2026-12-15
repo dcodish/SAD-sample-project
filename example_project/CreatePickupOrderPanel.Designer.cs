@@ -15,6 +15,8 @@ namespace Example_Project
         private void InitializeComponent()
         {
             this.label_title = new System.Windows.Forms.Label();
+            this.panel_card = new System.Windows.Forms.Panel();
+            this.table_fields = new System.Windows.Forms.TableLayoutPanel();
             this.label_worker = new System.Windows.Forms.Label();
             this.comboBox_worker = new System.Windows.Forms.ComboBox();
             this.label_orderId = new System.Windows.Forms.Label();
@@ -27,179 +29,197 @@ namespace Example_Project
             this.dateTimePicker_pickupTime = new System.Windows.Forms.DateTimePicker();
             this.label_branch = new System.Windows.Forms.Label();
             this.textBox_branch = new System.Windows.Forms.TextBox();
+            this.flow_buttons = new System.Windows.Forms.FlowLayoutPanel();
             this.Add_button = new System.Windows.Forms.Button();
             this.button_back = new System.Windows.Forms.Button();
+            this.panel_card.SuspendLayout();
+            this.table_fields.SuspendLayout();
+            this.flow_buttons.SuspendLayout();
             this.SuspendLayout();
             //
             // label_title
             //
-            this.label_title.AutoSize = true;
-            this.label_title.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold);
-            this.label_title.ForeColor = System.Drawing.SystemColors.HotTrack;
-            this.label_title.Location = new System.Drawing.Point(250, 20);
-            this.label_title.Name = "label_title";
-            this.label_title.Size = new System.Drawing.Size(300, 39);
-            this.label_title.TabIndex = 0;
+            this.label_title.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label_title.AutoSize = false;
+            this.label_title.Size = new System.Drawing.Size(906, 58);
+            this.label_title.Tag = "title";
             this.label_title.Text = "הזמנת איסוף חדשה";
+            this.label_title.TextAlign = System.Drawing.ContentAlignment.TopLeft;
+            this.label_title.Name = "label_title";
+            this.label_title.TabIndex = 0;
+            //
+            // panel_card
+            //
+            this.panel_card.Controls.Add(this.flow_buttons);
+            this.panel_card.Controls.Add(this.table_fields);
+            this.panel_card.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel_card.Padding = new System.Windows.Forms.Padding(24);
+            this.panel_card.Size = new System.Drawing.Size(560, 594);
+            this.panel_card.Tag = "card";
+            this.panel_card.Name = "panel_card";
+            this.panel_card.TabIndex = 1;
+            //
+            // table_fields
+            //
+            this.table_fields.AutoSize = true;
+            this.table_fields.ColumnCount = 2;
+            this.table_fields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
+            this.table_fields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.table_fields.Controls.Add(this.label_worker, 0, 0);
+            this.table_fields.Controls.Add(this.comboBox_worker, 1, 0);
+            this.table_fields.Controls.Add(this.label_orderId, 0, 1);
+            this.table_fields.Controls.Add(this.textBox_orderId, 1, 1);
+            this.table_fields.Controls.Add(this.label_orderDate, 0, 2);
+            this.table_fields.Controls.Add(this.dateTimePicker_orderDate, 1, 2);
+            this.table_fields.Controls.Add(this.label_totalPrice, 0, 3);
+            this.table_fields.Controls.Add(this.textBox_totalPrice, 1, 3);
+            this.table_fields.Controls.Add(this.label_pickupTime, 0, 4);
+            this.table_fields.Controls.Add(this.dateTimePicker_pickupTime, 1, 4);
+            this.table_fields.Controls.Add(this.label_branch, 0, 5);
+            this.table_fields.Controls.Add(this.textBox_branch, 1, 5);
+            this.table_fields.Dock = System.Windows.Forms.DockStyle.Top;
+            this.table_fields.RowCount = 6;
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.table_fields.Name = "table_fields";
+            this.table_fields.TabIndex = 2;
             //
             // label_worker
             //
+            this.label_worker.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_worker.AutoSize = true;
-            this.label_worker.Font = new System.Drawing.Font("David", 12F);
-            this.label_worker.Location = new System.Drawing.Point(620, 80);
-            this.label_worker.Name = "label_worker";
-            this.label_worker.Size = new System.Drawing.Size(50, 19);
-            this.label_worker.TabIndex = 1;
             this.label_worker.Text = "עובד";
+            this.label_worker.Name = "label_worker";
+            this.label_worker.TabIndex = 3;
             //
             // comboBox_worker
             //
-            this.comboBox_worker.Font = new System.Drawing.Font("David", 12F);
+            this.comboBox_worker.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboBox_worker.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox_worker.FormattingEnabled = true;
-            this.comboBox_worker.Location = new System.Drawing.Point(380, 77);
             this.comboBox_worker.Name = "comboBox_worker";
-            this.comboBox_worker.Size = new System.Drawing.Size(230, 27);
-            this.comboBox_worker.TabIndex = 2;
+            this.comboBox_worker.TabIndex = 4;
             //
             // label_orderId
             //
+            this.label_orderId.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_orderId.AutoSize = true;
-            this.label_orderId.Font = new System.Drawing.Font("David", 12F);
-            this.label_orderId.Location = new System.Drawing.Point(580, 120);
-            this.label_orderId.Name = "label_orderId";
-            this.label_orderId.Size = new System.Drawing.Size(90, 19);
-            this.label_orderId.TabIndex = 3;
             this.label_orderId.Text = "מספר הזמנה";
+            this.label_orderId.Name = "label_orderId";
+            this.label_orderId.TabIndex = 5;
             //
             // textBox_orderId
             //
-            this.textBox_orderId.Font = new System.Drawing.Font("David", 12F);
-            this.textBox_orderId.Location = new System.Drawing.Point(380, 117);
+            this.textBox_orderId.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox_orderId.Name = "textBox_orderId";
-            this.textBox_orderId.Size = new System.Drawing.Size(190, 27);
-            this.textBox_orderId.TabIndex = 4;
+            this.textBox_orderId.TabIndex = 6;
             //
             // label_orderDate
             //
+            this.label_orderDate.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_orderDate.AutoSize = true;
-            this.label_orderDate.Font = new System.Drawing.Font("David", 12F);
-            this.label_orderDate.Location = new System.Drawing.Point(580, 160);
-            this.label_orderDate.Name = "label_orderDate";
-            this.label_orderDate.Size = new System.Drawing.Size(90, 19);
-            this.label_orderDate.TabIndex = 5;
             this.label_orderDate.Text = "תאריך הזמנה";
+            this.label_orderDate.Name = "label_orderDate";
+            this.label_orderDate.TabIndex = 7;
             //
             // dateTimePicker_orderDate
             //
-            this.dateTimePicker_orderDate.Font = new System.Drawing.Font("David", 12F);
-            this.dateTimePicker_orderDate.Location = new System.Drawing.Point(380, 157);
+            this.dateTimePicker_orderDate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.dateTimePicker_orderDate.Name = "dateTimePicker_orderDate";
-            this.dateTimePicker_orderDate.Size = new System.Drawing.Size(190, 27);
-            this.dateTimePicker_orderDate.TabIndex = 6;
+            this.dateTimePicker_orderDate.TabIndex = 8;
             //
             // label_totalPrice
             //
+            this.label_totalPrice.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_totalPrice.AutoSize = true;
-            this.label_totalPrice.Font = new System.Drawing.Font("David", 12F);
-            this.label_totalPrice.Location = new System.Drawing.Point(600, 200);
-            this.label_totalPrice.Name = "label_totalPrice";
-            this.label_totalPrice.Size = new System.Drawing.Size(70, 19);
-            this.label_totalPrice.TabIndex = 7;
             this.label_totalPrice.Text = "מחיר כולל";
+            this.label_totalPrice.Name = "label_totalPrice";
+            this.label_totalPrice.TabIndex = 9;
             //
             // textBox_totalPrice
             //
-            this.textBox_totalPrice.Font = new System.Drawing.Font("David", 12F);
-            this.textBox_totalPrice.Location = new System.Drawing.Point(380, 197);
+            this.textBox_totalPrice.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.textBox_totalPrice.Name = "textBox_totalPrice";
-            this.textBox_totalPrice.Size = new System.Drawing.Size(190, 27);
-            this.textBox_totalPrice.TabIndex = 8;
+            this.textBox_totalPrice.TabIndex = 10;
             //
             // label_pickupTime
             //
+            this.label_pickupTime.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_pickupTime.AutoSize = true;
-            this.label_pickupTime.Font = new System.Drawing.Font("David", 12F);
-            this.label_pickupTime.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label_pickupTime.Location = new System.Drawing.Point(590, 250);
+            this.label_pickupTime.Text = "מועד איסוף";
             this.label_pickupTime.Name = "label_pickupTime";
-            this.label_pickupTime.Size = new System.Drawing.Size(80, 19);
-            this.label_pickupTime.TabIndex = 9;
-            this.label_pickupTime.Text = "זמן איסוף";
+            this.label_pickupTime.TabIndex = 11;
             //
             // dateTimePicker_pickupTime
             //
+            this.dateTimePicker_pickupTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.dateTimePicker_pickupTime.CustomFormat = "dd/MM/yyyy HH:mm";
-            this.dateTimePicker_pickupTime.Font = new System.Drawing.Font("David", 12F);
             this.dateTimePicker_pickupTime.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePicker_pickupTime.Location = new System.Drawing.Point(380, 247);
             this.dateTimePicker_pickupTime.Name = "dateTimePicker_pickupTime";
-            this.dateTimePicker_pickupTime.ShowUpDown = true;
-            this.dateTimePicker_pickupTime.Size = new System.Drawing.Size(190, 27);
-            this.dateTimePicker_pickupTime.TabIndex = 10;
+            this.dateTimePicker_pickupTime.TabIndex = 12;
             //
             // label_branch
             //
+            this.label_branch.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_branch.AutoSize = true;
-            this.label_branch.Font = new System.Drawing.Font("David", 12F);
-            this.label_branch.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label_branch.Location = new System.Drawing.Point(610, 290);
-            this.label_branch.Name = "label_branch";
-            this.label_branch.Size = new System.Drawing.Size(60, 19);
-            this.label_branch.TabIndex = 11;
             this.label_branch.Text = "סניף";
+            this.label_branch.Name = "label_branch";
+            this.label_branch.TabIndex = 13;
             //
             // textBox_branch
             //
-            this.textBox_branch.Font = new System.Drawing.Font("David", 12F);
-            this.textBox_branch.Location = new System.Drawing.Point(380, 287);
+            this.textBox_branch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBox_branch.MaxLength = 50;
             this.textBox_branch.Name = "textBox_branch";
-            this.textBox_branch.Size = new System.Drawing.Size(190, 27);
-            this.textBox_branch.TabIndex = 12;
+            this.textBox_branch.TabIndex = 14;
+            //
+            // flow_buttons
+            //
+            this.flow_buttons.Controls.Add(this.Add_button);
+            this.flow_buttons.Controls.Add(this.button_back);
+            this.flow_buttons.AutoSize = true;
+            this.flow_buttons.Dock = System.Windows.Forms.DockStyle.Top;
+            this.flow_buttons.Padding = new System.Windows.Forms.Padding(0, 16, 0, 0);
+            this.flow_buttons.Name = "flow_buttons";
+            this.flow_buttons.TabIndex = 15;
             //
             // Add_button
             //
-            this.Add_button.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Add_button.Font = new System.Drawing.Font("David", 14.25F, System.Drawing.FontStyle.Bold);
-            this.Add_button.Location = new System.Drawing.Point(100, 200);
-            this.Add_button.Name = "Add_button";
-            this.Add_button.Size = new System.Drawing.Size(180, 70);
-            this.Add_button.TabIndex = 13;
-            this.Add_button.Text = "הוסף הזמנה";
-            this.Add_button.UseVisualStyleBackColor = true;
+            this.Add_button.AutoSize = true;
+            this.Add_button.Tag = "primary";
+            this.Add_button.Text = "הוספת הזמנה";
             this.Add_button.Click += new System.EventHandler(this.Add_button_Click);
+            this.Add_button.Name = "Add_button";
+            this.Add_button.TabIndex = 16;
             //
             // button_back
             //
-            this.button_back.Font = new System.Drawing.Font("David", 14.25F, System.Drawing.FontStyle.Bold);
-            this.button_back.Location = new System.Drawing.Point(350, 370);
-            this.button_back.Name = "button_back";
-            this.button_back.Size = new System.Drawing.Size(131, 42);
-            this.button_back.TabIndex = 14;
+            this.button_back.AutoSize = true;
             this.button_back.Text = "חזרה";
-            this.button_back.UseVisualStyleBackColor = true;
             this.button_back.Click += new System.EventHandler(this.button_back_Click);
+            this.button_back.Name = "button_back";
+            this.button_back.TabIndex = 17;
             //
             // CreatePickupOrderPanel
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.button_back);
-            this.Controls.Add(this.Add_button);
-            this.Controls.Add(this.textBox_branch);
-            this.Controls.Add(this.label_branch);
-            this.Controls.Add(this.dateTimePicker_pickupTime);
-            this.Controls.Add(this.label_pickupTime);
-            this.Controls.Add(this.textBox_totalPrice);
-            this.Controls.Add(this.label_totalPrice);
-            this.Controls.Add(this.dateTimePicker_orderDate);
-            this.Controls.Add(this.label_orderDate);
-            this.Controls.Add(this.textBox_orderId);
-            this.Controls.Add(this.label_orderId);
-            this.Controls.Add(this.comboBox_worker);
-            this.Controls.Add(this.label_worker);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.Controls.Add(this.panel_card);
             this.Controls.Add(this.label_title);
             this.Name = "CreatePickupOrderPanel";
-            this.Size = new System.Drawing.Size(900, 500);
+            this.Padding = new System.Windows.Forms.Padding(24);
+            this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.Size = new System.Drawing.Size(954, 700);
+            this.panel_card.ResumeLayout(false);
+            this.panel_card.PerformLayout();
+            this.table_fields.ResumeLayout(false);
+            this.table_fields.PerformLayout();
+            this.flow_buttons.ResumeLayout(false);
+            this.flow_buttons.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -207,6 +227,8 @@ namespace Example_Project
         #endregion
 
         private System.Windows.Forms.Label label_title;
+        private System.Windows.Forms.Panel panel_card;
+        private System.Windows.Forms.TableLayoutPanel table_fields;
         private System.Windows.Forms.Label label_worker;
         private System.Windows.Forms.ComboBox comboBox_worker;
         private System.Windows.Forms.Label label_orderId;
@@ -219,6 +241,7 @@ namespace Example_Project
         private System.Windows.Forms.DateTimePicker dateTimePicker_pickupTime;
         private System.Windows.Forms.Label label_branch;
         private System.Windows.Forms.TextBox textBox_branch;
+        private System.Windows.Forms.FlowLayoutPanel flow_buttons;
         private System.Windows.Forms.Button Add_button;
         private System.Windows.Forms.Button button_back;
     }

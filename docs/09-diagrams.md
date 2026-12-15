@@ -135,14 +135,14 @@ erDiagram
 
     DeliveryOrders {
         int orderId PK,FK
-        varchar(100) deliveryAddress
+        nvarchar(100) deliveryAddress
         date deliveryDate
     }
 
     PickupOrders {
         int orderId PK,FK
         datetime pickupTime
-        varchar(50) branchLocation
+        nvarchar(50) branchLocation
     }
 
     Products {

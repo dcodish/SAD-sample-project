@@ -181,9 +181,10 @@ C#:  enum Status { ממתין_לאישור, בטיפול, הושלם }
 
 ### לכל מסך:
 - [ ] צרו UserControl חדש (Add > User Control), עם שם שמסתיים ב-`Panel`
-- [ ] עצבו ב-Designer (drag & drop)
-- [ ] ניווט: `mainForm.showPanel(new XYZPanel());` (ראו: `CRUDPanel.cs`, כפתורי ניווט)
-- [ ] כפתור חזרה: `mainForm.showPanel(new PreviousPanel());`
+- [ ] עצבו ב-Designer עם `TableLayoutPanel`, ‏`FlowLayoutPanel` ו-`Dock` (ראו: `WorkerPanel`). צבעים, גופנים וכיווניות מגיעים מ-`Theme`
+- [ ] הודעות רק דרך `Theme.Info`, ‏`Theme.Error` ו-`Theme.Confirm`
+- [ ] ניווט: `mainForm.showPanel(new XYZPanel());` (ראו: `CRUDPanel.cs`, רשימת `MenuEntry`)
+- [ ] כפתור חזרה: `mainForm.showHome();`
 
 ### מסך תצוגה (רשימה):
 > **דוגמה בפרויקט:** `WatchOrdersPanel.cs` (מציג הזמנות ב-DataGridView)

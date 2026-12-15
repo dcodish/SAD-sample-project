@@ -22,12 +22,12 @@ namespace Example_Project
         private void loadOrders()
         {
             DataTable dt = new DataTable();
-            dt.Columns.Add("workerId", typeof(string));
-            dt.Columns.Add("orderId", typeof(int));
-            dt.Columns.Add("orderDate", typeof(DateTime));
-            dt.Columns.Add("orderTotalPrice", typeof(int));
-            dt.Columns.Add("orderType", typeof(string));
-            dt.Columns.Add("details", typeof(string));
+            dt.Columns.Add("תעודת זהות", typeof(string));
+            dt.Columns.Add("מספר הזמנה", typeof(int));
+            dt.Columns.Add("תאריך", typeof(DateTime));
+            dt.Columns.Add("מחיר כולל", typeof(int));
+            dt.Columns.Add("סוג", typeof(string));
+            dt.Columns.Add("פרטים", typeof(string));
 
             foreach (Order o in w.getOrders())
                 {
@@ -58,7 +58,7 @@ namespace Example_Project
         {
             if (e.RowIndex < 0) return;  //לחיצה על כותרת: מתעלמים
 
-            int orderId = int.Parse(dataGridView1.Rows[e.RowIndex].Cells["orderId"].Value.ToString());
+            int orderId = int.Parse(dataGridView1.Rows[e.RowIndex].Cells["מספר הזמנה"].Value.ToString());
             Order order = Order.seekOrder(orderId);
             if (order != null)
             {

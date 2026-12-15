@@ -100,7 +100,7 @@ GO
 -- DeliveryOrders - הזמנות משלוח
 CREATE TABLE DeliveryOrders (
     orderId INT NOT NULL,
-    deliveryAddress VARCHAR(100) NULL,
+    deliveryAddress NVARCHAR(100) NULL,
     deliveryDate DATE NULL,
     CONSTRAINT PK_DELIVERY_ORDER PRIMARY KEY (orderId),
     CONSTRAINT FK_DELIVERY_ORDER FOREIGN KEY (orderId) REFERENCES Orders(orderId)
@@ -111,7 +111,7 @@ GO
 CREATE TABLE PickupOrders (
     orderId INT NOT NULL,
     pickupTime DATETIME NULL,
-    branchLocation VARCHAR(50) NULL,
+    branchLocation NVARCHAR(50) NULL,
     CONSTRAINT PK_PICKUP_ORDER PRIMARY KEY (orderId),
     CONSTRAINT FK_PICKUP_ORDER FOREIGN KEY (orderId) REFERENCES Orders(orderId)
 );
@@ -121,7 +121,7 @@ GO
 
 CREATE PROCEDURE dbo.SP_add_delivery_order
     @orderId INT,
-    @deliveryAddress VARCHAR(100),
+    @deliveryAddress NVARCHAR(100),
     @deliveryDate DATE
 AS
     INSERT INTO dbo.DeliveryOrders (orderId, deliveryAddress, deliveryDate)
@@ -131,7 +131,7 @@ GO
 CREATE PROCEDURE dbo.SP_add_pickup_order
     @orderId INT,
     @pickupTime DATETIME,
-    @branchLocation VARCHAR(50)
+    @branchLocation NVARCHAR(50)
 AS
     INSERT INTO dbo.PickupOrders (orderId, pickupTime, branchLocation)
     VALUES (@orderId, @pickupTime, @branchLocation);
@@ -217,15 +217,15 @@ GO
 
 -- הזמנת משלוח - שורה בטבלת האב + שורה בטבלת הבן
 INSERT INTO Orders VALUES ('123', 1, '2022-12-01', 200);
-INSERT INTO DeliveryOrders VALUES (1, 'Rager 12, Beer Sheva', '2022-12-05');
+INSERT INTO DeliveryOrders VALUES (1, N'רגר 12, באר שבע', '2022-12-05');
 
 -- הזמנת איסוף - שורה בטבלת האב + שורה בטבלת הבן
 INSERT INTO Orders VALUES ('345', 2, '2022-12-02', 300);
-INSERT INTO PickupOrders VALUES (2, '2022-12-03 14:00:00', 'Beer Sheva Branch');
+INSERT INTO PickupOrders VALUES (2, '2022-12-03 14:00:00', N'סניף באר שבע');
 
 -- הזמנת משלוח נוספת
 INSERT INTO Orders VALUES ('678', 3, '2022-12-03', 400);
-INSERT INTO DeliveryOrders VALUES (3, 'Herzl 5, Tel Aviv', '2022-12-07');
+INSERT INTO DeliveryOrders VALUES (3, N'הרצל 5, תל אביב', '2022-12-07');
 GO
 
 -- מוצרים

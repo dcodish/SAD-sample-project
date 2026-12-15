@@ -14,64 +14,100 @@ namespace Example_Project
 
         private void InitializeComponent()
         {
-            this.back = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.label_hint = new System.Windows.Forms.Label();
+            this.panel_list = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.flow_buttons = new System.Windows.Forms.FlowLayoutPanel();
+            this.back = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.panel_list.SuspendLayout();
+            this.flow_buttons.SuspendLayout();
             this.SuspendLayout();
-            //
-            // back
-            //
-            this.back.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
-            this.back.Location = new System.Drawing.Point(728, 426);
-            this.back.Name = "back";
-            this.back.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.back.Size = new System.Drawing.Size(117, 40);
-            this.back.TabIndex = 10;
-            this.back.Text = "חזור";
-            this.back.UseVisualStyleBackColor = true;
-            this.back.Click += new System.EventHandler(this.back_Click);
             //
             // label1
             //
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(177)));
-            this.label1.Location = new System.Drawing.Point(302, 37);
+            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label1.AutoSize = false;
+            this.label1.Size = new System.Drawing.Size(906, 58);
+            this.label1.Tag = "title";
+            this.label1.Text = "ההזמנות שלי";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.TopLeft;
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(254, 39);
-            this.label1.TabIndex = 11;
-            this.label1.Text = "הזמנות העובדים";
+            this.label1.TabIndex = 0;
+            //
+            // label_hint
+            //
+            this.label_hint.AutoSize = false;
+            this.label_hint.Dock = System.Windows.Forms.DockStyle.Top;
+            this.label_hint.Size = new System.Drawing.Size(906, 30);
+            this.label_hint.Tag = "muted";
+            this.label_hint.Text = "לחיצה על הזמנה פותחת את הפרטים שלה";
+            this.label_hint.Name = "label_hint";
+            this.label_hint.TabIndex = 1;
+            //
+            // panel_list
+            //
+            this.panel_list.Controls.Add(this.dataGridView1);
+            this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel_list.Padding = new System.Windows.Forms.Padding(1);
+            this.panel_list.Tag = "card";
+            this.panel_list.Name = "panel_list";
+            this.panel_list.TabIndex = 2;
             //
             // dataGridView1
             //
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(100, 100);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(700, 300);
-            this.dataGridView1.TabIndex = 12;
+            this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataGridView1.ReadOnly = true;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.TabIndex = 3;
+            //
+            // flow_buttons
+            //
+            this.flow_buttons.Controls.Add(this.back);
+            this.flow_buttons.AutoSize = true;
+            this.flow_buttons.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.flow_buttons.Padding = new System.Windows.Forms.Padding(0, 12, 0, 0);
+            this.flow_buttons.Name = "flow_buttons";
+            this.flow_buttons.TabIndex = 4;
+            //
+            // back
+            //
+            this.back.AutoSize = true;
+            this.back.Text = "יציאה";
+            this.back.Click += new System.EventHandler(this.back_Click);
+            this.back.Name = "back";
+            this.back.TabIndex = 5;
             //
             // WatchOrdersPanel
             //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.dataGridView1);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.Controls.Add(this.panel_list);
+            this.Controls.Add(this.flow_buttons);
+            this.Controls.Add(this.label_hint);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.back);
             this.Name = "WatchOrdersPanel";
-            this.Size = new System.Drawing.Size(900, 500);
+            this.Padding = new System.Windows.Forms.Padding(24);
+            this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.Size = new System.Drawing.Size(954, 700);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.panel_list.ResumeLayout(false);
+            this.panel_list.PerformLayout();
+            this.flow_buttons.ResumeLayout(false);
+            this.flow_buttons.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
 
         #endregion
 
-        private System.Windows.Forms.Button back;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label_hint;
+        private System.Windows.Forms.Panel panel_list;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.FlowLayoutPanel flow_buttons;
+        private System.Windows.Forms.Button back;
     }
 }

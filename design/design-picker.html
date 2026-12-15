@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בוחרים עיצוב למערכת</title>
+<!-- The team's own content comes from design-data.js, which Claude writes next to this file.
+     Without it the page shows the sample project. The colour maths mirrors Theme.cs: change both together. -->
+<script src="design-data.js" onerror="window.NO_DATA=true"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eceff3; color: #1d2630; font-size: 15px; line-height: 1.5; }
+  header.page { background: #fff; border-bottom: 1px solid #d5dbe2; padding: 14px 24px; }
+  header.page h1 { margin: 0; font-size: 22px; }
+  header.page p { margin: 2px 0 0; color: #55616e; }
+  .wrap { display: grid; grid-template-columns: 400px minmax(0, 1fr); min-height: calc(100vh - 80px); }
+  .side { background: #fff; border-left: 1px solid #d5dbe2; padding: 18px 22px 30px; }
+  .side h2 { font-size: 16px; margin: 22px 0 8px; }
+  .side > h2:first-child { margin-top: 0; }
+  .side h2 small { font-weight: 400; color: #66727f; font-size: 13px; }
+  button { font: inherit; cursor: pointer; }
+  .opt { border: 1px solid #cbd3dc; background: #fff; border-radius: 6px; padding: 8px 10px; text-align: right; color: inherit; }
+  .opt:hover { border-color: #7b8896; }
+  .opt[aria-pressed=true] { border-color: #1d2630; box-shadow: 0 0 0 1px #1d2630; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #4a90d9; outline-offset: 1px; }
+  .designs { display: grid; gap: 8px; }
+  .design { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; }
+  .design b { font-size: 15px; }
+  .design span.why { grid-column: 1 / -1; color: #55616e; font-size: 13.5px; }
+  .chips { display: flex; border-radius: 4px; overflow: hidden; height: 20px; border: 1px solid #cbd3dc; }
+  .chips i { width: 22px; }
+  .palettes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .palette { display: grid; gap: 5px; font-size: 13.5px; }
+  .palette .chips i { flex: 1; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row .opt { flex: 1 1 auto; text-align: center; }
+  .own { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .own label { font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
+  .own input { width: 46px; height: 30px; padding: 1px; border: 1px solid #cbd3dc; border-radius: 4px; background: #fff; }
+  .side input[type=text], .side textarea { width: 100%; font: inherit; padding: 7px 10px; border: 1px solid #cbd3dc; border-radius: 6px; margin-bottom: 8px; }
+  .stage { padding: 18px 24px 30px; min-width: 0; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .tabs .opt { padding: 7px 16px; }
+  .tabs .note { color: #55616e; font-size: 13.5px; margin-inline-start: auto; }
+  .frame { border: 1px solid #aeb8c3; background: #fff; overflow: hidden; }
+  .bar { height: 30px; background: #f0f2f5; border-bottom: 1px solid #d5dbe2; display: flex; align-items: center; padding: 0 12px; font-size: 13px; }
+  .view { position: relative; overflow: hidden; }
+  .finish { background: #fff; border: 1px solid #d5dbe2; border-radius: 8px; padding: 16px 20px; margin-top: 16px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .finish div { flex: 1 1 300px; }
+  .finish b { font-size: 17px; }
+  .finish p { margin: 2px 0 0; color: #55616e; }
+  .copy { background: #1d2630; color: #fff; border: 0; border-radius: 6px; padding: 12px 26px; font-size: 17px; font-weight: 700; }
+  .copy:hover { background: #36424f; }
+  pre { direction: ltr; text-align: left; background: #f5f7f9; border: 1px solid #d5dbe2; border-radius: 6px; padding: 12px; white-space: pre-wrap; font-size: 12.5px; max-height: 300px; overflow: auto; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: #55616e; }
+
+  /* The preview: 1180x700, the size of the real window, scaled to fit. Square corners and flat colours, like WinForms. */
+  .app { width: 1180px; height: 700px; position: absolute; top: 0; right: 0; transform-origin: top right; display: flex; background: var(--bg); color: var(--ink); font-size: var(--fs); line-height: 1.35; }
+  .app.nav-top { flex-direction: column; }
+  .app .nav { background: var(--primary); color: var(--on); padding: 12px 10px; flex: 0 0 auto; }
+  .app.nav-side .nav { width: 226px; }
+  .app.nav-top .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+  .app .nav .name { font-weight: 700; font-size: calc(var(--fs) + 5.3px); padding: 4px 8px 4px; }
+  .app.nav-top .nav .name { padding-inline-end: 18px; }
+  .app .nav .hi { opacity: .86; padding: 0 8px 14px; }
+  .app.nav-top .nav .hi { padding: 0 8px; }
+  .app .nav .it { min-height: var(--h); display: flex; align-items: center; padding: 0 12px; }
+  .app .nav .it:hover { background: var(--navhover); }
+  .app .main { flex: 1; min-width: 0; padding: 24px; display: flex; flex-direction: column; }
+  .app h3 { margin: 0 0 18px; font-size: var(--title); line-height: 40px; color: var(--ptext); }
+  .app .card { background: var(--surface); border: 1px solid var(--border); }
+  .app .tiles { display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start; }
+  .app .tile { width: var(--tw); height: var(--th); background: var(--surface); border: 1px solid var(--border); border-right: 6px solid var(--accent); display: flex; align-items: center; padding: 0 18px; font-weight: 700; font-size: calc(var(--fs) + 2px); color: var(--ptext); }
+  .app .split { flex: 1; display: flex; gap: 20px; min-height: 0; }
+  .app .details { width: 350px; padding: 20px; flex: 0 0 auto; }
+  .app .sub { font-weight: 700; font-size: calc(var(--fs) + 2.7px); color: var(--ptext); margin-bottom: 16px; }
+  .app .f { display: grid; grid-template-columns: 100px 1fr; align-items: center; margin-bottom: var(--gap); }
+  .app .in { border: 1px solid #7a7a7a; height: 27px; background: var(--surface); padding: 2px 6px; white-space: nowrap; overflow: hidden; }
+  .app .in.ltr { direction: ltr; text-align: right; }
+  .app .in.sel { border-color: #c4c4c4; display: flex; justify-content: space-between; align-items: center; }
+  .app .in.sel::after { content: "⌄"; line-height: 10px; margin-bottom: 6px; }
+  .app .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .app .b { min-width: 96px; min-height: var(--h); display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid var(--border); background: var(--surface); padding: 0 12px; }
+  .app .b.p { background: var(--pb); color: var(--pf); border-color: var(--pe); }
+  .app .b.d { background: var(--db); color: var(--df); border-color: var(--de); }
+  .app .list { flex: 1; min-width: 0; overflow: hidden; }
+  .app table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .app th, .app td { text-align: right; padding: 0 12px; height: var(--rh); border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app th { height: var(--hh); background: var(--headb); color: var(--headf); }
+  .app tr.alt td { background: var(--alt); }
+  .app tr.on td { background: var(--sel); }
+  .app .brand { background: var(--primary); color: var(--on); flex: 0 0 auto; padding: 46px 40px; }
+  .app.split-login .brand { width: 420px; }
+  .app.banner-login { flex-direction: column; }
+  .app.banner-login .brand { height: 200px; }
+  .app .brand .name { font-weight: 700; font-size: var(--title); margin-bottom: 10px; }
+  .app .brand .tag { opacity: .88; }
+  .app .center { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .app .login { width: 374px; padding: 28px; }
+  .app .login .in { margin: 4px 0 16px; }
+  .app .login .b { width: 100%; margin-top: 8px; min-height: 44px; }
+  .stage { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; }
+  @media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } .side { border-left: 0; } .stage { order: -1; position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1 id="pageTitle"></h1>
+  <p>התחילו מעיצוב שלם, ואז החליפו כל חלק שתרצו. התצוגה משתנה מיד. בסוף מעתיקים את הבחירה ומדביקים אותה ב-Claude Code.</p>
+</header>
+<div class="wrap">
+  <section class="side" aria-label="אפשרויות">
+    <h2>1. נקודת התחלה <small>עיצובים שלמים</small></h2>
+    <div class="designs" id="designs"></div>
+    <h2>2. צבעים</h2>
+    <div class="palettes" id="palettes"></div>
+    <div class="own">
+      <label><input type="color" id="ownPrimary"> צבע ראשי משלכם</label>
+      <label><input type="color" id="ownAccent"> צבע הדגשה משלכם</label>
+    </div>
+    <div id="groups"></div>
+    <h2>שם ותיאור</h2>
+    <input type="text" id="systemName" aria-label="שם המערכת" maxlength="40">
+    <input type="text" id="tagline" aria-label="משפט תיאור" maxlength="90">
+    <h2>עוד משהו שחשוב לכם? <small>לא חובה</small></h2>
+    <textarea id="notes" rows="3" placeholder="למשל: הלוגו שלנו נמצא ב-docs/logo.png"></textarea>
+  </section>
+  <section class="stage" aria-label="תצוגה מקדימה">
+    <div class="tabs" id="tabs"></div>
+    <div class="frame"><div class="bar" id="bar"></div><div class="view" id="view"></div></div>
+    <div class="finish">
+      <div><b>מרוצים?</b><p>העתיקו, חזרו ל-VS Code והדביקו בשיחה עם Claude Code.</p></div>
+      <button class="copy" id="copy">העתקה ל-Claude</button>
+    </div>
+    <details id="more"><summary>מה בדיוק מועתק?</summary><pre id="out"></pre></details>
+  </section>
+</div>
+<script>
+const SAMPLE = {
+  systemName: "ניהול הזמנות",
+  tagline: "כל ההזמנות, המשלוחים והעובדים במקום אחד",
+  user: "נועה",
+  menu: ["ניהול עובדים", "ניהול מוצרים", "הזמנת משלוח חדשה", "הזמנת איסוף חדשה", "דוח הזמנות"],
+  screen: {
+    title: "ניהול עובדים", formTitle: "עדכון עובד", newLabel: "עובד חדש",
+    fields: [
+      { label: "תעודת זהות", value: "345", type: "text" },
+      { label: "שם מלא", value: "ליאל כהן", type: "text" },
+      { label: "טלפון", value: "054-1234567", type: "ltr" },
+      { label: "תפקיד", value: "ראש צוות", type: "select" }
+    ],
+    columns: ["תעודת זהות", "שם מלא", "תפקיד"],
+    rows: [["1111", "נועה לוי", "מנהל משמרת"], ["345", "ליאל כהן", "ראש צוות"], ["678", "יואב מזרחי", "עובד חדש"], ["702", "דנה פרץ", "עובד חדש"], ["811", "עומר ביטון", "ראש צוות"]]
+  },
+  palettes: [],
+  designs: [
+    { name: "מוקד תפעול", why: "תפריט קבוע בצד: מעבר מהיר בין הזמנות, עובדים ומוצרים לאורך כל המשמרת.", palette: "ים עמוק", nav: "Side", login: "Split", buttons: "Solid", tables: "Striped", font: "Segoe UI", density: "Comfortable" },
+    { name: "לוח עבודה צפוף", why: "הרבה שורות במסך אחד, למי שעובד מול רשימות ארוכות.", palette: "גרפיט", nav: "Top", login: "Banner", buttons: "Outline", tables: "Lines", font: "Arial", density: "Compact" },
+    { name: "דלפק שירות", why: "אריחים גדולים וברורים, לעובדים שמשתמשים במערכת מדי פעם.", palette: "טורקיז", nav: "Tiles", login: "Split", buttons: "Solid", tables: "Header", font: "Segoe UI", density: "Comfortable" },
+    { name: "חנות שכונתית", why: "צבעים חמים וכפתורים רכים, לעסק קטן עם אופי אישי.", palette: "טרקוטה", nav: "Side", login: "Banner", buttons: "Soft", tables: "Striped", font: "Gisha", density: "Comfortable" }
+  ]
+};
+const PALETTES = [
+  { name: "ים עמוק", primary: "#1F4E79", accent: "#E08E45", background: "#F3F6FA", surface: "#FFFFFF", ink: "#1F2933" },
+  { name: "טורקיז", primary: "#0F6E73", accent: "#E8A33D", background: "#F0F7F7", surface: "#FFFFFF", ink: "#17302F" },
+  { name: "יער", primary: "#2F5D3A", accent: "#C98B2B", background: "#F4F7F1", surface: "#FFFFFF", ink: "#22301F" },
+  { name: "שזיף", primary: "#5B3A73", accent: "#D98BA3", background: "#F7F4FA", surface: "#FFFFFF", ink: "#2C2235" },
+  { name: "ורוד עתיק", primary: "#A34A68", accent: "#6F9A8D", background: "#FBF5F6", surface: "#FFFFFF", ink: "#38242B" },
+  { name: "טרקוטה", primary: "#A6492B", accent: "#3D7A78", background: "#FAF5F1", surface: "#FFFFFF", ink: "#35261F" },
+  { name: "גרפיט", primary: "#37424D", accent: "#2E8BC0", background: "#F3F4F5", surface: "#FFFFFF", ink: "#20262C" },
+  { name: "חרדל וכחול", primary: "#F2B632", accent: "#23406B", background: "#FBF8EF", surface: "#FFFFFF", ink: "#23303F" }
+];
+const GROUPS = [
+  ["nav", "3. ניווט", { Side: "תפריט בצד", Top: "תפריט למעלה", Tiles: "אריחים במסך הבית" }],
+  ["login", "4. מסך הכניסה", { Split: "מחולק לשניים", Banner: "פס עליון" }],
+  ["buttons", "5. כפתורים", { Solid: "מלאים", Soft: "גוון בהיר", Outline: "מסגרת" }],
+  ["tables", "6. טבלאות", { Striped: "שורות מתחלפות", Lines: "קווים נקיים", Header: "כותרת צבעונית" }],
+  ["font", "7. גופן", { "Segoe UI": "Segoe UI", "Arial": "Arial", "Gisha": "Gisha", "David": "David" }],
+  ["density", "8. צפיפות", { Comfortable: "מרווח", Compact: "צפוף" }]
+];
+const P = Object.assign({}, SAMPLE, window.PROJECT || {});
+P.screen = Object.assign({}, SAMPLE.screen, P.screen || {});
+const palettes = (P.palettes || []).concat(PALETTES);
+const designs = P.designs && P.designs.length ? P.designs : SAMPLE.designs;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// --- colour maths, the same as Theme.cs
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const hex = a => "#" + a.map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+const mix = (a, b, k) => hex(rgb(a).map((v, i) => Math.round(v * k + rgb(b)[i] * (1 - k))));
+const lum = h => { const v = rgb(h).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const contrast = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+const textOn = b => contrast("#FFFFFF", b) >= 4.5 || contrast("#FFFFFF", b) >= contrast("#1A1A1A", b) ? "#FFFFFF" : "#1A1A1A";
+const readable = (c, b) => { const t = textOn(b); for (let k = 10; k > 0; k--) { const m = mix(c, t, k / 10); if (contrast(m, b) >= 4.5) return m; } return t; };
+
+let state, screen = "home";
+const KEY = "design:" + P.systemName;
+function useDesign(i) {
+  const d = designs[i], pal = palettes.find(p => p.name === d.palette) || palettes[0];
+  state = { design: i, palette: pal.name, colors: { ...pal }, nav: d.nav || "Side", login: d.login || "Split", buttons: d.buttons || "Solid",
+            tables: d.tables || "Striped", font: d.font || "Segoe UI", density: d.density || "Comfortable",
+            systemName: state ? state.systemName : P.systemName, tagline: state ? state.tagline : P.tagline, notes: state ? state.notes : "" };
+}
+useDesign(0);
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.colors) state = saved; } catch (e) { }
+
+function vars() {
+  const c = state.colors, compact = state.density === "Compact", px = pt => (pt * 4 / 3).toFixed(1) + "px", danger = "#B3261E";
+  const look = main => state.buttons === "Solid" ? [main, textOn(main), main]
+    : state.buttons === "Soft" ? [mix(main, c.surface, .28), readable(main, mix(main, c.surface, .28)), mix(main, c.surface, .28)]
+    : [c.surface, readable(main, c.surface), main];
+  const p = look(c.primary), d = look(danger);
+  const headb = state.tables === "Header" ? c.primary : state.tables === "Striped" ? mix(c.primary, c.surface, .14) : c.surface;
+  return { bg: c.background, surface: c.surface, ink: c.ink, primary: c.primary, accent: c.accent, on: textOn(c.primary),
+    ptext: readable(c.primary, c.surface), border: mix(c.ink, c.surface, .18), navhover: mix(textOn(c.primary), c.primary, .16),
+    pb: p[0], pf: p[1], pe: p[2], db: d[0], df: d[1], de: d[2], headb, headf: state.tables === "Header" ? textOn(c.primary) : readable(c.primary, headb),
+    alt: state.tables === "Striped" ? mix(c.primary, c.surface, .05) : c.surface, sel: mix(c.primary, c.surface, .22),
+    fs: px(compact ? 9.75 : 10.75), title: px(compact ? 17 : 20), h: compact ? "32px" : "40px", gap: compact ? "6px" : "12px",
+    rh: compact ? "28px" : "38px", hh: compact ? "32px" : "42px", tw: compact ? "200px" : "230px", th: compact ? "78px" : "104px" };
+}
+function appHtml(which) {
+  const s = P.screen, style = Object.entries(vars()).map(([k, v]) => "--" + k + ":" + v).join(";") + ";font-family:'" + state.font + "','Segoe UI',sans-serif";
+  if (which === "login") return `<div class="app ${state.login === "Split" ? "split-login" : "banner-login"}" style="${style}">
+    <div class="brand"><div class="name">${esc(state.systemName)}</div><div class="tag">${esc(state.tagline)}</div></div>
+    <div class="center"><div class="card login"><div class="sub">כניסה למערכת</div>שם משתמש<div class="in"></div>סיסמה<div class="in"></div><div class="b p">כניסה</div></div></div></div>`;
+  const items = state.nav === "Tiles" ? ["מסך הבית"] : P.menu;
+  const nav = `<div class="nav"><div class="name">${esc(state.systemName)}</div><div class="hi">שלום, ${esc(P.user)}</div>` +
+    items.map(m => `<div class="it">${esc(m)}</div>`).join("") + `<div class="it">יציאה</div></div>`;
+  const home = `<h3>מסך הבית</h3><div class="tiles">${P.menu.map(m => `<div class="tile">${esc(m)}</div>`).join("")}</div>`;
+  const crud = `<h3>${esc(s.title)}</h3><div class="split"><div class="card details"><div class="sub">${esc(s.formTitle)}</div>` +
+    s.fields.map(f => `<div class="f"><span>${esc(f.label)}</span><div class="in ${f.type === "ltr" ? "ltr" : f.type === "select" ? "sel" : ""}">${esc(f.value)}</div></div>`).join("") +
+    `<div class="btns"><div class="b p">שמירה</div><div class="b d">מחיקה</div><div class="b">${esc(s.newLabel)}</div><div class="b">חזרה</div></div></div>
+    <div class="card list"><table><tr>${s.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr>` +
+    s.rows.map((r, i) => `<tr class="${i === 1 ? "on" : i % 2 ? "alt" : ""}">${r.map(v => `<td><bdi>${esc(v)}</bdi></td>`).join("")}</tr>`).join("") + `</table></div></div>`;
+  return `<div class="app ${state.nav === "Side" ? "nav-side" : "nav-top"}" style="${style}">${nav}<div class="main">${which === "home" ? home : crud}</div></div>`;
+}
+const cs = s => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\s+/g, " ").trim() + '"';
+function prompt() {
+  const c = state.colors;
+  const block = `// === DESIGN CHOICES START ===
+public static readonly string SystemName = ${cs(state.systemName)};
+public static readonly string Tagline = ${cs(state.tagline)};
+public static readonly string LogoFile = "";
+public static readonly Color Primary = Hex("${c.primary}");
+public static readonly Color Accent = Hex("${c.accent}");
+public static readonly Color Background = Hex("${c.background}");
+public static readonly Color Surface = Hex("${c.surface}");
+public static readonly Color Ink = Hex("${c.ink}");
+public static readonly string FontName = "${state.font}";
+public static readonly NavStyle Navigation = NavStyle.${state.nav};
+public static readonly LoginStyle Login = LoginStyle.${state.login};
+public static readonly ButtonLook Buttons = ButtonLook.${state.buttons};
+public static readonly TableLook Tables = TableLook.${state.tables};
+public static readonly Density Spacing = Density.${state.density};
+// === DESIGN CHOICES END ===`;
+  return `We chose the design of our system in docs/design/design-picker.html. Apply it:
+
+1. If our project does not have Theme.cs, MenuEntry.cs and ScreenShots.cs yet, copy them from cloned/example_project/ into our project. Change only the namespace.
+2. In our Theme.cs, replace everything from the DESIGN CHOICES START line to the DESIGN CHOICES END line with exactly this block:
+
+${block}
+
+   If we mention a logo below, copy the image into our project, have the csproj copy it to the output folder, and set LogoFile to its file name.
+
+3. Save the same block in docs/design/design-choice.md.
+4. In CLAUDE.md, add or update a short "Visual Design" section: the design lives only in Theme.cs; mainForm.showPanel applies it to every screen; panels never set colors, fonts or RightToLeft themselves; they mark roles with Tag, use layout panels and follow cloned/example_project/WorkerPanel.
+5. If our project already has screens, connect them: update mainForm and Program.Main to work like the sample's, replace MessageBox.Show with Theme.Info, Theme.Error and Theme.Confirm, and rebuild the layout of every panel's Designer.cs to follow the sample. This is a large job, one panel after another, so do not stop in the middle. What the buttons do stays the same: keep every control name, event handler, rule and calculation.
+6. Build and fix any error. If there are screens, run the --screens mode described in ScreenShots.cs, look at every image, and fix what does not look right in Hebrew.
+${state.notes.trim() ? "\nAlso important to us (in Hebrew): " + state.notes.trim() + "\n" : ""}
+Answer in Hebrew.`;
+}
+function press(el, on) { el.setAttribute("aria-pressed", on); }
+function chips(c) { return `<span class="chips">${[c.primary, c.accent, c.background].map(x => `<i style="background:${x}"></i>`).join("")}</span>`; }
+function controls() {
+  $("designs").innerHTML = designs.map((d, i) => { const c = palettes.find(p => p.name === d.palette) || palettes[0];
+    return `<button class="opt design" data-d="${i}"><b>${esc(d.name)}</b>${chips(c)}<span class="why">${esc(d.why)}</span></button>`; }).join("");
+  $("palettes").innerHTML = palettes.map((p, i) => `<button class="opt palette" data-p="${i}">${chips(p)}${esc(p.name)}</button>`).join("");
+  $("groups").innerHTML = GROUPS.map(([k, t, o]) => `<h2>${t}</h2><div class="row">${Object.entries(o).map(([v, l]) =>
+    `<button class="opt" data-g="${k}" data-v="${v}"${k === "font" ? ` style="font-family:'${v}'"` : ""}>${l}${k === "font" ? " אבג" : ""}</button>`).join("")}</div>`).join("");
+  $("tabs").innerHTML = [["login", "מסך הכניסה"], ["home", "מסך הבית"], ["crud", "מסך ניהול"]].map(([v, l]) => `<button class="opt" data-t="${v}">${l}</button>`).join("") +
+    `<span class="note">התצוגה קרובה מאוד למערכת האמיתית, לא זהה לגמרי.</span>`;
+}
+function render() {
+  $("pageTitle").textContent = "בוחרים עיצוב: " + state.systemName;
+  $("bar").textContent = state.systemName;
+  $("view").innerHTML = appHtml(screen);
+  const scale = $("view").clientWidth / 1180;
+  $("view").firstElementChild.style.transform = `scale(${scale})`;
+  $("view").style.height = 700 * scale + "px";
+  document.querySelectorAll("[data-d]").forEach(b => press(b, +b.dataset.d === state.design));
+  document.querySelectorAll("[data-p]").forEach(b => press(b, palettes[b.dataset.p].name === state.palette));
+  document.querySelectorAll("[data-g]").forEach(b => press(b, state[b.dataset.g] === b.dataset.v));
+  document.querySelectorAll("[data-t]").forEach(b => press(b, b.dataset.t === screen));
+  $("ownPrimary").value = state.colors.primary.toLowerCase(); $("ownAccent").value = state.colors.accent.toLowerCase();
+  for (const id of ["systemName", "tagline", "notes"]) if ($(id).value !== state[id]) $(id).value = state[id];
+  $("out").textContent = prompt();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { }
+}
+controls();
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.d) useDesign(+b.dataset.d);
+  else if (b.dataset.p) { const p = palettes[b.dataset.p]; state.palette = p.name; state.colors = { ...p }; state.design = -1; }
+  else if (b.dataset.g) { state[b.dataset.g] = b.dataset.v; state.design = -1; }
+  else if (b.dataset.t) screen = b.dataset.t;
+  else if (b.id === "copy") { copy(); return; }
+  render();
+});
+$("ownPrimary").oninput = e => { state.colors.primary = e.target.value.toUpperCase(); state.colors.background = mix(state.colors.primary, "#FFFFFF", .05); state.palette = ""; state.design = -1; render(); };
+$("ownAccent").oninput = e => { state.colors.accent = e.target.value.toUpperCase(); state.palette = ""; state.design = -1; render(); };
+for (const id of ["systemName", "tagline", "notes"]) $(id).oninput = e => { state[id] = e.target.value; render(); };
+async function copy() {
+  let ok = false;
+  try { await navigator.clipboard.writeText(prompt()); ok = true; }
+  catch (e) { const t = document.createElement("textarea"); t.value = prompt(); document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); }
+  $("copy").textContent = ok ? "הועתק. הדביקו ב-Claude Code" : "ההעתקה נכשלה. העתיקו מהתיבה למטה";
+  if (!ok) $("more").open = true;
+  setTimeout(() => $("copy").textContent = "העתקה ל-Claude", 4000);
+}
+addEventListener("resize", render);
+render();
+</script>
+</body>
+</html>

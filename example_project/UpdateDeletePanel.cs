@@ -26,7 +26,7 @@ namespace Example_Project
             exist_Worker = Worker.seekWorker(textBox_id.Text);
             if (exist_Worker == null)
             {
-                MessageBox.Show("עובד לא נמצא", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("עובד לא נמצא");
                 return;
             }
             button_delete.Show();
@@ -53,6 +53,7 @@ namespace Example_Project
 
         private void button_delete_Click(object sender, EventArgs e)
         {
+            if (!Theme.Confirm("למחוק את " + exist_Worker.getName() + "? גם ההזמנות שלו יימחקו.")) return;
             exist_Worker.deleteWorker();
             mainForm.showPanel(new CRUDPanel());
         }

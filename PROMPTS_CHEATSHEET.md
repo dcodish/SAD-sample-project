@@ -674,7 +674,20 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 > `BR-n` says [the rule, in our words]. The method `<Class>.<method>` does [what it does]. Fix the method and check that no other method repeats the mistake.
 
-## 5.5: עיצוב ויצירת מסך הכניסה
+## 5.5 א׳: בוחרים עיצוב
+
+לפני שנבנה מסך אחד. גם מי שכבר בנה מסכים מריץ את זה (אחרי commit), וממשיך ישר ל-6.2.
+
+> Prepare a design picker for our project, so that we can choose how our system will look before any screen is built.
+>
+> 1. Update the sample project: `git -C cloned pull`. Then read `cloned/design/DESIGN_DATA.md`.
+> 2. Copy `cloned/design/design-picker.html` to `docs/design/design-picker.html`, unchanged.
+> 3. Read `CLAUDE.md`, `docs/org-analysis/01-organization.md`, `docs/org-analysis/03-problems.md`, the actors in `docs/00e-use-cases.md` and `docs/00a-data-dictionary.md`. Understand who uses the system, in what situation, and what the organization is like. Then write `docs/design/design-data.js` as described in `DESIGN_DATA.md`: our real entities, fields and menu items, two color palettes that come from our domain, and four different designs, each with a reason that fits only our project.
+> 4. Open the page in the browser for us and stop. Do not write any C# yet: we will choose, and paste our choice here.
+
+בדף שנפתח בוחרים עיצוב, מחליפים מה שרוצים, לוחצים **העתקה ל-Claude** ומדביקים באותה שיחה.
+
+## 5.5 ב׳: מסך הכניסה ומסכי הבית
 
 > Read `docs/design/class-diagram.md`, `docs/00e-use-cases.md`, and the UC and actor information in `CLAUDE.md`. Identify the human actors in this project.
 >
@@ -682,18 +695,19 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 >
 > Decide whether the entry flow should be:
 > (a) Login → per-role home panels: when multiple human actors with distinct screens.
-> (b) Flat menu on `mainForm`: only when single actor or no credentials anywhere.
+> (b) No login, straight to one home panel: only when single actor or no credentials anywhere.
 >
 > Tell me which design you've chosen, name every credential-holding entity and the home panel each routes to, and ask for my confirmation before generating any files.
 >
-> Once I confirm, generate the entry-flow files in one batch:
+> Once I confirm, generate the entry-flow files in one batch (so they compile together). Work exactly like the sample's `mainForm`, `LoginPanel`, `CRUDPanel` and `Program.Main`: screens are laid out with layout panels, roles are marked with `Tag`, and all colors, fonts and RTL come from `Theme`.
 >
-> - `mainForm.cs` (+ Designer + resx): matches the sample's pattern, hosts `showPanel(UserControl)`. Entry point loads `LoginPanel` first.
-> - If (a):
->   - `LoginPanel.cs` (+ Designer + resx): email + password, Hebrew labels, multi-table credential check (iterate every credential-holding entity's `Program.Xs` list), route to the matching role home on success, Hebrew error on failure.
->   - Optional dev shortcut button ("כניסת מפתח") to bypass auth and open a debug panel.
->   - One `<Role>HomePanel.cs` (+ Designer + resx) per role. Placeholder buttons for that role's UCs (read from `docs/00e-use-cases.md`), wired to `MessageBox.Show("TODO")`.
-> - If (b): `mainForm` opens directly to a flat menu of placeholder UC buttons.
+> - `mainForm.cs` (+ Designer): `showPanel(UserControl)`, which calls `Theme.Apply`, and `showMenu`, `hideMenu` and `showHome`. **Its entry point loads `LoginPanel` first**, not a home panel directly.
+> - `Program.Main`: `Theme.InitHebrew()`, the error handling with `error.log`, and the `--screens` mode.
+> - If you chose (a):
+>   - `LoginPanel.cs` (+ Designer): email + password fields, login button, the brand area with the system name. On click, go through every credential-holding entity's in-memory list (`Program.Employees`, `Program.UserProfiles`, etc.) in priority order, match email + password, and open the role's home on the first match. Show a Hebrew message with `Theme.Error` if there is no match. Per `PATTERNS.md`, login is a technical artifact, not a UC.
+>   - **Optional dev shortcut**: a small secondary button labelled "כניסת מפתח" that skips authentication and opens a panel listing every panel in the app. Useful for development; remove it before submission.
+>   - One `<Role>HomePanel.cs` (+ Designer) per role, built like the sample's `CRUDPanel`: one list of `MenuEntry` with that role's UCs (read them from `docs/00e-use-cases.md`), which creates both the tiles and the menu. A screen that does not exist yet is `new MenuEntry("...", null)`.
+> - If you chose (b): one `HomePanel` with a `MenuEntry` for every UC. `mainForm` opens it directly.
 >
 > Add an "Entry Flow" section to `CLAUDE.md` documenting the design.
 
@@ -705,24 +719,39 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 ## 6.1: יצירת כל המסכים
 
-> For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
+> For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to add or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For each:
 >
-> - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
+> - Follow `cloned/example_project/WorkerPanel` exactly: its event handlers, its Designer.cs structure (a list in a card, a details card beside it, layout panels and no fixed positions), roles marked with `Tag`, and `mainForm.showHome()` for Back.
+> - The panel never sets colors, fonts or `RightToLeft`: `Theme` does. Labels and column headers are in Hebrew. A text box for phone, email or a link gets `Tag = "ltr"`. Messages only with `Theme.Info` and `Theme.Error`, and every delete asks `Theme.Confirm` first.
 > - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method).
 > - The status field is read-only. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
 > - Calculated values are shown by calling the method that computes them.
 > - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
+> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing the `null` in that home's `MenuEntry` with `() => new <EntityName>Panel()`. The Back button returns to that role's home.
 >
 > Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which methods in `docs/design/logic-map.md` no screen calls yet (reports and multi-entity use cases get their screens later).
 
-## 6.2: הרצה ב-Visual Studio
+## 6.2: ההרצה הראשונה, דרך Claude
 
-פתחו את קובץ ה-`.sln` ב-Visual Studio ולחצו F5. עברו את המסלול: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← בצעו פעולות CRUD. ואז:
+> Get our system to its first run. Work through these steps in order.
+>
+> 1. **Build.** If our app is running, ask me to close it, because a running app locks its file. Build the solution, fix every error at its cause, and build again until there are 0 errors. Do not delete code, comment it out or bypass a check just to make it compile.
+> 2. **Database.** Check that the app can connect with the connection string it uses, and that every stored procedure the code calls exists in the database with the same parameters. If the problem is a password, the Azure firewall or the network, stop and tell me exactly what to do.
+> 3. **Hebrew.** Check the code against "RTL Layout for Hebrew UI" in `CLAUDE.md` (if that section is missing or older, use the one in `cloned/PATTERNS.md`), and fix what does not match: RTL comes from `Theme`, messages go only through `Theme`, values stored in English (status codes, true/false) are shown with Hebrew labels, every column that can hold Hebrew is `NVARCHAR`, and Hebrew values in SQL are written as `N'...'`.
+> 4. **Look at the screens.** Run `dotnet run --project <our project folder> -- --screens docs/design/screens`. Read `report.txt` there and look at every image. Fix errors, text that is cut off or overlapping, Hebrew that is not aligned to the right, labels or column headers in English, and lists that are empty although the table has rows. Repeat until all the screens are clean, up to three rounds, and tell me what is left.
+> 5. **Run.** Only when all of this passes, start the app in the background so that its window opens for me.
+>
+> At the end tell me in Hebrew, briefly: what was wrong, what you changed, and a user name and password from our seed data for every role.
+
+עברו את המסלול בעצמכם: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← פעולות CRUD, כולל הקלדה בעברית. ואז:
 
 > Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
 
-עצרו את ההרצה (Shift+F5) לפני שמבקשים מ-Claude לבנות שוב.
+סגרו את האפליקציה לפני שמבקשים מ-Claude לבנות שוב. קרסה בזמן השימוש?
+
+> The app crashed. Read the last entry in `error.log` in the build output folder, explain in Hebrew what happened, and fix the cause.
+
+אפשר להריץ גם מ-Visual Studio: פותחים את קובץ ה-`.sln` ולוחצים F5.
 
 ## 6.3: בדיקה
 

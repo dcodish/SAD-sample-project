@@ -41,6 +41,7 @@ public partial class mainForm : Form
     // זו הדרך היחידה לנווט בין מסכים!
     public static void showPanel(UserControl panel)
     {
+        Theme.Apply(panel);                   // עיצוב ועברית, לכל מסך
         instance.panelMain.Controls.Clear();  // ניקוי המסך הקודם
         panel.Dock = DockStyle.Fill;          // מילוי כל השטח
         instance.panelMain.Controls.Add(panel);
@@ -64,14 +65,18 @@ public partial class CRUDPanel : UserControl  // לא Form!
 mainForm.showPanel(new CRUDPanel());          // מעבר למסך CRUD
 mainForm.showPanel(new LoginPanel());         // חזרה למסך כניסה
 mainForm.showPanel(new CreateWorkerPanel());  // מעבר ליצירת עובד
+mainForm.showHome();                          // חזרה למסך הבית של המשתמש המחובר
 ```
 
-### דוגמה: כפתור ניווט
+### דוגמה: תפריט של תפקיד
+מסך הבית מגדיר רשימה אחת, וממנה נבנים גם האריחים במסך וגם התפריט הקבוע (ראו `CRUDPanel.cs`):
 ```csharp
-private void button_new_Click(object sender, EventArgs e)
-{
-    mainForm.showPanel(new CreateWorkerPanel());
-}
+List<MenuEntry> menu = new List<MenuEntry>();
+menu.Add(new MenuEntry("ניהול עובדים", () => new WorkerPanel()));
+menu.Add(new MenuEntry("ניהול מוצרים", null));   // מסך שעוד לא נבנה
+
+Theme.FillTiles(flow_tiles, menu);
+mainForm.showMenu(menu, userName, () => new CRUDPanel());
 ```
 
 ### דוגמה: חזרה אחרי פעולה
@@ -101,11 +106,12 @@ private void Add_button_Click(object sender, EventArgs e)
 LoginPanel
   │
   ├── כניסה כמנהל (1111) ──→ CRUDPanel
+  │                            ├── ניהול עובדים ──→ WorkerPanel ──→ חזרה ל-CRUDPanel
   │                            ├── יצירת עובד ──→ CreateWorkerPanel ──→ חזרה ל-CRUDPanel
   │                            ├── עדכון/מחיקה ──→ UpdateDeletePanel ──→ חזרה ל-CRUDPanel
   │                            ├── הזמנת משלוח ──→ CreateDeliveryOrderPanel ──→ חזרה ל-CRUDPanel
   │                            ├── הזמנת איסוף ──→ CreatePickupOrderPanel ──→ חזרה ל-CRUDPanel
-  │                            └── חזור ──→ LoginPanel
+  │                            └── יציאה ──→ LoginPanel
   │
   ├── כניסה כעובד ──→ WatchOrdersPanel ──→ חזרה ל-LoginPanel
   │
@@ -115,20 +121,17 @@ LoginPanel
 
 1. Right Click על הפרויקט > **Add > User Control**
 2. תנו שם שמסתיים ב-`Panel` (למשל `CustomerListPanel`)
-3. עצבו את המסך ב-Designer (drag & drop)
+3. עצבו את המסך ב-Designer בעזרת `TableLayoutPanel`, ‏`FlowLayoutPanel` ו-`Dock`, כמו ב-`WorkerPanel`. צבעים, גופנים וכיווניות מגיעים מ-`Theme`, לא מהמסך
 4. הוסיפו כפתור חזרה שמנווט בחזרה:
 ```csharp
 private void back_Click(object sender, EventArgs e)
 {
-    mainForm.showPanel(new CRUDPanel());  // או למסך שממנו הגעתם
+    mainForm.showHome();  // או למסך שממנו הגעתם
 }
 ```
-5. מהמסך שממנו רוצים להגיע, הוסיפו כפתור:
+5. הוסיפו שורה לתפריט במסך הבית של התפקיד:
 ```csharp
-private void button_customers_Click(object sender, EventArgs e)
-{
-    mainForm.showPanel(new CustomerListPanel());
-}
+menu.Add(new MenuEntry("לקוחות", () => new CustomerListPanel()));
 ```
 
 ## 7. העברת נתונים בין מסכים

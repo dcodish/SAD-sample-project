@@ -102,7 +102,7 @@
 | שדה | סוג | תיאור |
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key + Foreign Key → Orders) |
-| deliveryAddress | VARCHAR(100) | כתובת למשלוח |
+| deliveryAddress | NVARCHAR(100) | כתובת למשלוח |
 | deliveryDate | DATE | תאריך משלוח |
 
 ### טבלת PickupOrders (הזמנות איסוף): ירושה מ-Orders
@@ -110,7 +110,7 @@
 |-----|------|--------|
 | orderId | INT | מזהה הזמנה (Primary Key + Foreign Key → Orders) |
 | pickupTime | DATETIME | מועד איסוף |
-| branchLocation | VARCHAR(50) | סניף לאיסוף |
+| branchLocation | NVARCHAR(50) | סניף לאיסוף |
 
 ### טבלת Products (מוצרים)
 | שדה | סוג | תיאור |

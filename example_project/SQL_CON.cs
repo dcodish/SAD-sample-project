@@ -59,11 +59,11 @@ namespace Example_Project
                 conn.Open();              // שלב 1: פתיחת חיבור
                 cmd.Connection = conn;    // שלב 2: קישור הפקודה לחיבור
                 cmd.ExecuteNonQuery();     // שלב 3: ביצוע (INSERT/UPDATE/DELETE)
-                MessageBox.Show("הפעולה בוצעה בהצלחה", "הודעה", MessageBoxButtons.OK);
+                Theme.Info("הפעולה בוצעה בהצלחה");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("שגיאה בביצוע הפעולה: " + ex.Message, "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("שגיאה בביצוע הפעולה: " + ex.Message);
             }
             finally
             {
@@ -102,7 +102,7 @@ namespace Example_Project
             }
             catch (Exception ex)
             {
-                MessageBox.Show("שגיאה בביצוע השאילתה: " + ex.Message, "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("שגיאה בביצוע השאילתה: " + ex.Message);
                 return null;
             }
         }

@@ -426,7 +426,7 @@ textBox_name.Text = w.getName();  // 💥 קריסה אם w == null!
 Worker w = Worker.seekWorker(textBox_id.Text);
 if (w == null)
 {
-    MessageBox.Show("עובד לא נמצא", "שגיאה", MessageBoxButtons.OK);
+    Theme.Error("עובד לא נמצא");
     return;  // יציאה מהמתודה, לא ממשיכים!
 }
 // מכאן בטוח ש-w קיים
@@ -441,7 +441,7 @@ var result = Entity.seekEntity(id);
 // 2. בדיקת null
 if (result == null)
 {
-    MessageBox.Show("לא נמצא", "שגיאה", MessageBoxButtons.OK);
+    Theme.Error("לא נמצא");
     return;
 }
 

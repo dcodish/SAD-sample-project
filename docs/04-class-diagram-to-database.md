@@ -25,7 +25,7 @@
 Class Diagram:            C# (Worker.cs):              SQL (Workers table):
 ─────────────            ──────────────               ─────────────────────
 workerId: String    →    string WorkerId         →    workerId VARCHAR(20)
-workerName: String  →    string WorkerName       →    workerName VARCHAR(20)
+workerName: String  →    string WorkerName       →    workerName NVARCHAR(20)
 workerTitle: Title  →    Title workerTitle        →    workerTitle NVARCHAR(50)
 ```
 
@@ -190,7 +190,7 @@ CREATE TABLE Orders (
 -- טבלת בן: רק שדות ייחודיים + FK לאב
 CREATE TABLE DeliveryOrders (
     orderId INT PRIMARY KEY,              -- גם PK וגם FK!
-    deliveryAddress VARCHAR(100),
+    deliveryAddress NVARCHAR(100),
     deliveryDate DATE,
     FOREIGN KEY (orderId) REFERENCES Orders(orderId)
 );
@@ -199,7 +199,7 @@ CREATE TABLE DeliveryOrders (
 CREATE TABLE PickupOrders (
     orderId INT PRIMARY KEY,              -- גם PK וגם FK!
     pickupTime DATETIME,
-    branchLocation VARCHAR(50),
+    branchLocation NVARCHAR(50),
     FOREIGN KEY (orderId) REFERENCES Orders(orderId)
 );
 ```

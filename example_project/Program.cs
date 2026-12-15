@@ -50,11 +50,40 @@ namespace Example_Project
         // =====================================================================
 
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             ApplicationConfiguration.Initialize();
-            initLists();
-            Application.Run(new mainForm());
+            Theme.InitHebrew();
+
+            // שגיאה שלא טופלה מוצגת בעברית, והפרטים המלאים נשמרים בקובץ error.log ליד קובץ ההרצה
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) => reportError(e.Exception);
+
+            // מצב צילום מסכים לבדיקה: ראו ScreenShots.cs
+            bool screens = args.Length == 2 && args[0] == "--screens";
+            if (screens) Theme.Messages = new List<string>();
+
+            try
+            {
+                initLists();
+                if (screens) ScreenShots.Run(args[1]);
+                else Application.Run(new mainForm());
+            }
+            catch (Exception ex)
+            {
+                reportError(ex);
+                Environment.ExitCode = 1;
+            }
+        }
+
+        private static void reportError(Exception ex)
+        {
+            string before = Theme.Messages == null ? "" : string.Join(Environment.NewLine, Theme.Messages) + Environment.NewLine;
+            string path = System.IO.Path.Combine(AppContext.BaseDirectory, "error.log");
+            System.IO.File.AppendAllText(path, DateTime.Now + Environment.NewLine + before + ex + Environment.NewLine + Environment.NewLine);
+            using (System.IO.StreamWriter log = new System.IO.StreamWriter(Console.OpenStandardError(), new System.Text.UTF8Encoding(false)))
+                log.WriteLine(before + ex);
+            Theme.Error("אירעה שגיאה: " + ex.Message + Environment.NewLine + "הפרטים המלאים נשמרו בקובץ error.log");
         }
     }
 }

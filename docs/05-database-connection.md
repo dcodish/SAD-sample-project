@@ -83,7 +83,7 @@ public void execute_non_query(SqlCommand cmd)
     catch (Exception ex)
     {
         // אם משהו נכשל - מציגים הודעת שגיאה
-        MessageBox.Show("שגיאה: " + ex.Message);
+        Theme.Error("שגיאה: " + ex.Message);
     }
     finally
     {
@@ -121,7 +121,7 @@ public SqlDataReader execute_query(SqlCommand cmd)
     }
     catch (Exception ex)
     {
-        MessageBox.Show("שגיאה: " + ex.Message);
+        Theme.Error("שגיאה: " + ex.Message);
         return null;
     }
 }

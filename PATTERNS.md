@@ -77,7 +77,7 @@ Every rule, validation, calculation, report aggregation and multi-entity action 
 - **A status changes only through an action method** (`cancel()`, `approve()`), never by editing the field.
 
 ### Panel Navigation
-Single-window model. All screens are `UserControl` panels. Navigation: `mainForm.showPanel(new XYZPanel())`. Every panel has a Back button. **No additional Forms or dialogs during normal operation.**
+Single-window model. All screens are `UserControl` panels. Navigation: `mainForm.showPanel(new XYZPanel())`. Every panel has a Back button; `mainForm.showHome()` returns to the logged-in role's home. **No additional Forms or dialogs during normal operation.**
 
 ### Inheritance: Table-per-Subclass
 When an entity has subtypes, use table-per-subclass: a base table for the parent + one table per subclass holding only the subclass's unique fields + a FK to the base table. Load with a LEFT JOIN and check for `DBNull.Value` to determine subtype. *(Sample project example: `Order` base with `DeliveryOrder` / `PickupOrder` subclasses.)*
@@ -122,13 +122,29 @@ This separation is intentional and pedagogically important. Do not merge them.
 
 ### RTL Layout for Hebrew UI
 
-Every `Form` and `UserControl` with Hebrew visible text **must** be set up for right-to-left rendering:
+RTL and the visual design come from one place, `Theme.cs`. `mainForm.showPanel` calls `Theme.Apply` on every screen, so a panel never sets `RightToLeft`, colors or fonts itself.
 
-- `RightToLeft = Yes` on the form/panel (mirrors text direction, button alignment, scrollbar position).
-- `RightToLeftLayout = true` on the root form (mirrors the entire layout, including TabControl direction and DataGridView column order).
-- Set these on the parent; children inherit unless overridden.
+- **Root form:** `RightToLeft = Yes` and `RightToLeftLayout = true` (title bar). `RightToLeftLayout` does not reach the panels inside the form; `Theme` handles them.
+- **Layout with panels, not positions.** Use `TableLayoutPanel`, `FlowLayoutPanel` and `Dock`. The first two mirror themselves in RTL; controls with a fixed `Location` do not, and break on laptops with 125% or 150% scaling. `Dock` does not mirror: `Dock = Right` is the right side of the screen.
+- **Alignment is mirrored too.** Under RTL, `MiddleLeft` means the Hebrew starting side, the right.
+- **Fields typed left to right** (phone, email, link, password): `Tag = "ltr"` on the text box.
+- **Messages only through** `Theme.Info`, `Theme.Error` and `Theme.Confirm`. A plain `MessageBox.Show` displays Hebrew left to right.
+- **Phone, email or code inside a Hebrew sentence:** wrap it with `Theme.Ltr(...)` so it does not flip. Tables do this by themselves.
+- **Dates** are `dd/MM/yyyy`, set once by `Theme.InitHebrew()` in `Main`.
+- **Database:** every column that can hold Hebrew is `NVARCHAR`, including addresses and free text, and Hebrew values in SQL are written `N'...'`. Otherwise the text is saved as `?????`.
 
-Generate panels with these properties set from the start. Retrofitting RTL onto LTR-built panels is painful: labels overlap, alignment breaks, the designer file fights you.
+### Visual Design
+- The choices (palette, font, menu, buttons, tables, density) are the `DESIGN CHOICES` block at the top of `Theme.cs`, produced by `design/design-picker.html`. To change the design, choose again and replace that block only.
+- Panels say what a control **is** with `Tag`, and `Theme` decides how it looks: `title`, `subtitle`, `muted`, `card`, `brand`, `primary`, `danger`, `ltr`.
+- Each role's home panel defines one list of `MenuEntry`; the tiles and the menu are both built from it.
+- `WorkerPanel` is the model for every CRUD screen. What must be copied from it:
+  - **Back** always calls `mainForm.showHome()`, never a fixed home panel, because the same screen can serve several roles.
+  - `SelectionChanged` loads a row only when `grid.Focused`. The table selects a row by itself while it loads, and without this check Delete could remove a row that nobody chose.
+  - Every row keeps its object in `Tag`.
+- `LoginPanel` stores the name of the logged-in user, and the home panel passes it to `showMenu`.
+- **Values stored in English** (status codes, true/false) are shown in Hebrew, in tables and in lists, as `TitleHelper` does.
+- **Tables:** show names, not internal numbers. `Theme` sets the column widths by content; with more than 6 columns, leave the less important ones to the details card.
+- `dotnet run --project <project> -- --screens docs/design/screens` saves a picture of every screen, to check the result without clicking through the app.
 
 ---
 

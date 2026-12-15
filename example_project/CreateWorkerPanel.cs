@@ -26,12 +26,12 @@ namespace Example_Project
         {
             if (string.IsNullOrWhiteSpace(ID_textBox.Text))
             {
-                MessageBox.Show("יש להזין תעודת זהות", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("יש להזין תעודת זהות");
                 return;
             }
             if (string.IsNullOrWhiteSpace(Name_textBox.Text))
             {
-                MessageBox.Show("יש להזין שם", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("יש להזין שם");
                 return;
             }
 

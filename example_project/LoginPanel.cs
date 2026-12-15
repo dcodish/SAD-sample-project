@@ -14,6 +14,11 @@ namespace Example_Project
         public LoginPanel()
         {
             InitializeComponent();
+            label_system.Text = Theme.SystemName;
+            label_tagline.Text = Theme.Tagline;
+            picture_logo.Image = Theme.LoadLogo();
+            picture_logo.Visible = picture_logo.Image != null;
+            mainForm.hideMenu();
         }
 
         private void enter_Click(object sender, EventArgs e)
@@ -21,29 +26,29 @@ namespace Example_Project
             Worker emp = Worker.seekWorker(id.Text);
             if (emp == null)
             {
-                MessageBox.Show("עובד לא נמצא", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("עובד לא נמצא");
                 return;
             }
             if (!password.Text.Equals("1234"))
             {
-                MessageBox.Show("סיסמה שגויה", "שגיאה", MessageBoxButtons.OK);
+                Theme.Error("סיסמה שגויה");
                 return;
             }
 
             //ceo id - 1111
             if (id.Text.Equals("1111"))
             {
+                CRUDPanel.userName = emp.getName();
                 mainForm.showPanel(new CRUDPanel());
             }
             else
             {
-                mainForm.showPanel(new WatchOrdersPanel(emp));
+                // לעובד רגיל יש מסך אחד, ולכן הוא גם מסך הבית שלו
+                List<MenuEntry> menu = new List<MenuEntry>();
+                menu.Add(new MenuEntry("ההזמנות שלי", () => new WatchOrdersPanel(emp)));
+                mainForm.showMenu(menu, emp.getName(), () => new WatchOrdersPanel(emp));
+                mainForm.showHome();
             }
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
