@@ -193,8 +193,8 @@ namespace Example_Project
             return Application.OpenForms.OfType<mainForm>().First().Controls.Find("panelMain", true)[0].Controls.OfType<UserControl>().First();
         }
 
-        //כל ההודעות שהוצגו מאז הלחיצה האחרונה
-        private static string Message() { return string.Join(" / ", Theme.Messages); }
+        //כל ההודעות שהוצגו מאז הלחיצה האחרונה. שאלת אישור אינה הודעה: היא מופיעה גם כשהפעולה מצליחה
+        private static string Message() { return string.Join(" / ", Theme.Messages.Where(m => !m.StartsWith("אישור: "))); }
 
         private static T Find<T>(string name) where T : Control
         {
@@ -230,7 +230,7 @@ namespace Example_Project
                     Open(entry.Text);
                     foreach (DataGridView grid in All(Screen()).OfType<DataGridView>().ToList())
                         for (int i = 0; i < Math.Min(grid.Rows.Count, 20); i++) Select(grid, i);
-                    if (Theme.Messages.Count > 0) result = Message();
+                    if (Message() != "") result = Message();
                 }
                 catch (Exception ex) { result = "שגיאה: " + (ex.InnerException ?? ex).Message; }
                 Check("המסך " + entry.Text, "תפריט", "נפתח", result);

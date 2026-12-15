@@ -46,6 +46,37 @@ namespace Example_Project
         }
 
         // =====================================================================
+        // פעולות שהזמן מפעיל (תזכורות, תפוגה, בדיקות יומיות)
+        //
+        // בפרויקט הזה אין שירות שרץ ברקע. הפעולות רצות פעם אחת, כשהאפליקציה נפתחת,
+        // ומטפלות בכל מה שהגיע זמנו, גם אם האפליקציה הייתה סגורה כמה ימים.
+        // כל פעולה היא מתודה סטטית במחלקת הישות, שמחזירה בכמה רשומות היא טיפלה.
+        // היא לא מטפלת פעמיים באותה רשומה, ולכן אפשר להריץ אותה בכל פתיחה.
+        //
+        // בפרויקט הדוגמה אין תרחיש כזה. כך מוסיפים:
+        //   addResult(results, "מנויים שפג תוקפם", Subscription.expireSubscriptions());
+        // =====================================================================
+
+        public static void runTimeActions()
+        {
+            List<string> results = new List<string>();
+            //כל שמירה מציגה הודעה. כאן ההודעות נאספות, ובסוף מוצגת הודעה אחת
+            Theme.Messages = new List<string>();
+
+            //כאן קוראים לפעולות, שורה לכל פעולה
+
+            results.AddRange(Theme.Messages.FindAll(m => m.StartsWith("שגיאה")));
+            Theme.Messages = null;
+            if (results.Count > 0)
+                Theme.Info("פעולות שבוצעו עם פתיחת המערכת:" + Environment.NewLine + string.Join(Environment.NewLine, results));
+        }
+
+        private static void addResult(List<string> results, string title, int count)
+        {
+            if (count > 0) results.Add(title + ": " + count);
+        }
+
+        // =====================================================================
         // נקודת ההתחלה של התוכנית
         // =====================================================================
 
@@ -70,7 +101,11 @@ namespace Example_Project
                 initLists();
                 if (screens) ScreenShots.Run(args[1]);
                 else if (test) Environment.ExitCode = ScreenTests.Run(args[1]) ? 0 : 1;
-                else Application.Run(new mainForm());
+                else
+                {
+                    runTimeActions();
+                    Application.Run(new mainForm());
+                }
             }
             catch (Exception ex)
             {

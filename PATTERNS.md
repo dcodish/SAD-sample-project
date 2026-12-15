@@ -74,6 +74,7 @@ Every rule, validation, calculation, report aggregation and multi-entity action 
 - **Panels hold no rules.** They call an entity method and show the Hebrew message it returns.
 - **Check everything, then change.** An action method checks all its conditions before its first change.
 - **Saving several rows together** goes through one method in `SQL_CON` that runs the CRUD commands inside a single `SqlTransaction`: all of them are saved, or none.
+- **Actions started by time** (reminders, expiry, daily checks) run when the application starts, from `Program.runTimeActions()`. No timer, background service or scheduled task. Each is a `static int` method that handles everything due by now, never handles the same thing twice, and returns how many rows it handled. The use case diagram still shows «system» זמן as the actor.
 - **A status changes only through an action method** (`cancel()`, `approve()`), never by editing the field.
 
 ### Panel Navigation
@@ -137,7 +138,8 @@ RTL and the visual design come from one place, `Theme.cs`. `mainForm.showPanel` 
 - The choices (palette, font, menu, buttons, tables, density) are the `DESIGN CHOICES` block at the top of `Theme.cs`, produced by `design/design-picker.html`. To change the design, choose again and replace that block only.
 - Panels say what a control **is** with `Tag`, and `Theme` decides how it looks: `title`, `subtitle`, `muted`, `card`, `brand`, `primary`, `danger`, `ltr`.
 - Each role's home panel defines one list of `MenuEntry`; the tiles and the menu are both built from it.
-- `WorkerPanel` is the model for every CRUD screen. What must be copied from it:
+- Every use case in scope has a screen, or a button on one (`docs/design/screen-map.md`): manage, view (read-only), action, or report.
+- `WorkerPanel` is the model for every screen that manages or views data. What must be copied from it:
   - **Back** always calls `mainForm.showHome()`, never a fixed home panel, because the same screen can serve several roles.
   - `SelectionChanged` loads a row only when `grid.Focused`. The table selects a row by itself while it loads, and without this check Delete could remove a row that nobody chose.
   - Every row keeps its object in `Tag`.

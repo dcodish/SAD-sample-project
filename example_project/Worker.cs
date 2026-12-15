@@ -100,15 +100,16 @@ namespace Example_Project
             return SC.execute_non_query(cmd);
         }
 
-        public void deleteWorker()
+        public bool deleteWorker()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE dbo.SP_delete_worker @id";
             cmd.Parameters.AddWithValue("@id", this.workerId);
             SQL_CON SC = new SQL_CON();
             //יוצא מהרשימה רק אם המחיקה בבסיס הנתונים הצליחה
-            if (SC.execute_non_query(cmd))
-                Program.Workers.Remove(this);
+            if (!SC.execute_non_query(cmd)) return false;
+            Program.Workers.Remove(this);
+            return true;
         }
 
         // =====================================================================

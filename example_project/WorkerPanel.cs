@@ -42,7 +42,7 @@ namespace Example_Project
             textBox_id.Enabled = w == null;          //מזהה נקבע רק ביצירה
             textBox_name.Text = w == null ? "" : w.getName();
             comboBox_job.Text = TitleHelper.ToDisplayString(w == null ? default(Title) : w.getTitle());
-            button_delete.Visible = w != null;
+            button_delete.Enabled = w != null;
             if (w == null) grid.ClearSelection();
         }
 

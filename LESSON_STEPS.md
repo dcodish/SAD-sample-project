@@ -15,7 +15,7 @@ dir: rtl
 
 **המטרה:** לקחת את הניתוח והעיצוב שהקבוצה שלכם כבר עשתה, ולהפוך אותם למערכת שרצה.
 בסוף השיעור יהיו לכם בסיס נתונים עם הטבלאות שלכם, אפליקציית WinForms שנפתחת,
-מסך התחברות אמיתי, ומסכי CRUD עובדים.
+מסך התחברות אמיתי, ומסכים עובדים.
 
 ### הרעיון שמאחורי השיעור
 
@@ -683,9 +683,10 @@ docs/
 > - Decisions our group has already made, and the mismatches listed in "Dictionary vs. class diagram" that we still have to settle.
 > - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`; what counts as correct behavior comes from the use cases and the acceptance criteria. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
 > - Language: our documents are in Hebrew with some English names, and stay that way; never translate them. Code and database names are in English, UI text is in Hebrew.
+> - Use cases started by time (reminders, expiry, daily checks): their actions run when the application starts, and handle everything that became due since the last start. No timer, background service or scheduled task. This is a decision of the course: write it in `CLAUDE.md` and do not ask me about it. The use cases and the diagrams stay as they are.
 > - State diagrams: we do not have them yet. They will be added later as `docs/design/state-diagram-<EntityName>.md`. Until then do not ask about them and do not invent states or transitions.
 >
-> Ask me clarifying questions before writing if anything in the domain is ambiguous. Do not ask about scope, language or state diagrams; they are settled above.
+> Ask me clarifying questions before writing if anything in the domain is ambiguous. Do not ask about scope, language, state diagrams or use cases started by time; they are settled above.
 
 ### שלב 3.3: ענו על שאלות Claude, ואז תנו לו לכתוב
 
@@ -777,13 +778,14 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > Read `docs/design/class-diagram.md`, `docs/00a-data-dictionary.md` and the load-order section of `CLAUDE.md`. The class diagram decides which tables and columns exist; the data dictionary decides each field's format, length, required, unique and allowed values. Generate `scripts/create_database.sql` with `CREATE TABLE` statements for every entity, with these defaults:
 >
 > - One `INT NOT NULL PRIMARY KEY` per table named `<entity>_id`. **Do not use `IDENTITY(1,1)`**; primary keys are assigned in C# per the Primary Key Strategy in `CLAUDE.md`/`PATTERNS.md`.
-> - `NVARCHAR(50)` for short strings (names, statuses, enum-like values). `NVARCHAR(MAX)` only for long free text (notes, descriptions).
+> - `NVARCHAR(50)` for short strings such as names, `NVARCHAR(100)` for emails and `NVARCHAR(200)` for addresses, unless the dictionary gives a length. `NVARCHAR(MAX)` only for long free text (notes, descriptions).
 > - `INT` for counts, `DECIMAL(10,2)` for money, `DATETIME2` for timestamps.
 > - `NOT NULL` for every field the data dictionary marks as required, nullable for the others. If the dictionary does not say, use `NOT NULL`.
 > - Foreign keys with `ON DELETE NO ACTION ON UPDATE NO ACTION` by default.
-> - For enum-like attributes (`RegistrationStatus`, `PaymentMethod`, etc.), use `NVARCHAR(20)` with a `CHECK` constraint listing the allowed values. Do not create lookup tables.
+> - For enum-like attributes (`RegistrationStatus`, `PaymentMethod`, etc.), use `NVARCHAR(20)`, or longer if one of the values needs it, with a `CHECK` constraint listing the allowed values. Do not create lookup tables.
 > - Where the class diagram and the data dictionary disagree, follow the class diagram and add a `-- TODO: <question>` comment.
 > - `UNIQUE` only where the data dictionary marks the field as unique.
+> - A many-to-many relationship without an association class in the diagram gets a link table whose primary key is its two foreign keys.
 > - Order the `CREATE TABLE` statements so every FK target exists before its referencing table (same load order documented in `CLAUDE.md`).
 >
 > Do not invent columns that aren't in the class diagram. If a column's type or nullability is genuinely ambiguous, leave a `-- TODO: <question>` comment instead of guessing.
@@ -930,13 +932,13 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 - כל הלוגיקה העסקית שמופיעה במסמכים שלכם, כתובה ב-C# בתוך המחלקות, וטבלה שמראה איזו מתודה מממשת כל חוק
 - ‏`MainForm` עם מסך כניסה ומסך בית לכל תפקיד, שפותח מסכים באמצעות `showPanel()`
 
-בשלב 6 תיצרו את כל מסכי ה-CRUD בבת אחת.
+בשלב 6 תיצרו את כל המסכים בבת אחת.
 
 ### שלב 5.1: יצירת שלד הפרויקט
 
 ב-Claude Code:
 
-> Look at the C# project structure under `cloned/example_project/`. Create a matching scaffold for my project at the root of this folder: a Visual Studio solution + project, same .NET version and references as the sample, same folder layout (entities at the root, panels in a Panels folder, etc.). Use my project name (read `CLAUDE.md` if you need it) instead of the sample's. Do not copy any of the sample's *.cs files; just match the structure.
+> Look at the C# project structure under `cloned/example_project/`. Create a matching scaffold for my project at the root of this folder: a Visual Studio solution + project, same .NET version and references as the sample, same folder layout (all the `.cs` files at the root of the project folder). Use my project name (read `CLAUDE.md` if you need it) instead of the sample's. Do not copy any of the sample's *.cs files; just match the structure.
 >
 > Copy `<NoWarn>CA1416</NoWarn>` from the sample's csproj into ours. (The sample includes it to suppress the .NET 8 platform-compat analyzer, which floods the build output with hundreds of false-positive warnings on every WinForms call. We don't want students seeing those.)
 
@@ -948,7 +950,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 **☁️ מסלול Azure SQL:**
 
-> Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project, reading the connection string from `app.config`. Our database is **Azure SQL**, so use this shape and ask me for the four values:
+> Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project with all its methods, including the test mode, but reading the connection string from `app.config`. It shows its messages through `Theme`, so if we have no `Theme.cs` yet, create a small one with only the sample's message members (`Info`, `Error`, `Confirm`, `Messages`, `TestAnswer`). Step 5.5 replaces it with the full file. Our database is **Azure SQL**, so use this shape and ask me for the four values:
 >
 >    `Server=tcp:<server>.database.windows.net,1433;Initial Catalog=<database>;User ID=<user>;Password=<password>;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;`
 >
@@ -956,11 +958,11 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 **💻 מסלול מקומי:**
 
-> Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project, reading the connection string from `app.config`. Our database is a **local SQL Server instance**, so use this shape:
+> Look at how the sample project handles the SQL connection (`cloned/example_project/SQL_CON.cs`). Create the equivalent in our project with all its methods, including the test mode, but reading the connection string from `app.config`. It shows its messages through `Theme`, so if we have no `Theme.cs` yet, create a small one with only the sample's message members (`Info`, `Error`, `Confirm`, `Messages`, `TestAnswer`). Step 5.5 replaces it with the full file. Our database is a **local SQL Server instance**, so use this shape:
 >
 >    `Data Source=localhost\<instance name>;Initial Catalog=<database>;Integrated Security=True;TrustServerCertificate=True`
 >
-> Use the instance name we found earlier (e.g. `SQLEXPRESS`). Note this is deliberately different from `.mcp.json`: the C# SqlClient driver resolves named instances and supports Windows Authentication, so it uses the instance name and no port, unlike the MCP's Python driver, which needs `localhost` plus the static port.
+> Use the name of our SQL Server instance (usually `SQLEXPRESS`; if you are not sure, check which SQL Server services run on this computer). Note this is deliberately different from `.mcp.json`: the C# SqlClient driver resolves named instances and supports Windows Authentication, so it uses the instance name and no port, unlike the MCP's Python driver, which needs `localhost` plus the static port.
 
 > **למה מחרוזת החיבור שונה מ-`.mcp.json`?** במסלול המקומי, ה-C# משתמש בדרייבר של מיקרוסופט שיודע לפענח שמות Instance ולעבוד עם אימות Windows, ולכן שם כותבים `localhost\SQLEXPRESS` בלי פורט. ה-MCP משתמש בדרייבר Python אחר שלא יודע לעשות את זה, ולכן שם כותבים `localhost` + פורט קבוע. שתי ההגדרות נכונות, כל אחת לכלי שלה.
 >
@@ -974,6 +976,8 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 ‏Prompt אחד שיוצר את כל מחלקות הישויות יחד: השדות, הטעינה והשמירה. הלוגיקה נכנסת אליהן בשלב 5.4. ב-Claude Code:
 
 > For every entity in the class diagram, generate `<EntityName>.cs` at the root of our project. Look at `cloned/example_project/Worker.cs` (or another base entity in the sample) and follow its pattern exactly. Use the column names and types from `scripts/create_database.sql` and the stored procedure names from `scripts/stored_procedures.sql`. Follow the entity pattern in `CLAUDE.md` (sections inlined from `PATTERNS.md`): is_new constructor, createXyz/updateXyz/deleteXyz, static initXyzs, static seekXyz. Add each entity's static list to `Program.cs` and call its `initXyzs()` in `Program.initLists()` in the load order documented in `CLAUDE.md` (base entities first, association classes last).
+>
+> In `createXyz`, `updateXyz` and `deleteXyz`, build the `SqlCommand` in a method of its own (`createXyzCommand()`, `updateXyzCommand()`, `deleteXyzCommand()`) and only run it in the method itself: the next step saves several objects in one transaction, and needs the commands.
 >
 > This step creates the fields, loading and saving only. The business logic is added to these classes in the next step.
 >
@@ -993,6 +997,8 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 הריצו `/clear`, ואז:
 
+**ומה עם תרחישים שהזמן מפעיל?** תזכורת יום לפני תור, מנוי שפג תוקפו, בדיקה יומית של מלאי: בפרויקט הזה לא מפתחים שירות שרץ ברקע לאורך זמן. **כל מה ש״זמן״ מפעיל רץ כשהאפליקציה נפתחת**, ומטפל בכל מה שהגיע זמנו מאז הפעם הקודמת, גם אם האפליקציה הייתה סגורה כמה ימים. בסוף מוצגת הודעה אחת שמסכמת מה בוצע. זו החלטה של הקורס, ולכן Claude לא אמור לשאול אתכם עליה. אם הוא שואל, ענו: "run it when the application starts". המסמכים שלכם לא משתנים: בתרשים ה-Use Case השחקן נשאר «system» זמן, והתרחיש נשאר כמו שכתבתם אותו.
+
 > Write the business logic of our system into the entity classes. **All the logic our documents describe is coded now, in C#.** Do not leave any of it for a later phase, and do not leave empty or TODO methods.
 >
 > **Step 1: list the logic.** Go through our documents one file at a time and write `docs/design/logic-map.md`: a table with one row per piece of logic, and the columns source (`BR-n`, `FR-n.m`, or use case and step), what it does, class, method, status. Take it from:
@@ -1009,13 +1015,13 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 >
 > **Step 2: write the code**, one class at a time, updating the status column after each class. If we have to continue in a new session, continue from the first row that is not done.
 >
-> - Every piece of logic is a method of the entity class it belongs to. No service classes. An action that changes several entities goes in the class of the entity the use case is about. Put the source in a comment above the code (`// BR-7`).
+> - Every piece of logic is a method of the entity class it belongs to, in that class's own `<EntityName>.cs` file. No service classes, and no separate files for the logic. An action that changes several entities goes in the class of the entity the use case is about. Put the source in a comment above the code (`// BR-7`).
 > - **Field checks:** a static method `validateXyz(...)` per entity, called before creating or updating. It returns a Hebrew message describing the problem, or `null` if everything is valid.
 > - **Actions** (approve, cancel, assign, close and so on): one method per action, named after the verb. It checks **all** the conditions before it changes anything, and returns a Hebrew message if one fails, or `null` on success. A status changes only inside these methods. We have no state diagram yet: code the status changes our documents describe, and do not invent statuses or transitions.
 > - **Calculations and reports:** computed in C# over the `Program` lists. A report is a static method that takes the filters as parameters and returns the list of result rows.
 > - **Stored procedures only save and load.** Use the CRUD procedures we already have. Do not write calculations, conditions, `GROUP BY` or multi-table updates in SQL.
-> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`, if it is not there yet, like the one in `cloned/example_project/SQL_CON.cs`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. To use it, separate building the command from running it in `createXyz`, `updateXyz` and `deleteXyz`. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
-> - **Actions started by time** (reminders, expiry, automatic closing): write the method and call it from `Program` after `initLists()`, so it runs every time the application starts.
+> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`, if it is not there yet, like the one in `cloned/example_project/SQL_CON.cs`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. It gets the commands from `createXyzCommand()`, `updateXyzCommand()` and `deleteXyzCommand()`; if a class does not have them yet, separate building the command from running it. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
+> - **Actions started by time** (reminders, expiry, daily checks, automatic closing): how they run is settled, do not ask me about it. We do not build a timer, a background service or a scheduled task: they run when the application starts. Write one `static int` method per use case. It finds everything that is due by now, including what became due while the application was closed, handles it, and returns how many rows it handled. Running it again must not handle the same thing twice: a reminder that was sent is not sent again. Call all of them from `Program.runTimeActions()`, as in the sample's `Program.cs`: once, after `initLists()`, not in the `--screens` and `--test` modes, with one message at the end that sums up what was done. If the document gives an hour ("every day at 11:00"), the check runs at the first start instead. If it asks to wait and try again, the next attempt is at the next start.
 > - **Data from an external system:** one method that stands for the call and returns sample data. Mark it in the table.
 >
 > **Step 3: check.** Build and fix the errors. If panels already exist, update them to call the new methods instead of checking rules themselves. Add one line to the document map in `CLAUDE.md`: `docs/design/logic-map.md` says which method implements each rule. Then report: how many rows are in the table, how many are done, and every `BR-n` that has no method, with the reason.
@@ -1106,7 +1112,7 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 - **לוגיקת הרשאות מלאה**: מסך ההתחברות שנוצר בשלב 5.5 מאמת מול הרשימות בזיכרון בלבד. הצפנת סיסמאות, ניהול Session ונעילת חשבון הם NFR ולא Use Case, ולפי `PATTERNS.md` הם תוצר טכני שמתווסף בהמשך.
 - **מסכים מרובי ישויות** (למשל מסך שמציג לקוח יחד עם ההזמנות שלו): שייכים לשלב 6.
-- **מסכי הדוחות**: החישוב של כל דוח כבר כתוב כמתודה משלב 5.4. המסך שמציג אותו נבנה בשלב 8.
+- **מסכי הדוחות**: החישוב של כל דוח כבר כתוב כמתודה משלב 5.4. המסך שמציג אותו נבנה בשלב 6.
 
 **נקודת Commit:** בצעו commit לכל קובצי ה-C# החדשים:
 
@@ -1122,36 +1128,54 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 ---
 
-## שלב 6: יצירת כל מסכי ה-CRUD בבת אחת
+## שלב 6: יצירת כל המסכים בבת אחת
 
-**מה השלב הזה עושה:** יוצר את מסכי ה-CRUD של כל הישויות ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה. זה השלב שבו
-רואים בבירור מה סוכן AI נותן: 8–10 מסכים במכה אחת.
+**מה השלב הזה עושה:** יוצר את כל המסכים של המערכת ב-Prompt אחד, לפי תבנית המסכים של פרויקט הדוגמה: מסכי ניהול, מסכי צפייה, מסכים שמבצעים פעולה, ודוחות. זה השלב שבו רואים בבירור מה סוכן AI נותן.
 
-**בסיום השלב יהיה לכם:** אפליקציה עם מסך CRUD לכל ישות, מחוברים למסכי הבית הנכונים, בעיצוב שבחרתם, שרצה בלי שגיאות.
+**בסיום השלב יהיה לכם:** אפליקציה עם מסך לכל Use Case בהיקף שלכם, מחובר למסך הבית הנכון, בעיצוב שבחרתם, שרצה בלי שגיאות, וטבלה (`docs/design/screen-map.md`) שמראה איזה מסך מממש כל Use Case.
 
-**זמן צפוי:** 20–40 דקות, תלוי במספר הישויות.
+**זמן צפוי:** 30–60 דקות, תלוי במספר ה-Use Cases. נגמרה המכסה באמצע? בשיחה חדשה הדביקו שוב את אותו Prompt: Claude ממשיך מהשורה הראשונה בטבלה שעוד לא בוצעה.
 
-שלב 5 יצר את כל מחלקות הישויות ואת מסך הכניסה עם מסך בית לכל תפקיד. עכשיו יוצרים את המסכים של כל הישויות: כל ישות בסיס, כל מחלקת קישור, וכל ישות שיש לה UC מסוג CRUD בהיקף שלכם.
+שלב 5 יצר את כל מחלקות הישויות ואת מסך הכניסה עם מסך בית לכל תפקיד. עכשיו יוצרים את המסכים, לפי ה-Use Cases ולא לפי הישויות: כך גם לקוח שרק צופה בלוח השיעורים מקבל מסך, וגם פעולה שנוגעת בכמה ישויות.
 
 ### שלב 6.1: יצירת כל המסכים
 
-‏Prompt אחד מייצר את כל המסכים, מחבר כל אחד תחת מסך הבית המתאים, ומדווח מה נבנה:
+‏Prompt אחד עורך רשימה של כל המסכים, בונה אותם, מחבר כל אחד תחת מסך הבית המתאים, ומדווח מה נבנה:
 
-> For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to add or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For each:
+> Build **all the screens of our system**: a screen for every use case in our scope, not only the screens that manage data.
+>
+> **Step 1: list the screens.** Go through all the use cases in `docs/00e-use-cases.md` and write `docs/design/screen-map.md`: a table with one row per use case and actor, and the columns use case, actor, kind, panel, what it calls (entity methods), and status. Leave out only use cases that cover nothing but requirements marked `Won't`. The kind is one of these:
+>
+> - **manage:** a list of rows and a details card, with add, update and delete.
+> - **view:** the actor only looks (a customer who views the weekly schedule, for example). The same list and details card, with the filters the use case mentions and read-only details. No Save, New or Delete buttons.
+> - **action:** the actor performs one action, which may change several entities (register, pay, approve a return). The screen follows the main flow of the use case: it collects the input, calls the one method that performs the action, shows its message, and refreshes what is displayed.
+> - **report:** filters at the top that match the parameters of the report method, a button that shows the report, and a read-only table of the results below. A report that the document says is produced by time (a monthly report, for example) is also a screen, in the home of the actor who reads it.
+> - **button:** not a screen of its own, only a button on another screen (cancel, approve, export). Write on which panel.
+> - **no screen:** it is started by time or by an external system. Write which method runs it. Actions started by time run from `Program.runTimeActions()` when the application starts: this is settled, so do not ask me about them and do not build a timer or a button for them. What they create or change (reminders, expired rows) must be visible on the screens of the actors who need it.
+>
+> Several use cases can share one panel. Every `MenuEntry` of every home panel must appear in the table, and a use case that has no `MenuEntry` yet gets one. Continue to step 2 without waiting for me.
+>
+> **Step 2: build the screens.** First compare our `SQL_CON.cs` and entity classes with the sample's (`cloned/example_project/SQL_CON.cs` and `Worker.cs`): `createXyz`, `updateXyz` and `deleteXyz` must return `true` or `false`, and the lists in `Program` change only when the database did. Fix what is different, because the panels depend on it. Then build one panel at a time (`<Name>Panel.cs`, a UserControl with Designer and resx), and update the status column after each one. If we have to continue in a new session, continue from the first row that is not done. For every panel:
 >
 > - Read "RTL Layout for Hebrew UI" and "Visual Design" in `cloned/PATTERNS.md` first: they apply even if our `CLAUDE.md` has an older version of them.
-> - Follow `cloned/example_project/WorkerPanel` exactly: its event handlers, its Designer.cs structure (a list in a card, a details card beside it, layout panels and no fixed positions), roles marked with `Tag`, and `mainForm.showHome()` for Back.
+> - For **manage** and **view**, follow `cloned/example_project/WorkerPanel` exactly: its event handlers, its Designer.cs structure (a list in a card, a details card beside it, layout panels and no fixed positions), roles marked with `Tag`, and `mainForm.showHome()` for Back. The other kinds use the same cards, tags and layout panels.
 > - The panel never sets colors, fonts or `RightToLeft`: `Theme` does. Labels and column headers are in Hebrew. A text box for phone, email or a link gets `Tag = "ltr"`. Messages only with `Theme.Info` and `Theme.Error`, and every delete asks `Theme.Confirm` first.
-> - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method).
-> - **Who sees what:** for every screen decide which actor uses it, from the use cases. An actor who handles only their own data (a customer, for example) sees, edits and cancels only their own rows, never other people's details. Such a panel has one constructor, and it takes the user: `new <EntityName>Panel(user)`. The list is filtered by that user, the combo box that chooses the customer is hidden, and a new row is saved for that user. If staff use the same panel, they pass `null` and see all the rows. `WatchOrdersPanel` in the sample receives the logged-in user this way.
-> - The status field is read-only. A new row gets its first status from the entity class, not from the panel; if no method sets it, add one there. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
-> - Calculated values are shown by calling the method that computes them.
+> - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method). If a method that a screen needs is missing, add it to the entity class and to `logic-map.md`, not to the panel.
+> - **Who sees what:** for every screen decide which actor uses it, from the use cases. An actor who handles only their own data (a customer, for example) sees, edits and cancels only their own rows, never other people's details. Such a panel has one constructor, and it takes the user: `new <Name>Panel(user)`. The list is filtered by that user, the combo box that chooses the customer is hidden, and a new row is saved for that user. If staff use the same panel, they pass `null` and see all the rows. `WatchOrdersPanel` in the sample receives the logged-in user this way.
+> - The status field is read-only. A new row gets its first status from the entity class, not from the panel; if no method sets it, add one there. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list. A button that needs a selected row is always visible, and disabled until a suitable row is selected, so that the user can see what the screen can do.
+> - Calculated values are shown by calling the method that computes them. No new stored procedures.
 > - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing the `null` in that home's `MenuEntry` with a call that creates the panel: `() => new <EntityName>Panel(user)` in the home of an actor who sees only their own data, `() => new <EntityName>Panel(null)` in a staff home that uses the same panel, and `() => new <EntityName>Panel()` when only staff use it. The Back button returns to that role's home.
+> - Wire each panel under the home panel of every actor who performs the use case (the "Entry Flow" section in `CLAUDE.md`), replacing the `null` in that home's `MenuEntry` with a call that creates the panel: `() => new <Name>Panel(user)` in the home of an actor who sees only their own data, `() => new <Name>Panel(null)` in a staff home that uses the same panel, and `() => new <Name>Panel()` when only staff use it. The Back button returns to that role's home.
 >
-> Before you finish, open the home panel of every actor who sees only their own data, and check that each of its entries passes the user and that the panel filters its list by it. Fix what does not.
+> **Step 3: check.** Build and fix the errors. Then check that:
 >
-> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which methods in `docs/design/logic-map.md` no screen calls yet (reports and multi-entity use cases get their screens later).
+> - No `MenuEntry` in any home panel is still `null`.
+> - In the home panel of every actor who sees only their own data, each entry passes the user, and the panel filters its list by it.
+> - Every row in `screen-map.md` is done, and every public action, calculation and report method in `logic-map.md` is called from a screen, from another method or when the application starts.
+>
+> Fix what is not. Report at the end: how many use cases and how many panels there are, which home each panel was wired under, what is not done and why, and which methods you had to add.
+
+פתחו את `docs/design/screen-map.md` והשוו אותו לתרשימי ה-Use Case שלכם: כל Use Case וכל שחקן צריכים להופיע בו.
 
 אם Claude הבין את התבנית לא נכון, השגיאה מתפשטת לכל המסכים. לכן ההרצה והבדיקה שאחרי חשובות.
 
@@ -1164,7 +1188,7 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 > 1. **Build.** If our app is running, ask me to close it, because a running app locks its file. Build the solution, fix every error at its cause, and build again until there are 0 errors. Do not delete code, comment it out or bypass a check just to make it compile.
 > 2. **Database.** Check that the app can connect with the connection string it uses, and that every stored procedure the code calls exists in the database with the same parameters. Compare our `SQL_CON.cs` and entity classes with the sample's (`cloned/example_project/SQL_CON.cs` and `Worker.cs`): `createXyz`, `updateXyz` and `deleteXyz` return `true` or `false`, and the lists in `Program` change only when the database did. If the problem is a password, the Azure firewall or the network, stop and tell me exactly what to do.
 > 3. **Hebrew.** Check the code against "RTL Layout for Hebrew UI" in `CLAUDE.md` (if that section is missing or older, use the one in `cloned/PATTERNS.md`), and fix what does not match: RTL comes from `Theme`, messages go only through `Theme`, values stored in English (status codes, true/false) are shown with Hebrew labels, every column that can hold Hebrew is `NVARCHAR`, and Hebrew values in SQL are written as `N'...'`.
-> 4. **Look at the screens.** Run `dotnet run --project <our project folder> -- --screens docs/design/screens`. Read `report.txt` there and look at every image. Fix errors, text that is cut off or overlapping, Hebrew that is not aligned to the right, labels or column headers in English, and lists that are empty although the table has rows. Repeat until all the screens are clean, up to three rounds, and tell me what is left.
+> 4. **Look at the screens.** Run `dotnet run --project <our project folder> -- --screens docs/design/screens`. Compare `report.txt` there with `docs/design/screen-map.md`: every panel must be in it. Look at every image. Fix errors, text that is cut off or overlapping, Hebrew that is not aligned to the right, labels or column headers in English, and lists that are empty although the table has rows. Repeat until all the screens are clean, up to three rounds, and tell me what is left.
 > 5. **Run.** Only when all of this passes, start the app in the background so that its window opens for me.
 >
 > At the end tell me in Hebrew, briefly: what was wrong, what you changed, and a user name and password from our seed data for every role.
@@ -1201,9 +1225,11 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 > 2. **Write the tests** in the first part of the file, instead of the sample's tests. Leave the second part as it is. What is expected comes from our documents and from the seed data, never from what the code does. In the source column write the `BR-n`, the `FR-n.m` or the use case. Cover:
 >    - **Every role:** login, login with a wrong password, and `OpenAllScreens`.
 >    - **Who sees what:** an actor who handles only their own data sees only their own rows, in tables and in lists to choose from. Compare with the database.
->    - **Every CRUD screen:** add a row with Hebrew text, update it and delete it with the real buttons, and check the database after each step.
->    - **Every row in `docs/design/logic-map.md` that a screen can reach:** one case that must be refused (a Hebrew message appears and the database did not change), and one case right at the limit that must be accepted.
->    - **Every action button:** the new status, and every other entity the action changes.
+>    - **Every screen that manages data:** add a row with Hebrew text, update it and delete it with the real buttons, and check the database after each step.
+>    - **Every row in `docs/design/logic-map.md` that a screen can reach:** one case that must be refused (the Hebrew message of that rule appears and the database did not change; if the action asks for confirmation first, set `Theme.TestAnswer = true`, because the question itself is not a refusal), and one case right at the limit that must be accepted.
+>    - **Every action screen and action button:** the new status, and every other entity the action changes.
+>    - **Every report:** run it with filters, and compare one row with a value you worked out by hand from the seed data.
+>    - **Every action started by time:** one row that is due and one that is not. Call the method, check that only the first was handled, then call it again and check that nothing happens.
 >    - **Every calculated value on a screen:** work out the expected number by hand from the document, and write the calculation in a comment.
 >    - **Deleting a row that other rows refer to:** afterwards the list on the screen and the database agree.
 > 3. **Run and fix.** Build, run `dotnet run --project <our project folder> -- --test docs/design/tests`, and read `report.md` and the pictures of the failed tests there. For each failure, check our documents to decide what is wrong. If it is the code, fix the code. If the test contradicts the documents, fix the test and tell me. Never delete a test or make it easier just so that it passes. Run again after every fix, up to five rounds.
@@ -1236,18 +1262,18 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 ### מה עדיין לא הושלם אחרי שלב 6
 
-הלוגיקה כבר בקוד. מה שנשאר הוא בעיקר מסכים:
+הלוגיקה כבר בקוד, ולכל Use Case יש מסך. מה שנשאר:
 
 - **תרשימי המצבים** (שלב 7): כשיהיו מוכנים, משווים אותם למתודות הקיימות ומשלימים מה שחסר.
-- **מסכי הדוחות** (שלב 8): החישוב כבר כתוב, וחסר המסך שמציג אותו.
-- **מסכים לתרחישים שנוגעים בכמה ישויות** (שלב 9): הפעולה כבר כתובה, וחסר המסך שמפעיל אותה.
+- **הדוחות** (שלב 8): בודקים את החישובים מול הנתונים ומשפרים את המסכים.
+- **תרחישים שנוגעים בכמה ישויות** (שלב 9): בודקים לעומק כל מקרה של הצלחה וכישלון.
 - **ליטוש הממשק** (שלב 10).
 
 את אלה עושים אחרי השיעור, עם אותם Prompts. השיעור עצמו מסתיים כאן.
 
 **נקודת Commit:** בצעו commit לכל המסכים החדשים:
 
-> Commit all the new panel files and the wired home panels with the commit message "Phase 6: all CRUD panels", then push to our group repo with `git push origin main`. If the push is rejected, pull first, help me resolve any conflict, and push again.
+> Commit all the new panel files, the wired home panels, `ScreenTests.cs` and `docs/design/` with the commit message "Phase 6: all screens", then push to our group repo with `git push origin main`. If the push is rejected, pull first, help me resolve any conflict, and push again.
 
 זה הרגע שבו כל שאר חברי הקבוצה מבצעים `git pull` ובונים אצלם: הדביקו אצלם את Prompt
 ה-`pull` מהסעיף "שלוש פעולות git".
@@ -1377,18 +1403,18 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 ### מה בכוונה לא נכלל בשלב 7
 
-- **מסכי הדוחות**: שלב 8.
-- **מסכים לתרחישים שנוגעים בכמה ישויות**: שלב 9.
+- **בדיקת הדוחות**: שלב 8.
+- **בדיקת התרחישים שנוגעים בכמה ישויות**: שלב 9.
 
 ---
 
-## שלב 8: מסכי הדוחות (שיעורי בית)
+## שלב 8: בדיקת הדוחות ושיפורם (שיעורי בית)
 
 **לא נלמד בשיעור.** מתועד כאן כדי שתוכלו לבצע אותו בעצמכם.
 
-**מה השלב הזה עושה:** בונה מסכים לקריאה בלבד מעל החישובים שכבר נכתבו ב-C# בשלב 5.4.
+**מה השלב הזה עושה:** בודק לעומק את הדוחות: החישובים נכתבו ב-C# בשלב 5.4, והמסכים נבנו בשלב 6.
 
-**בסיום השלב יהיה לכם:** דוח עובד עם מסננים, שהחישוב שלו כולו בקוד.
+**בסיום השלב יהיה לכם:** דוחות עם מסננים, שבדקתם את המספרים שלהם מול נתוני המקור.
 
 לדוחות יש צורת ממשק שונה מ-CRUD: קריאה בלבד, עם פרמטרים (טווחי תאריכים, מסננים, רשימות נפתחות), והנתונים שהם מציגים **מצטברים** (ספירות, סכומים, אחוזים, קיבוצים), ולא שורות גולמיות. במסך יש מסננים למעלה וטבלת תוצאות מתחת, בלי כפתורי Save/Update/Delete.
 
@@ -1396,13 +1422,15 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 ### שלב 8.1: איתור הדוחות והמתודות שלהם
 
-> Read `docs/design/logic-map.md`, `docs/00e-use-cases.md` and `docs/00-requirements.md`, and list every report in our system. For each, name: the actor, the input parameters (date range, filter values), the columns shown, the grouping and the calculations, and the C# method that computes it. If a report has no method yet, or the method does not compute everything the requirement asks for, complete it in C# over the `Program` lists, following the rules of the other methods.
+> Read `docs/design/logic-map.md`, `docs/00e-use-cases.md` and `docs/00-requirements.md`, and list every report in our system. For each, name: the actor, the input parameters (date range, filter values), the columns shown, the grouping and the calculations, and the C# method that computes it. If a report has no method yet, or the method does not compute everything the requirement asks for, complete it in C# over the `Program` lists, following the rules of the other methods. Also name the panel that shows each report, and what is missing in it compared with the requirement.
 
-בדקו את הרשימה מול כוונת הקבוצה שלכם. בחרו את הדוח הפשוט ביותר למסך הראשון.
+בדקו את הרשימה מול כוונת הקבוצה שלכם. התחילו מהדוח הפשוט ביותר.
 
-### שלב 8.2: יצירת מסך הדוח
+### שלב 8.2: השלמת מסך הדוח
 
-> Generate `<ReportName>Panel.cs` (+ Designer + resx), a read-only panel with: filter controls at the top matching the report method's parameters (DateTimePickers, ComboBoxes, etc.), a "Show report" button (label in Hebrew), and a DataGridView below. On click, the panel calls the report method in the entity class and binds the result to the grid. No calculations in the panel and no new stored procedures. RTL layout. Hebrew labels. No Save/Update/Delete buttons; this is read-only.
+אם מסך של דוח חסר, או שחסרים בו מסננים או עמודות:
+
+> Complete `<ReportName>Panel.cs` (or generate it, with Designer and resx, if it does not exist): a read-only panel with: filter controls at the top matching the report method's parameters (DateTimePickers, ComboBoxes, etc.), a "Show report" button (label in Hebrew), and a DataGridView below. On click, the panel calls the report method in the entity class and binds the result to the grid. No calculations in the panel and no new stored procedures. RTL layout. Hebrew labels. No Save/Update/Delete buttons; this is read-only.
 >
 > Wire the panel into the home panel of the actor who uses this report (replacing a TODO button if one exists for it).
 
@@ -1417,13 +1445,13 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 ---
 
-## שלב 9: מסכים לתרחישים מורכבים (שיעורי בית)
+## שלב 9: בדיקת התרחישים המורכבים (שיעורי בית)
 
 **לא נלמד בשיעור.** מתועד כאן כדי שתוכלו לבצע אותו בעצמכם.
 
 חלק מה-UC נוגעים בכמה ישויות בפעולת משתמש אחת. "הרשמה לשיעור" היא הדוגמה הקלאסית: היא מפחיתה קרדיטים ב-`CustomerSubscription`, מגדילה את `registrationCount` ב-`ScheduleSlot` ויוצרת שורת `Registration`. כל אלה קורים, או שאף אחד לא.
 
-הפעולות עצמן כבר כתובות ב-C# משלב 5.4. בשלב הזה בודקים אותן ובונים להן מסך.
+הפעולות כבר כתובות ב-C# משלב 5.4, והמסכים שלהן נבנו בשלב 6. בשלב הזה בודקים אותן לעומק, ומשלימים מסך שחסר או לא מתאים לתרחיש.
 
 ### שלב 9.1: איתור התרחישים והמתודות שלהם
 
@@ -1435,9 +1463,11 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 "התרחיש הראשון שרץ מקצה לקצה" צריך להיות זה שמפעיל את החלק הגדול ביותר של התחום שלכם: בדרך כלל הפעולה הנפוצה ביותר של השחקן הראשי. ברגע שהוא עובד, השאר עוקבים אחר אותה תבנית.
 
-### שלב 9.3: חיבור הממשק לתרחיש
+### שלב 9.3: השלמת המסך של התרחיש
 
-> Build the screen for the use case `<UC name>`: follow its main flow in `docs/00e-use-cases.md`, and look at the PDF pages of its screens listed there. Gather the user's input, call the existing method, show a Hebrew success message or the message the method returned, and refresh any visible lists so the change is immediately visible. No rules or calculations in the panel. Wire it under the home panel of the actor who performs this use case.
+אם המסך חסר, או שהוא לא הולך לפי שלבי התרחיש:
+
+> Build the screen for the use case `<UC name>`, or correct the existing one: follow its main flow in `docs/00e-use-cases.md`, and look at the PDF pages of its screens listed there. Gather the user's input, call the existing method, show a Hebrew success message or the message the method returned, and refresh any visible lists so the change is immediately visible. No rules or calculations in the panel. Wire it under the home panel of the actor who performs this use case.
 
 ### שלב 9.4: הריצו את התרחיש מקצה לקצה
 

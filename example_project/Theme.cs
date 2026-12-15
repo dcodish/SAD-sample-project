@@ -200,11 +200,18 @@ namespace Example_Project
             b.FlatStyle = FlatStyle.Flat;
             b.UseVisualStyleBackColor = false;
             b.Cursor = Cursors.Hand;
-            b.BackColor = back;
             b.ForeColor = fore;
-            b.FlatAppearance.BorderColor = border;
             b.FlatAppearance.MouseOverBackColor = hover;
             b.FlatAppearance.MouseDownBackColor = hover;
+
+            //כפתור שאי אפשר ללחוץ עליו כרגע (Enabled = false) מוצג באפור
+            EventHandler paint = (sender, e) =>
+            {
+                b.BackColor = b.Enabled ? back : Mix(Ink, Surface, 0.08);
+                b.FlatAppearance.BorderColor = b.Enabled ? border : Border;
+            };
+            paint(b, EventArgs.Empty);
+            b.EnabledChanged += paint;
         }
 
         private static void StyleTile(Button b)
@@ -471,7 +478,7 @@ namespace Example_Project
         // =====================================================================
         private const MessageBoxOptions Rtl = MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign;
 
-        // כשהרשימה אינה null, ההודעות נאספות אליה ולא קופצות למסך (בשימוש של ScreenShots ושל ScreenTests)
+        // כשהרשימה אינה null, ההודעות נאספות אליה ולא קופצות למסך (בשימוש של ScreenShots, של ScreenTests ושל Program.runTimeActions)
         public static List<string> Messages = null;
         //התשובה לשאלות אישור כשההודעות נאספות (בשימוש של ScreenTests)
         public static bool TestAnswer = false;
