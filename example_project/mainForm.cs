@@ -16,6 +16,8 @@ namespace Example_Project
         private static mainForm instance;
         //מסך הבית של המשתמש המחובר
         private static Func<UserControl> home;
+        //התפריט שמוצג עכשיו
+        public static List<MenuEntry> currentMenu = new List<MenuEntry>();
 
         public mainForm()
         {
@@ -50,6 +52,7 @@ namespace Example_Project
         public static void showMenu(List<MenuEntry> menu, string userName, Func<UserControl> homePanel)
         {
             home = homePanel;
+            currentMenu = menu;
             Theme.BuildMenu(instance.panelNav, menu, userName, () => showPanel(new LoginPanel()));
         }
 

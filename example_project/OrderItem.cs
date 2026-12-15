@@ -30,9 +30,8 @@ namespace Example_Project
             this.product = product;
             this.quantity = quantity;
             this.unitPrice = unitPrice;
-            if (is_new)
+            if (is_new && this.createOrderItem())
             {
-                this.createOrderItem();
                 //הוספה לרשימות הקשר של שני הצדדים
                 order.addOrderItem(this);
                 Program.OrderItems.Add(this);
@@ -51,7 +50,7 @@ namespace Example_Project
         // =====================================================================
         // פעולות DB
         // =====================================================================
-        public void createOrderItem()
+        public bool createOrderItem()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE SP_add_order_item @orderId, @productId, @quantity, @unitPrice";
@@ -60,7 +59,7 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@quantity", this.quantity);
             cmd.Parameters.AddWithValue("@unitPrice", this.unitPrice);
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            return SC.execute_non_query(cmd);
         }
 
         // =====================================================================

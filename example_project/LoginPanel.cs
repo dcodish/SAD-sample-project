@@ -38,12 +38,11 @@ namespace Example_Project
             //ceo id - 1111
             if (id.Text.Equals("1111"))
             {
-                CRUDPanel.userName = emp.getName();
-                mainForm.showPanel(new CRUDPanel());
+                mainForm.showPanel(new CRUDPanel(emp));
             }
             else
             {
-                // לעובד רגיל יש מסך אחד, ולכן הוא גם מסך הבית שלו
+                // לעובד רגיל יש מסך אחד, ולכן הוא גם מסך הבית שלו. המסך מקבל את העובד ומציג רק את ההזמנות שלו
                 List<MenuEntry> menu = new List<MenuEntry>();
                 menu.Add(new MenuEntry("ההזמנות שלי", () => new WatchOrdersPanel(emp)));
                 mainForm.showMenu(menu, emp.getName(), () => new WatchOrdersPanel(emp));

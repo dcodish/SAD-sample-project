@@ -34,8 +34,8 @@ Project artifacts are produced in this order: organization/problem context → r
 ### Entity Pattern
 Every entity class is self-contained. Each one owns:
 - Private fields + getters/setters
-- Constructor with `bool is_new`: if `true`, calls `getNextXYZId()` to assign a new PK, then calls `createXYZ()`, then adds to `Program.list`; if `false`, just sets fields (used during loading)
-- `createXYZ()`, `updateXYZ()`, `deleteXYZ()`: each builds a `SqlCommand` with a stored procedure
+- Constructor with `bool is_new`: if `true`, calls `getNextXYZId()` to assign a new PK, then calls `createXYZ()`, and adds to `Program.list` only if it returned `true`; if `false`, just sets fields (used during loading)
+- `createXYZ()`, `updateXYZ()`, `deleteXYZ()`: each builds a `SqlCommand` with a stored procedure. `SQL_CON.execute_non_query` shows the success or error message itself, so a panel adds no message of its own, and returns `true` on success; all three methods return that value. **The lists change only when the database did:** `deleteXYZ()` removes the object from `Program.XYZs` only on `true`, and a panel whose `updateXYZ()` returned `false` puts the previous values back (see `WorkerPanel`)
 - `static initXYZs()`: loads all records from DB into `Program.XYZs`, always calls constructor with `is_new = false`
 - `static seekXYZ(id)`: searches `Program.XYZs` by ID
 - `static getNextXYZId()`: returns `max(id) + 1` over `Program.XYZs` (or `1` if the list is empty). See "Primary Key Strategy" below.
@@ -141,10 +141,13 @@ RTL and the visual design come from one place, `Theme.cs`. `mainForm.showPanel` 
   - **Back** always calls `mainForm.showHome()`, never a fixed home panel, because the same screen can serve several roles.
   - `SelectionChanged` loads a row only when `grid.Focused`. The table selects a row by itself while it loads, and without this check Delete could remove a row that nobody chose.
   - Every row keeps its object in `Tag`.
-- `LoginPanel` stores the name of the logged-in user, and the home panel passes it to `showMenu`.
+- **The logged-in user is passed along:** `LoginPanel` gives the user object to the constructor of the home panel (`new CRUDPanel(emp)`), and the home panel gives it to every screen that shows only that user's data (`new WatchOrdersPanel(emp)`).
+- **Who sees what:** an actor who handles only their own data, such as a customer, sees, edits and cancels only their own rows. If the same entity also has a staff screen, the panel gets the user as a parameter, and `null` means all the rows.
+- **Fields by type:** linked entity: a combo box that shows names. Fixed values: a combo box with Hebrew labels. Date: `DateTimePicker` (with `ShowCheckBox` if it may be empty). Number: `NumericUpDown`. Yes/no: `CheckBox`. An ID that the system assigns is not shown as a field.
 - **Values stored in English** (status codes, true/false) are shown in Hebrew, in tables and in lists, as `TitleHelper` does.
 - **Tables:** show names, not internal numbers. `Theme` sets the column widths by content; with more than 6 columns, leave the less important ones to the details card.
-- `dotnet run --project <project> -- --screens docs/design/screens` saves a picture of every screen, to check the result without clicking through the app.
+- `dotnet run --project <project> -- --screens docs/design/screens` saves a picture of every screen, to check how they look.
+- `dotnet run --project <project> -- --test docs/design/tests` uses the screens like a real user (`ScreenTests.cs`): logs in as each role, fills fields, clicks buttons, and checks the screen and the database. Every test runs in a transaction that is cancelled at the end, so the data does not change. All database access must go through `SQL_CON`, otherwise it escapes that transaction.
 
 ---
 

@@ -48,19 +48,19 @@ namespace Example_Project
             exist_Worker.setName(textBox_name.Text);
             exist_Worker.setTitle(TitleHelper.FromDisplayString(comboBox_title.Text));
             exist_Worker.updateWorker();
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
 
         private void button_delete_Click(object sender, EventArgs e)
         {
             if (!Theme.Confirm("למחוק את " + exist_Worker.getName() + "? גם ההזמנות שלו יימחקו.")) return;
             exist_Worker.deleteWorker();
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
 
         private void button_back_Click(object sender, EventArgs e)
         {
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
     }
 }

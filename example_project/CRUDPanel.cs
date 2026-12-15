@@ -10,10 +10,8 @@ namespace Example_Project
     /// </summary>
     public partial class CRUDPanel : UserControl
     {
-        //שם המשתמש המחובר, לתצוגה בתפריט. נקבע במסך הכניסה
-        public static string userName = "";
-
-        public CRUDPanel()
+        //מסך הבית מקבל ממסך הכניסה את המשתמש המחובר, ומעביר אותו הלאה לכל מסך שמציג רק את הנתונים שלו
+        public CRUDPanel(Worker user)
         {
             InitializeComponent();
 
@@ -25,7 +23,7 @@ namespace Example_Project
             menu.Add(new MenuEntry("הזמנת איסוף חדשה", () => new CreatePickupOrderPanel()));
 
             Theme.FillTiles(flow_tiles, menu);
-            mainForm.showMenu(menu, userName, () => new CRUDPanel());
+            mainForm.showMenu(menu, user.getName(), () => new CRUDPanel(user));
         }
     }
 }

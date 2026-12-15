@@ -62,7 +62,7 @@ public partial class CRUDPanel : UserControl  // לא Form!
 כדי לעבור למסך אחר, שורה אחת:
 
 ```csharp
-mainForm.showPanel(new CRUDPanel());          // מעבר למסך CRUD
+mainForm.showPanel(new CRUDPanel(emp));       // מעבר למסך הבית של המנהל שהתחבר
 mainForm.showPanel(new LoginPanel());         // חזרה למסך כניסה
 mainForm.showPanel(new CreateWorkerPanel());  // מעבר ליצירת עובד
 mainForm.showHome();                          // חזרה למסך הבית של המשתמש המחובר
@@ -76,7 +76,7 @@ menu.Add(new MenuEntry("ניהול עובדים", () => new WorkerPanel()));
 menu.Add(new MenuEntry("ניהול מוצרים", null));   // מסך שעוד לא נבנה
 
 Theme.FillTiles(flow_tiles, menu);
-mainForm.showMenu(menu, userName, () => new CRUDPanel());
+mainForm.showMenu(menu, user.getName(), () => new CRUDPanel(user));   // user: העובד שהתחבר, מתקבל בבנאי של מסך הבית
 ```
 
 ### דוגמה: חזרה אחרי פעולה
@@ -84,7 +84,7 @@ mainForm.showMenu(menu, userName, () => new CRUDPanel());
 private void Add_button_Click(object sender, EventArgs e)
 {
     Worker W = new Worker(..., true);         // ביצוע הפעולה
-    mainForm.showPanel(new CRUDPanel());      // חזרה למסך הניהול
+    mainForm.showHome();                      // חזרה למסך הבית
 }
 ```
 

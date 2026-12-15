@@ -12,9 +12,10 @@ namespace Example_Project
     /// מחלקה שאחראית על החיבור לבסיס הנתונים וביצוע שאילתות.
     /// כל פעולה מול בסיס הנתונים עוברת דרך מחלקה זו.
     ///
-    /// שתי סוגי פעולות:
+    /// שלושה סוגי פעולות:
     /// 1. execute_non_query - פעולות שמשנות נתונים (INSERT, UPDATE, DELETE)
     /// 2. execute_query    - פעולות שמחזירות נתונים (SELECT)
+    /// 3. execute_transaction - כמה פעולות שמצליחות או נכשלות יחד
     /// </summary>
     class SQL_CON
     {
@@ -41,6 +42,20 @@ namespace Example_Project
             //conn = new SqlConnection("Server=tcp:<servername>.database.windows.net,1433;Initial Catalog=<database>;User ID=<username>;Password=<password>;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;");
         }
 
+        //פתיחת חיבור וקישור הפקודה אליו. בזמן בדיקה כל הפקודות עוברות בחיבור של הבדיקה
+        private void connect(SqlCommand cmd)
+        {
+            if (testTransaction == null)
+            {
+                conn.Open();
+                cmd.Connection = conn;
+                return;
+            }
+            if (testReader != null) testReader.Close();
+            cmd.Connection = testConnection;
+            cmd.Transaction = testTransaction;
+        }
+
         /// <summary>
         /// ביצוע פעולה שמשנה נתונים בבסיס הנתונים (INSERT, UPDATE, DELETE).
         /// הפעולה לא מחזירה נתונים - רק מבצעת שינוי.
@@ -52,18 +67,30 @@ namespace Example_Project
         /// 4. סגירת החיבור (תמיד! גם אם הייתה שגיאה)
         /// </summary>
         /// <param name="cmd">פקודת SQL מוכנה עם פרמטרים</param>
-        public void execute_non_query(SqlCommand cmd)
+        /// <returns>true אם הפעולה הצליחה</returns>
+        public bool execute_non_query(SqlCommand cmd)
         {
             try
             {
-                conn.Open();              // שלב 1: פתיחת חיבור
-                cmd.Connection = conn;    // שלב 2: קישור הפקודה לחיבור
+                connect(cmd);             // שלבים 1-2: פתיחת חיבור וקישור הפקודה אליו
                 cmd.ExecuteNonQuery();     // שלב 3: ביצוע (INSERT/UPDATE/DELETE)
                 Theme.Info("הפעולה בוצעה בהצלחה");
+                return true;
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            {
+                Theme.Error("אי אפשר לשמור: כבר קיימת במערכת רשומה עם אותו ערך בשדה שחייב להיות ייחודי.");
+                return false;
+            }
+            catch (SqlException ex) when (ex.Number == 547 && ex.Message.Contains("REFERENCE"))
+            {
+                Theme.Error("אי אפשר למחוק: יש במערכת נתונים שמקושרים לרשומה הזו.");
+                return false;
             }
             catch (Exception ex)
             {
                 Theme.Error("שגיאה בביצוע הפעולה: " + ex.Message);
+                return false;
             }
             finally
             {
@@ -95,9 +122,9 @@ namespace Example_Project
         {
             try
             {
-                conn.Open();              // שלב 1: פתיחת חיבור
-                cmd.Connection = conn;    // שלב 2: קישור הפקודה לחיבור
+                connect(cmd);             // שלבים 1-2: פתיחת חיבור וקישור הפקודה אליו
                 SqlDataReader reader = cmd.ExecuteReader();  // שלב 3: ביצוע SELECT
+                if (testTransaction != null) testReader = reader;
                 return reader;            // שלב 4: החזרת התוצאות
             }
             catch (Exception ex)
@@ -105,6 +132,74 @@ namespace Example_Project
                 Theme.Error("שגיאה בביצוע השאילתה: " + ex.Message);
                 return null;
             }
+        }
+
+        /// <summary>
+        /// ביצוע כמה פעולות שמצליחות או נכשלות יחד (Transaction).
+        /// אם אחת מהן נכשלת, אף אחת לא נשמרת. מוצגת הודעה אחת לכל הפעולות.
+        /// </summary>
+        /// <returns>true אם כל הפעולות נשמרו</returns>
+        public bool execute_transaction(List<SqlCommand> commands)
+        {
+            SqlTransaction transaction = null;
+            bool testing = testTransaction != null;
+            try
+            {
+                if (testing)
+                {
+                    if (testReader != null) testReader.Close();
+                    testTransaction.Save("action");
+                }
+                else
+                {
+                    conn.Open();
+                    transaction = conn.BeginTransaction();
+                }
+                foreach (SqlCommand cmd in commands)
+                {
+                    cmd.Connection = testing ? testConnection : conn;
+                    cmd.Transaction = testing ? testTransaction : transaction;
+                    cmd.ExecuteNonQuery();
+                }
+                if (!testing) transaction.Commit();
+                Theme.Info("הפעולה בוצעה בהצלחה");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                if (testing) testTransaction.Rollback("action");
+                else if (transaction != null) transaction.Rollback();
+                Theme.Error("הפעולה לא בוצעה, ושום דבר לא נשמר: " + ex.Message);
+                return false;
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+        // =====================================================================
+        // מצב בדיקה (ראו ScreenTests.cs): כל הפקודות רצות ב-Transaction אחת
+        // שמתבטלת בסוף, ולכן הבדיקה לא משנה את בסיס הנתונים
+        // =====================================================================
+        private static SqlConnection testConnection;
+        private static SqlTransaction testTransaction;
+        private static SqlDataReader testReader;
+
+        public static void beginTest()
+        {
+            testConnection = new SQL_CON().conn;
+            testConnection.Open();
+            testTransaction = testConnection.BeginTransaction();
+        }
+
+        public static void endTest()
+        {
+            if (testReader != null) testReader.Close();
+            testReader = null;
+            testTransaction.Dispose();    // בלי Commit, ולכן הכול מתבטל
+            testTransaction = null;
+            testConnection.Close();
         }
     }
 }

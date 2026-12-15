@@ -1014,7 +1014,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > - **Actions** (approve, cancel, assign, close and so on): one method per action, named after the verb. It checks **all** the conditions before it changes anything, and returns a Hebrew message if one fails, or `null` on success. A status changes only inside these methods. We have no state diagram yet: code the status changes our documents describe, and do not invent statuses or transitions.
 > - **Calculations and reports:** computed in C# over the `Program` lists. A report is a static method that takes the filters as parameters and returns the list of result rows.
 > - **Stored procedures only save and load.** Use the CRUD procedures we already have. Do not write calculations, conditions, `GROUP BY` or multi-table updates in SQL.
-> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. To use it, separate building the command from running it in `createXyz`, `updateXyz` and `deleteXyz`. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
+> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`, if it is not there yet, like the one in `cloned/example_project/SQL_CON.cs`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. To use it, separate building the command from running it in `createXyz`, `updateXyz` and `deleteXyz`. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
 > - **Actions started by time** (reminders, expiry, automatic closing): write the method and call it from `Program` after `initLists()`, so it runs every time the application starts.
 > - **Data from an external system:** one method that stands for the call and returns sample data. Mark it in the table.
 >
@@ -1085,8 +1085,8 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 > - `mainForm.cs` (+ Designer): `showPanel(UserControl)`, which calls `Theme.Apply`, and `showMenu`, `hideMenu` and `showHome`. **Its entry point loads `LoginPanel` first**, not a home panel directly.
 > - `Program.Main`: `Theme.InitHebrew()`, the error handling with `error.log`, and the `--screens` mode.
 > - If you chose (a):
->   - `LoginPanel.cs` (+ Designer): email + password fields, login button, the brand area with the system name. On click, go through every credential-holding entity's in-memory list (`Program.Employees`, `Program.UserProfiles`, etc.) in priority order, match email + password, and open the role's home on the first match. Show a Hebrew message with `Theme.Error` if there is no match. Per `PATTERNS.md`, login is a technical artifact, not a UC.
->   - **Optional dev shortcut**: a small secondary button labelled "כניסת מפתח" that skips authentication and opens a panel listing every panel in the app. Useful for development; remove it before submission.
+>   - `LoginPanel.cs` (+ Designer): email + password fields, login button, the brand area with the system name. On click, go through every credential-holding entity's in-memory list (`Program.Employees`, `Program.UserProfiles`, etc.) staff before customers, match email + password, and open the role's home on the first match. Pass the matching object to the constructor of the home panel. Show a Hebrew message with `Theme.Error` if there is no match. Per `PATTERNS.md`, login is a technical artifact, not a UC.
+>   - **Optional dev shortcut**: a small secondary button labelled "כניסת מפתח" that skips authentication and opens a panel with one tile per screen, labelled with the screen's Hebrew title. Useful for development; remove it before submission.
 >   - One `<Role>HomePanel.cs` (+ Designer) per role, built like the sample's `CRUDPanel`: one list of `MenuEntry` with that role's UCs (read them from `docs/00e-use-cases.md`), which creates both the tiles and the menu. A screen that does not exist yet is `new MenuEntry("...", null)`.
 > - If you chose (b): one `HomePanel` with a `MenuEntry` for every UC. `mainForm` opens it directly.
 >
@@ -1139,13 +1139,17 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 > For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to add or edit one row, Save / Delete / New / Back buttons, Hebrew UI text. For each:
 >
+> - Read "RTL Layout for Hebrew UI" and "Visual Design" in `cloned/PATTERNS.md` first: they apply even if our `CLAUDE.md` has an older version of them.
 > - Follow `cloned/example_project/WorkerPanel` exactly: its event handlers, its Designer.cs structure (a list in a card, a details card beside it, layout panels and no fixed positions), roles marked with `Tag`, and `mainForm.showHome()` for Back.
 > - The panel never sets colors, fonts or `RightToLeft`: `Theme` does. Labels and column headers are in Hebrew. A text box for phone, email or a link gets `Tag = "ltr"`. Messages only with `Theme.Info` and `Theme.Error`, and every delete asks `Theme.Confirm` first.
 > - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method).
-> - The status field is read-only. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
+> - **Who sees what:** for every screen decide which actor uses it, from the use cases. An actor who handles only their own data (a customer, for example) sees, edits and cancels only their own rows, never other people's details. Such a panel has one constructor, and it takes the user: `new <EntityName>Panel(user)`. The list is filtered by that user, the combo box that chooses the customer is hidden, and a new row is saved for that user. If staff use the same panel, they pass `null` and see all the rows. `WatchOrdersPanel` in the sample receives the logged-in user this way.
+> - The status field is read-only. A new row gets its first status from the entity class, not from the panel; if no method sets it, add one there. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
 > - Calculated values are shown by calling the method that computes them.
 > - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing the `null` in that home's `MenuEntry` with `() => new <EntityName>Panel()`. The Back button returns to that role's home.
+> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing the `null` in that home's `MenuEntry` with a call that creates the panel: `() => new <EntityName>Panel(user)` in the home of an actor who sees only their own data, `() => new <EntityName>Panel(null)` in a staff home that uses the same panel, and `() => new <EntityName>Panel()` when only staff use it. The Back button returns to that role's home.
+>
+> Before you finish, open the home panel of every actor who sees only their own data, and check that each of its entries passes the user and that the panel filters its list by it. Fix what does not.
 >
 > Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which methods in `docs/design/logic-map.md` no screen calls yet (reports and multi-entity use cases get their screens later).
 
@@ -1158,7 +1162,7 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 > Get our system to its first run. Work through these steps in order.
 >
 > 1. **Build.** If our app is running, ask me to close it, because a running app locks its file. Build the solution, fix every error at its cause, and build again until there are 0 errors. Do not delete code, comment it out or bypass a check just to make it compile.
-> 2. **Database.** Check that the app can connect with the connection string it uses, and that every stored procedure the code calls exists in the database with the same parameters. If the problem is a password, the Azure firewall or the network, stop and tell me exactly what to do.
+> 2. **Database.** Check that the app can connect with the connection string it uses, and that every stored procedure the code calls exists in the database with the same parameters. Compare our `SQL_CON.cs` and entity classes with the sample's (`cloned/example_project/SQL_CON.cs` and `Worker.cs`): `createXyz`, `updateXyz` and `deleteXyz` return `true` or `false`, and the lists in `Program` change only when the database did. If the problem is a password, the Azure firewall or the network, stop and tell me exactly what to do.
 > 3. **Hebrew.** Check the code against "RTL Layout for Hebrew UI" in `CLAUDE.md` (if that section is missing or older, use the one in `cloned/PATTERNS.md`), and fix what does not match: RTL comes from `Theme`, messages go only through `Theme`, values stored in English (status codes, true/false) are shown with Hebrew labels, every column that can hold Hebrew is `NVARCHAR`, and Hebrew values in SQL are written as `N'...'`.
 > 4. **Look at the screens.** Run `dotnet run --project <our project folder> -- --screens docs/design/screens`. Read `report.txt` there and look at every image. Fix errors, text that is cut off or overlapping, Hebrew that is not aligned to the right, labels or column headers in English, and lists that are empty although the table has rows. Repeat until all the screens are clean, up to three rounds, and tell me what is left.
 > 5. **Run.** Only when all of this passes, start the app in the background so that its window opens for me.
@@ -1185,7 +1189,35 @@ Claude שומר את הבחירה בקובץ אחד, `Theme.cs`. משם כל ה�
 
 **ומה עם Visual Studio?** אפשר להריץ גם משם: `File → Open → Project/Solution`, קובץ ה-`.sln` שבשורש הפרויקט, ו-F5 (עצירה: Shift+F5). הוא שימושי כשרוצים להזיז פקדים עם העכבר ב-Designer, או לעצור את הקוד בשורה מסוימת. להרצות הראשונות המסלול דרך Claude מהיר יותר.
 
-### שלב 6.3: בדיקה
+### שלב 6.3: Claude בודק את המערכת דרך המסכים
+
+עכשיו Claude עובר על המערכת במקומכם, כמו משתמש: נכנס בכל תפקיד, פותח כל מסך, ממלא שדות, לוחץ על הכפתורים, מנסה להפר את החוקים העסקיים, ובודק מה באמת נשמר בבסיס הנתונים. כך מוצאים שגיאות שלא רואים בתמונה: לקוח שרואה נתונים של אחרים, חוק שלא נאכף, רשימה במסך שלא תואמת לבסיס הנתונים.
+
+הבדיקה לא משנה את הנתונים שלכם: כל השינויים מתבטלים בסופה. בזמן שהיא רצה כדאי שחברי הקבוצה לא יעבדו על בסיס הנתונים המשותף.
+
+> Test our system through its screens, the way a real user works with it, and fix what does not work.
+>
+> 1. **Set up the tool.** If our app is running, ask me to close it. Run `git -C cloned pull`. Copy `cloned/example_project/ScreenTests.cs` to our project and change its namespace to ours. Compare our `Program.cs`, `SQL_CON.cs`, `Theme.cs`, `MenuEntry.cs` and `mainForm.cs` with the sample's, and add what the tool needs: the `--test` mode, `beginTest` and `endTest`, `execute_transaction` that works inside a test, and `Theme.TestAnswer`. Do not change our design choices, our connection string or our logic. Every command to the database must go through `SQL_CON`: the tool runs each test in a transaction and cancels it at the end, so our data does not change.
+> 2. **Write the tests** in the first part of the file, instead of the sample's tests. Leave the second part as it is. What is expected comes from our documents and from the seed data, never from what the code does. In the source column write the `BR-n`, the `FR-n.m` or the use case. Cover:
+>    - **Every role:** login, login with a wrong password, and `OpenAllScreens`.
+>    - **Who sees what:** an actor who handles only their own data sees only their own rows, in tables and in lists to choose from. Compare with the database.
+>    - **Every CRUD screen:** add a row with Hebrew text, update it and delete it with the real buttons, and check the database after each step.
+>    - **Every row in `docs/design/logic-map.md` that a screen can reach:** one case that must be refused (a Hebrew message appears and the database did not change), and one case right at the limit that must be accepted.
+>    - **Every action button:** the new status, and every other entity the action changes.
+>    - **Every calculated value on a screen:** work out the expected number by hand from the document, and write the calculation in a comment.
+>    - **Deleting a row that other rows refer to:** afterwards the list on the screen and the database agree.
+> 3. **Run and fix.** Build, run `dotnet run --project <our project folder> -- --test docs/design/tests`, and read `report.md` and the pictures of the failed tests there. For each failure, check our documents to decide what is wrong. If it is the code, fix the code. If the test contradicts the documents, fix the test and tell me. Never delete a test or make it easier just so that it passes. Run again after every fix, up to five rounds.
+> 4. **Check that the data did not change:** count the rows of every table before the first run and after the last one.
+>
+> At the end tell me in Hebrew, briefly: how many tests passed, which errors you found and fixed, what still fails, which screens are not built yet, which rules no screen can reach yet, and questions where our documents are not clear. Then list up to five things we should try by hand.
+
+פתחו את `docs/design/tests/report.md` וקראו את הטבלה: לכל בדיקה כתוב מה נבדק, לפי איזה חוק, מה היה צפוי ומה קרה בפועל. **השוו את העמודה "צפוי" למסמכים שלכם.** אם Claude הבין חוק לא נכון, גם הקוד וגם הבדיקה שגויים, והבדיקה עוברת. את זה רק אתם יכולים לגלות.
+
+הבדיקות נשארות בפרויקט. אחרי כל שינוי גדול, ובסוף כל אחד מהשלבים 7 עד 9, הריצו אותן שוב:
+
+> Add screen tests for what we changed in this phase to `ScreenTests.cs`, in the same way as the existing ones. Then run all the tests (`dotnet run --project <our project folder> -- --test docs/design/tests`), and fix the code until they pass. Do not make an existing test easier; if it no longer matches our documents, tell me first.
+
+### שלב 6.4: בדיקה שלכם
 
 עברו על כל מסך:
 

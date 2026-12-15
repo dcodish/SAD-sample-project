@@ -61,12 +61,15 @@ namespace Example_Project
 
             // מצב צילום מסכים לבדיקה: ראו ScreenShots.cs
             bool screens = args.Length == 2 && args[0] == "--screens";
-            if (screens) Theme.Messages = new List<string>();
+            // מצב בדיקה דרך המסכים: ראו ScreenTests.cs
+            bool test = args.Length == 2 && args[0] == "--test";
+            if (screens || test) Theme.Messages = new List<string>();
 
             try
             {
                 initLists();
                 if (screens) ScreenShots.Run(args[1]);
+                else if (test) Environment.ExitCode = ScreenTests.Run(args[1]) ? 0 : 1;
                 else Application.Run(new mainForm());
             }
             catch (Exception ex)

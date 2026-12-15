@@ -153,7 +153,7 @@ GO
 ### ב. הוסיפו מתודות DB במחלקה:
 
 ```csharp
-public void createCustomer()
+public bool createCustomer()
 {
     SqlCommand c = new SqlCommand();
     c.CommandText = "EXECUTE SP_add_customer @id, @name, @phone";
@@ -348,9 +348,8 @@ namespace Example_Project
             this.customerId = id;
             this.customerName = name;
             this.phone = phone;
-            if (is_new)
+            if (is_new && this.createCustomer())
             {
-                this.createCustomer();
                 Program.Customers.Add(this);
             }
         }
@@ -363,7 +362,7 @@ namespace Example_Project
         public void setPhone(string phone) { this.phone = phone; }
 
         // === פעולות DB ===
-        public void createCustomer()
+        public bool createCustomer()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE SP_add_customer @id, @name, @phone";

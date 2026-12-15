@@ -23,9 +23,8 @@ namespace Example_Project
             this.productName = name;
             this.price = price;
             this.category = category;
-            if (is_new)
+            if (is_new && this.createProduct())
             {
-                this.createProduct();
                 Program.Products.Add(this);
             }
         }
@@ -45,7 +44,7 @@ namespace Example_Project
         // =====================================================================
         // פעולות DB
         // =====================================================================
-        public void createProduct()
+        public bool createProduct()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE SP_add_product @id, @name, @price, @category";
@@ -54,7 +53,7 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@price", this.price);
             cmd.Parameters.AddWithValue("@category", this.category);
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            return SC.execute_non_query(cmd);
         }
 
         // =====================================================================

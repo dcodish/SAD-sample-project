@@ -267,7 +267,7 @@ ${block}
 3. Save the same block in docs/design/design-choice.md.
 4. In CLAUDE.md, add or update a short "Visual Design" section: the design lives only in Theme.cs; mainForm.showPanel applies it to every screen; panels never set colors, fonts or RightToLeft themselves; they mark roles with Tag, use layout panels and follow cloned/example_project/WorkerPanel.
 5. If our project already has screens, connect them: update mainForm and Program.Main to work like the sample's, replace MessageBox.Show with Theme.Info, Theme.Error and Theme.Confirm, and rebuild the layout of every panel's Designer.cs to follow the sample. This is a large job, one panel after another, so do not stop in the middle. What the buttons do stays the same: keep every control name, event handler, rule and calculation.
-6. Build and fix any error. If there are screens, run the --screens mode described in ScreenShots.cs, look at every image, and fix what does not look right in Hebrew.
+6. If our project has no mainForm yet, stop here: the copied files compile only after the login step creates it. Otherwise build and fix any error, run the --screens mode described in ScreenShots.cs, look at every image, and fix what does not look right in Hebrew.
 ${state.notes.trim() ? "\nAlso important to us (in Hebrew): " + state.notes.trim() + "\n" : ""}
 Answer in Hebrew.`;
 }

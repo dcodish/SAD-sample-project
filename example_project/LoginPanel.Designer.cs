@@ -52,7 +52,7 @@ namespace Example_Project
             this.table_center.Dock = System.Windows.Forms.DockStyle.Fill;
             this.table_center.RowCount = 3;
             this.table_center.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.table_center.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 316F));
+            this.table_center.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 326F));
             this.table_center.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.table_center.Name = "table_center";
             this.table_center.TabIndex = 1;
@@ -102,7 +102,8 @@ namespace Example_Project
             //
             this.label_password.AutoSize = false;
             this.label_password.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label_password.Size = new System.Drawing.Size(324, 42);
+            this.label_password.Padding = new System.Windows.Forms.Padding(0, 0, 0, 7);
+            this.label_password.Size = new System.Drawing.Size(324, 50);
             this.label_password.Text = "סיסמה";
             this.label_password.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             this.label_password.Name = "label_password";

@@ -25,9 +25,8 @@ namespace Example_Project
             this.orderDate = date;
             this.orderTotalPrice = totalPrice;
             this.worker = w;
-            if (is_new)
+            if (is_new && this.createOrder())
             {
-                this.createOrder();
                 w.addOrder(this);
                 Program.Orders.Add(this);
             }
@@ -64,7 +63,7 @@ namespace Example_Project
         // פעולות מול בסיס הנתונים
         // virtual, כדי שמחלקות הבן יוכלו לדרוס (override)
         // =====================================================================
-        public virtual void createOrder()
+        public virtual bool createOrder()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE SP_add_order @worker, @orderId, @orderDate, @OrderTotalPrice";
@@ -73,7 +72,7 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@orderDate", this.orderDate);
             cmd.Parameters.AddWithValue("@OrderTotalPrice", this.orderTotalPrice);
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            return SC.execute_non_query(cmd);
         }
 
         // =====================================================================

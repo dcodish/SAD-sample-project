@@ -92,6 +92,7 @@ namespace Example_Project
                 return;
             }
 
+            if (c is Label || c is CheckBox) SpaceInTable(c);
             if (c is Label) StyleLabel((Label)c, role, behind);
             else if (role == "brand") StyleBrand(c);
             else if (role == "card")
@@ -121,6 +122,15 @@ namespace Example_Project
             if (role == "title") { l.Font = MakeFont(Compact ? 17F : 20F, FontStyle.Bold); l.ForeColor = strong; }
             if (role == "subtitle") { l.Font = MakeFont(BaseSize + 2F, FontStyle.Bold); l.ForeColor = strong; }
             if (role == "muted") l.ForeColor = onBrand ? Mix(OnPrimary, Primary, 0.85) : Muted;
+        }
+
+        // בטבלת שדות, שורה שיש בה רק טקסט או תיבת סימון מקבלת את הגובה של שורה עם שדה קלט
+        private static void SpaceInTable(Control c)
+        {
+            TableLayoutPanel t = c.Parent as TableLayoutPanel;
+            if (t == null || !t.AutoSize) return;
+            int gap = Px(c, Compact ? 6 : 10);
+            c.Margin = new Padding(c.Margin.Left, gap, c.Margin.Right, gap);
         }
 
         private static void StyleInput(Control c, string role)
@@ -461,8 +471,10 @@ namespace Example_Project
         // =====================================================================
         private const MessageBoxOptions Rtl = MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign;
 
-        // כשהרשימה אינה null, ההודעות נאספות אליה ולא קופצות למסך (בשימוש של ScreenShots)
+        // כשהרשימה אינה null, ההודעות נאספות אליה ולא קופצות למסך (בשימוש של ScreenShots ושל ScreenTests)
         public static List<string> Messages = null;
+        //התשובה לשאלות אישור כשההודעות נאספות (בשימוש של ScreenTests)
+        public static bool TestAnswer = false;
 
         public static void Info(string text) { ShowMessage(text, "הודעה", MessageBoxIcon.Information); }
         public static void Error(string text) { ShowMessage(text, "שגיאה", MessageBoxIcon.Warning); }
@@ -470,7 +482,7 @@ namespace Example_Project
         /// <summary>שאלת כן/לא. מחזירה true רק אם המשתמש אישר. חובה לפני מחיקה.</summary>
         public static bool Confirm(string text)
         {
-            if (Messages != null) { Messages.Add("אישור: " + text); return false; }
+            if (Messages != null) { Messages.Add("אישור: " + text); return TestAnswer; }
             return MessageBox.Show(text, "אישור", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                                    MessageBoxDefaultButton.Button2, Rtl) == DialogResult.Yes;
         }

@@ -37,12 +37,12 @@ namespace Example_Project
 
             Title title = TitleHelper.FromDisplayString(comboBox1.Text);
             Worker W = new Worker(ID_textBox.Text, Name_textBox.Text, title, true);
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
 
         private void button_back_Click(object sender, EventArgs e)
         {
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
     }
 }

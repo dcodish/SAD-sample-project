@@ -52,12 +52,12 @@ namespace Example_Project
 
             PickupOrder o = new PickupOrder(w, orderId, orderDate, totalPrice, pickupTime, branch, true);
 
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
 
         private void button_back_Click(object sender, EventArgs e)
         {
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
     }
 }

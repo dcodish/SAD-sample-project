@@ -72,18 +72,21 @@ SQL_CON
 ```
 
 ```csharp
-public void execute_non_query(SqlCommand cmd)
+public bool execute_non_query(SqlCommand cmd)
 {
     try
     {
         conn.Open();              // פתיחת חיבור לשרת
         cmd.Connection = conn;    // קישור הפקודה לחיבור
         cmd.ExecuteNonQuery();     // ביצוע הפקודה
+        Theme.Info("הפעולה בוצעה בהצלחה");
+        return true;
     }
     catch (Exception ex)
     {
         // אם משהו נכשל - מציגים הודעת שגיאה
         Theme.Error("שגיאה: " + ex.Message);
+        return false;
     }
     finally
     {
@@ -92,6 +95,9 @@ public void execute_non_query(SqlCommand cmd)
     }
 }
 ```
+
+**למה מוחזר `true` או `false`?**
+כדי שהקוד שקרא למתודה ידע אם הפעולה באמת הצליחה. למשל, `deleteWorker` מוציא את העובד מהרשימה שבזיכרון רק אם המחיקה בבסיס הנתונים הצליחה.
 
 **למה `finally`?**
 אם לא נסגור את החיבור, הוא יישאר פתוח ויחסום חיבורים אחרים.

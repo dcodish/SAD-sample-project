@@ -19,6 +19,14 @@ namespace Example_Project
             this.open = open;
         }
 
+        public bool IsBuilt { get { return open != null; } }
+
+        //המסך שהפריט פותח, או null אם עוד לא נבנה
+        public UserControl Create()
+        {
+            return open == null ? null : open();
+        }
+
         public void Go()
         {
             if (open == null)

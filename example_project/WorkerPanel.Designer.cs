@@ -80,7 +80,7 @@ namespace Example_Project
             //
             this.table_fields.AutoSize = true;
             this.table_fields.ColumnCount = 2;
-            this.table_fields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.table_fields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.table_fields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.table_fields.Controls.Add(this.label_id, 0, 0);
             this.table_fields.Controls.Add(this.textBox_id, 1, 0);
@@ -100,6 +100,7 @@ namespace Example_Project
             //
             this.label_id.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_id.AutoSize = true;
+            this.label_id.Margin = new System.Windows.Forms.Padding(3, 0, 12, 0);
             this.label_id.Text = "תעודת זהות";
             this.label_id.Name = "label_id";
             this.label_id.TabIndex = 4;
@@ -115,6 +116,7 @@ namespace Example_Project
             //
             this.label_name.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_name.AutoSize = true;
+            this.label_name.Margin = new System.Windows.Forms.Padding(3, 0, 12, 0);
             this.label_name.Text = "שם מלא";
             this.label_name.Name = "label_name";
             this.label_name.TabIndex = 6;
@@ -130,6 +132,7 @@ namespace Example_Project
             //
             this.label_job.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.label_job.AutoSize = true;
+            this.label_job.Margin = new System.Windows.Forms.Padding(3, 0, 12, 0);
             this.label_job.Text = "תפקיד";
             this.label_job.Name = "label_job";
             this.label_job.TabIndex = 8;
@@ -241,7 +244,6 @@ namespace Example_Project
             this.Controls.Add(this.label_title);
             this.Name = "WorkerPanel";
             this.Padding = new System.Windows.Forms.Padding(24);
-            this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.Size = new System.Drawing.Size(954, 700);
             ((System.ComponentModel.ISupportInitialize)(this.grid)).EndInit();
             this.panel_details.ResumeLayout(false);

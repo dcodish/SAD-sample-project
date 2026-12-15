@@ -52,12 +52,12 @@ namespace Example_Project
 
             DeliveryOrder o = new DeliveryOrder(w, orderId, orderDate, totalPrice, address, deliveryDate, true);
 
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
 
         private void button_back_Click(object sender, EventArgs e)
         {
-            mainForm.showPanel(new CRUDPanel());
+            mainForm.showHome();
         }
     }
 }

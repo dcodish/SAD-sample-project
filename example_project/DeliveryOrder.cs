@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 
 namespace Example_Project
@@ -14,9 +15,8 @@ namespace Example_Project
         {
             this.deliveryAddress = deliveryAddress;
             this.deliveryDate = deliveryDate;
-            if (is_new)
+            if (is_new && this.createOrder())
             {
-                this.createOrder();
                 w.addOrder(this);
                 Program.Orders.Add(this);
             }
@@ -26,7 +26,7 @@ namespace Example_Project
         public DateTime getDeliveryDate() { return this.deliveryDate; }
 
         //שמירה בבסיס הנתונים - גם בטבלת האב וגם בטבלת הבן
-        public override void createOrder()
+        public override bool createOrder()
         {
             //שמירה בטבלת Orders (טבלת האב)
             SqlCommand cmd = new SqlCommand();
@@ -35,8 +35,6 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@orderId", this.orderId);
             cmd.Parameters.AddWithValue("@orderDate", this.orderDate);
             cmd.Parameters.AddWithValue("@OrderTotalPrice", this.orderTotalPrice);
-            SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
 
             //שמירה בטבלת DeliveryOrders (טבלת הבן)
             SqlCommand cmd2 = new SqlCommand();
@@ -44,7 +42,10 @@ namespace Example_Project
             cmd2.Parameters.AddWithValue("@orderId", this.orderId);
             cmd2.Parameters.AddWithValue("@deliveryAddress", this.deliveryAddress);
             cmd2.Parameters.AddWithValue("@deliveryDate", this.deliveryDate);
-            SC.execute_non_query(cmd2);
+
+            //שתי הטבלאות נשמרות יחד, או שאף אחת מהן לא נשמרת
+            SQL_CON SC = new SQL_CON();
+            return SC.execute_transaction(new List<SqlCommand> { cmd, cmd2 });
         }
     }
 }

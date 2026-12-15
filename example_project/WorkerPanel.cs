@@ -65,12 +65,21 @@ namespace Example_Project
             if (selected == null)
             {
                 new Worker(id, name, title, true);
+                if (Worker.seekWorker(id) == null) return;   //השמירה נכשלה. מה שהוקלד נשאר במסך
             }
             else
             {
+                string oldName = selected.getName();
+                Title oldTitle = selected.getTitle();
                 selected.setName(name);
                 selected.setTitle(title);
-                selected.updateWorker();
+                if (!selected.updateWorker())
+                {
+                    //השמירה נכשלה. מחזירים את הערכים הקודמים, כדי שהרשימה תתאים לבסיס הנתונים
+                    selected.setName(oldName);
+                    selected.setTitle(oldTitle);
+                    return;
+                }
             }
             loadList();
         }

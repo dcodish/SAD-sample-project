@@ -218,7 +218,7 @@ public class Order
     protected DateTime orderDate;
     protected int OrderTotalPrice;
 
-    public virtual void createOrder()  // virtual כדי שהבן יוכל לדרוס
+    public virtual bool createOrder()  // virtual כדי שהבן יוכל לדרוס
     {
         // שמירה בטבלת Orders בלבד
     }
@@ -237,15 +237,14 @@ public class DeliveryOrder : Order      // ירושה מ-Order
     {
         this.deliveryAddress = deliveryAddress;
         this.deliveryDate = deliveryDate;
-        if (is_new)
+        if (is_new && this.createOrder())
         {
-            this.createOrder();
             w.addOrder(this);
             Program.Orders.Add(this);
         }
     }
 
-    public override void createOrder()   // דריסת המתודה של האב
+    public override bool createOrder()   // דריסת המתודה של האב
     {
         // שלב 1: שמירה בטבלת האב (Orders)
         SqlCommand c = new SqlCommand();
@@ -265,8 +264,8 @@ public class DeliveryOrder : Order      // ירושה מ-Order
 | מושג | הסבר | דוגמה |
 |------|-------|-------|
 | `protected` | שדה שנגיש גם למחלקות הבן | `protected int orderId` |
-| `virtual` | מתודה שמחלקת הבן יכולה לדרוס | `public virtual void createOrder()` |
-| `override` | דריסת מתודה של האב | `public override void createOrder()` |
+| `virtual` | מתודה שמחלקת הבן יכולה לדרוס | `public virtual bool createOrder()` |
+| `override` | דריסת מתודה של האב | `public override bool createOrder()` |
 | `: base(...)` | קריאה לבנאי של האב | `: base(w, Id, Date, price, false)` |
 | `is` | בדיקת סוג בזמן ריצה | `if (o is DeliveryOrder)` |
 
@@ -366,9 +365,8 @@ public class OrderItem
         this.product = product;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
-        if (is_new)
+        if (is_new && this.createOrderItem())
         {
-            this.createOrderItem();
             order.addOrderItem(this);          // קישור להזמנה
             Program.OrderItems.Add(this);
         }

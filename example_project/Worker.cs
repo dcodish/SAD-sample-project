@@ -17,6 +17,7 @@ namespace Example_Project
         // =====================================================================
         // בנאי
         // is_new = true  → מופע חדש שנוצר ע"י המשתמש → שמור ב-DB
+        //                  נכנס לרשימה רק אם השמירה הצליחה
         // is_new = false → מופע שנטען מה-DB → לא שומרים שוב
         // =====================================================================
         public Worker(string id, string name, Title title, bool is_new)
@@ -24,9 +25,8 @@ namespace Example_Project
             this.workerId = id;
             this.workerName = name;
             this.workerTitle = title;
-            if (is_new)
+            if (is_new && this.createWorker())
             {
-                this.createWorker();
                 Program.Workers.Add(this);
             }
         }
@@ -78,7 +78,7 @@ namespace Example_Project
         // פעולות מול בסיס הנתונים (CRUD)
         // ה-title נשמר כטקסט ב-DB באמצעות TitleHelper
         // =====================================================================
-        public void createWorker()
+        public bool createWorker()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE SP_add_worker @id, @name, @title";
@@ -86,10 +86,10 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@name", this.workerName);
             cmd.Parameters.AddWithValue("@title", TitleHelper.ToDisplayString(this.workerTitle));
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            return SC.execute_non_query(cmd);
         }
 
-        public void updateWorker()
+        public bool updateWorker()
         {
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE dbo.SP_Update_worker @id, @name, @title";
@@ -97,17 +97,18 @@ namespace Example_Project
             cmd.Parameters.AddWithValue("@name", this.workerName);
             cmd.Parameters.AddWithValue("@title", TitleHelper.ToDisplayString(this.workerTitle));
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            return SC.execute_non_query(cmd);
         }
 
         public void deleteWorker()
         {
-            Program.Workers.Remove(this);
             SqlCommand cmd = new SqlCommand();
             cmd.CommandText = "EXECUTE dbo.SP_delete_worker @id";
             cmd.Parameters.AddWithValue("@id", this.workerId);
             SQL_CON SC = new SQL_CON();
-            SC.execute_non_query(cmd);
+            //יוצא מהרשימה רק אם המחיקה בבסיס הנתונים הצליחה
+            if (SC.execute_non_query(cmd))
+                Program.Workers.Remove(this);
         }
 
         // =====================================================================
