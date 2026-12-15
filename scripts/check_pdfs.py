@@ -85,7 +85,7 @@ def inspect(pdf, out_dir, write_text):
     else:
         verdict, advice = "OK", (
             "Text layer present. Read the .txt file instead of the PDF, and only "
-            "open the PDF itself for the diagram pages listed below."
+            "open the PDF itself for the diagrams."
         )
 
     return {
@@ -128,7 +128,7 @@ def main():
 
     pdfs = collect_pdfs(args.paths)
     if not pdfs:
-        print("No PDFs found. Put your Part A / Part B PDFs in docs/ first.")
+        print("No PDFs found. Put your Part B PDF in docs/ first (it already includes Part A).")
         return 1
 
     if args.render:
@@ -158,9 +158,8 @@ def main():
                   "an odd spot - that is normal for extracted RTL text, not a broken file. "
                   "The PDF stays the source of truth wherever a line is ambiguous.)")
         if r["thin_pages"] and r["verdict"] != "NO TEXT LAYER":
-            shown = ",".join(str(n) for n in r["thin_pages"][:20])
-            more = " ..." if len(r["thin_pages"]) > 20 else ""
-            print(f"  pages with little or no text (likely full-page diagrams): {shown}{more}")
+            shown = ",".join(str(n) for n in r["thin_pages"])
+            print(f"  pages with little or no text (diagrams, screens, scans): {shown}")
 
     worst = [r for r in results if r["verdict"] != "OK"]
     print("\n" + "=" * 78)
@@ -170,7 +169,7 @@ def main():
         print("Re-export those from the original file, then run this check again.")
     else:
         print("All PDFs have a usable text layer. Extract from the .txt files in "
-              f"{out_dir}, and open the PDF only for the diagram pages listed above.")
+              f"{out_dir}, and open the PDF only for the diagrams.")
     return 0
 
 

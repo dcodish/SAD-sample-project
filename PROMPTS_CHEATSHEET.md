@@ -140,7 +140,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 # שלב 1: הקמת הפרויקט
 
-העבירו את קובצי ה-PDF של חלק א׳ וחלק ב׳ לתת-התיקייה `docs/` שיצרתם בשלב 0. אחר כך שכפלו את פרויקט הדוגמה. **בקשו מ-Claude, אל תקלידו בטרמינל** (git לרוב לא נמצא ב-PATH של הטרמינל):
+העבירו את **קובץ ה-PDF של חלק ב׳** (`PartB_GroupNN.pdf`) לתת-התיקייה `docs/` שיצרתם בשלב 0. **רק אותו:** הוא כולל גם את חלק א׳ המתוקן, ואין להעלות את חלק א׳ בנפרד. אחר כך שכפלו את פרויקט הדוגמה. **בקשו מ-Claude, אל תקלידו בטרמינל** (git לרוב לא נמצא ב-PATH של הטרמינל):
 
 > Run this git command to clone the SAD sample project into a subfolder of this project: `git clone https://github.com/dcodish/SAD-sample-project.git cloned`
 
@@ -334,7 +334,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 # שלב 2: חילוץ הניתוח ל-Markdown מובנה
 
-## 2.0: בדיקת קובצי ה-PDF (הריצו את זה קודם)
+## 2.0: בדיקת ה-PDF ומפת הסעיפים (הריצו את זה קודם)
 
 ‏PDF שנוצר מסריקה או מצילום אין בו שכבת טקסט, ואז Claude נאלץ להסתכל על כל עמוד
 כתמונה. זה מה שהפך את השלב הזה לשעה וחצי אצל אחת הקבוצות. הבדיקה לוקחת שלוש דקות.
@@ -348,75 +348,137 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > Show me the table it prints, then tell me two things:
 >
 > 1. Whether any PDF came back as `NO TEXT LAYER` or `MOSTLY IMAGES`. If any did, STOP there; do not start extracting. Tell me which file, and that I need to re-export it from the original Word or Visual Paradigm file before we continue.
-> 2. For the PDFs that came back `OK`: which page numbers it flagged as having little or no text. Those are our diagram pages, and they are the only pages you'll need to open the PDF itself for.
+> 2. Where each part of our document starts. It is one long document (often 150 to 200 pages) with numbered sections: 1 current state, 2 BPMN, 3 requirements (3.1 data dictionary, 3.2 functional, 3.3 business rules, 3.4 non-functional), 4 user stories, 5 use cases, 6 traceability matrix, 7 class diagram. Start from the table of contents, confirm the page numbers by searching the `.txt` for the headings, do not read it end to end, and save the result as `docs/_extracted/section-map.md`: section, first page, last page. Add the list of pages the script flagged as having little or no text. Those are mostly screens, scans and diagrams; do not open them now.
 >
 > The script also wrote a `.txt` of each PDF's text into `docs/_extracted/`. Read the first 20 lines of one of them and tell me whether the Hebrew looks intact: words spelled normally, not letter-by-letter garbage. Numbers and parentheses landing in odd places inside a Hebrew line is normal and fine.
 
 **אם קובץ נכשל:** ייצאו אותו מחדש מה-Word (‏File ← **Save As** ← `PDF`), או פשוט
 העתיקו את קובץ ה-`.docx` עצמו ל-`docs/`: ‏Claude קורא אותו ישירות. אל תתחילו לחלץ לפני זה.
 
-## 2.1: החילוץ
+## 2.1: החילוץ, בשלושה חלקים
 
+המסמך גדול (ברוב הקבוצות 130 עד 240 עמודים), ולכן החילוץ מחולק לשלושה Prompts. **הריצו `/clear` בין אחד לשני**: כל אחד קורא מהקבצים את מה שהוא צריך.
 
-> Extract our group's analysis and design from the documents in `docs/` into structured markdown files matching this layout:
+| Prompt | מה נוצר | מתי |
+|---|---|---|
+| **א׳** | דרישות, מילון נתונים, חוקים עסקיים, תרשים המחלקות | בכיתה, ראשון |
+| **ב׳** | תרחישי ה-Use Case ומטריצת הקישור | בכיתה, לפני שלב 3 |
+| **ג׳** | רקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש | אפשר בבית, הקוד לא תלוי בו |
+
+### Prompt א׳: מה שממנו בונים
+
+> Extract the parts of our project document that the system will be built from into structured markdown files. The only source is our Part B document in `docs/` (`PartB_GroupNN.pdf`). It is cumulative: sections 1 to 6 are our corrected analysis (Part A) and section 7 is the class diagram. If an older Part A file is also in `docs/`, ignore it.
 >
-> Analysis stage:
-> - `docs/org-analysis/01-organization.md`: organization description and current information systems. Hebrew.
-> - `docs/org-analysis/02-interviews.md`: interview transcripts. Hebrew.
-> - `docs/org-analysis/03-problems.md`: problems table. Hebrew.
-> - `docs/org-analysis/04-business-processes.md`: descriptions of the existing business processes and any BPMN narratives. Hebrew.
+> Create these four files now. Use cases, user stories and the organization background come in later prompts.
 >
-> Requirements stage:
-> - `docs/00-requirements.md`: user stories table, NFRs, and traceability matrix. English.
-> - `docs/00e-use-cases.md`: full use case specifications. English. Use a two-layer format: a behavioral spec section (technology-neutral, no class or stored-procedure names) followed by a clearly labelled "Implementation Notes" section. If the source doesn't have implementation notes yet, leave that section as a TODO placeholder rather than inventing content.
+> - `docs/00-requirements.md`: the proposed system and its scope (section 1.5), **all** functional requirements (3.2: each general requirement with its type, actor and MoSCoW priority, and all its detailed requirements), all non-functional requirements with their measures (3.4), and the open questions (3.5).
+> - `docs/00a-data-dictionary.md`: the data dictionary (3.1). **Every entity**, who owns the data (our system or an external one), and its full field table: field, values/format, required, unique, notes.
+> - `docs/00b-business-rules.md`: the business rules catalogue (3.3). **Every rule** with its ID, text, source, owner and the requirements that enforce it.
+> - `docs/design/class-diagram.md`: section 7. **Look at the class diagram image and transcribe the model from it**: every class with its attributes and data types, every enumeration with its values, every relationship with the multiplicity on both ends, association classes, compositions and inheritance. Then, from the text of section 7: the explanations, the assumptions, and the table of entities that are not represented in the diagram. If the diagram is split into several diagrams by area, merge them into one model and list each class once. Methods are not required at this stage: transcribe them if they appear, and do not report them as missing.
 >
-> Design stage:
-> - `docs/design/class-diagram.md`: **read the class diagram image inside the PDF and transcribe the model from it**: every entity with its attributes and methods, every relationship with its multiplicity, every association class, the rationale text for any mediator classes, and the group's design assumptions. The diagram is a picture on a PDF page. Look at it, don't reconstruct it from the surrounding prose. Do not draw it back as ASCII art; leave a placeholder `![class diagram](class-diagram.png)` at the top.
-> - `docs/design/state-diagram.md`: states, transitions, guards, and entry actions in text. Placeholder image at top.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
 >
-> If a category above is not present in our PDFs, skip that file and tell me at the end which ones you skipped. If our PDFs contain content categories not covered above, tell me where you placed them.
->
-> **How to read the sources: this decides whether this step takes 20 minutes or two hours.** Step 2.0 already extracted the text of every PDF into `docs/_extracted/*.txt`. Read those `.txt` files for all the prose, tables, requirements and use case specs. Do **not** page through the PDFs themselves for that content. Open a PDF directly only for the specific pages step 2.0 flagged as having little or no text; those are the diagram pages. If a `.docx` of the same document is also in `docs/`, prefer it over both. Where an extracted line looks garbled or ambiguous, open that page in the PDF and treat the PDF as the source of truth.
+> **Finding the class diagram:** open the PDF pages of section 7 and look at them, even if step 2.0 did not flag them; some diagrams contain selectable text and are not flagged. If the names are too small to read, render the page larger with `uv run --with pymupdf cloned/scripts/check_pdfs.py docs/PartB_GroupNN.pdf --render PAGE --dpi 300` (`PAGE` is the PDF page number, or several separated by commas) and look at the PNG.
 >
 > Rules:
-> - Preserve our team's original wording. Do not paraphrase, summarize, or invent content.
-> - Match the section structure of the source documents (headings, ordering).
-> - **The diagrams are images inside the PDFs: read them.** Every diagram we produced (use case, class, state) is embedded as a picture on a PDF page, and those are the pages step 2.0 flagged as having little or no text. Open the PDFs at **those pages** and actually look at them; extract the model from what the diagram shows, not only from the text around it. The PDFs are the source of truth and I should not have to hand you anything else.
-> - Do not re-draw diagrams as ASCII art. Extract their *content* in structured text, and leave the image placeholder at the top of the file.
-> - **If you genuinely cannot read a diagram** (too low resolution, cropped, rotated, or rendered in a way you cannot interpret), then STOP on that file. Do not guess, do not infer it from the prose, and do not invent entities or relationships. Tell me exactly which diagram you cannot read and why. I can then give you the same diagram another way: an **exported HTML version**, a **PNG/SVG export**, or the original **Visual Paradigm (`.vpp`) file**. Ask me for whichever would help most.
-> - The `.png` files I will add myself later by exporting from the modeling tool.
 >
-> Do all files in this session. Before writing any of them, ask me any clarifying questions about scope or about choices you want me to make.
+> - The document describes the **whole system**. Extract every item, never a sample or a subset.
+> - Finish and save one file before starting the next, and write long files in parts, so that nothing is lost if we have to continue in a new session.
+> - Keep our wording and our IDs (`FR-n` is a general requirement and `FR-n.m` a detailed one; `BR-n`, `NFR-n`). Do not paraphrase, renumber, summarize or invent.
+> - **Language: our document is in Hebrew with some English (the class diagram, class names, IDs such as `FR-3`). That is intentional.** Hebrew text stays in Hebrew and English names stay in English, in every file. Do not translate, do not produce a second version in another language, and do not ask me about language.
+> - **We do not have a state diagram yet, and that is expected**: it is part of Part C. Do not look for one, do not create a file for it, and do not list it as missing.
+> - Do not redraw the diagram as ASCII art.
+> - **If you genuinely cannot read the diagram**, stop on that file. Do not guess and do not fill it in from the dictionary. Tell me what you cannot read, and I will give you the same diagram as an `.xmi`, PNG/SVG or HTML export, or the Visual Paradigm file.
+> - Do not ask me about scope or language; both are settled above. Ask only if something truly blocks you.
+>
+> At the end of `docs/design/class-diagram.md` add a table named "Dictionary vs. class diagram": the entity's name in the dictionary, the class name in the diagram, and every mismatch between them (a field that exists in only one of them, a different type, different enumeration values). Only list the mismatches; do not fix them.
+>
+> When you finish, report counts: entities and fields in the dictionary, general and detailed functional requirements, business rules, non-functional requirements, classes, enumerations, relationships. Check them against the document by searching the `.txt` for the IDs, and tell me about any ID that is in the document and not in your files.
 
-> **על הדיאגרמות:** כל הדיאגרמות שלכם (תרחישי שימוש, מחלקות, מצבים) נמצאות
-> כתמונות בתוך קובצי ה-PDF, ו-Claude יודע לקרוא תמונות. **אתם לא אמורים להעלות שום
-> קובץ נוסף**; ה-PDF מספיק.
+### Prompt ב׳: תרחישי ה-Use Case
+
+הריצו `/clear`, ואז:
+
+> Extract our use cases from section 5 of our Part B document in `docs/`, and the traceability matrix from section 6, into `docs/00e-use-cases.md`.
 >
-> אם בכל זאת Claude מדווח שהוא לא מצליח לקרוא דיאגרמה מסוימת (רזולוציה נמוכה, חיתוך,
-> סריקה מטושטשת), הוא אמור **לעצור ולבקש**, ולא לנחש. במקרה כזה תוכלו לתת לו את אותה
-> דיאגרמה בדרך אחרת: **ייצוא ל-HTML**, ייצוא ל-**PNG/SVG**, או קובץ ה-**Visual Paradigm**
-> המקורי. שמרו את הקבצים האלה בהישג יד ליתר ביטחון. ברוב המקרים לא תצטרכו אותם.
+> The file contains:
 >
-> **מה שאסור:** לתת ל-Claude "להשלים" דיאגרמה שהוא לא הצליח לקרוא. ישות מומצאת בשלב הזה
+> 1. The actors table (5.1).
+> 2. A list of **all** the use cases in the use case diagrams (5.2), including the management ones (`Manage X`): name, actors, and every include, extend (with its extension point and condition) and actor generalization. Open the diagram pages in the PDF and look at them; do not rely on the text alone.
+> 3. One section per specified use case (5.3), **all of them**: number, name, actors, pre-conditions, post-conditions, main flow, alternates, exceptions and scenarios. Keep our step numbering exactly (`2.1`, `3.1.2a`). A `Manage X` use case has a scenario for each operation (add, view, update, delete); keep them all. After each use case add a line `Implementation Notes: TODO`; do not invent implementation details.
+> 4. For each use case, the PDF page numbers of its screens (5.4). Do not open or describe the screens now; we will need them when we build the UI.
+> 5. The matrix (6) as a list: each `FR-n` and the use cases that cover it.
+>
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+>
+> Rules:
+>
+> - There are many use cases, so work in batches of about five and write to the file after each batch. If we have to continue in a new session, continue from the last use case already in the file.
+> - Keep our wording. Do not paraphrase, shorten or invent.
+> - **Language: our document is in Hebrew with some English (the class diagram, class names, IDs such as `FR-3`). That is intentional.** Hebrew text stays in Hebrew and English names stay in English, in every file. Do not translate, do not produce a second version in another language, and do not ask me about language.
+> - We do not have a state diagram yet, and that is expected. Do not look for one.
+>
+> When you finish, report how many use cases appear in the diagrams and how many have a full specification, and list any use case that appears in only one of the two, and any `FR-n` that no use case covers.
+
+### Prompt ג׳: הרקע (אפשר בבית)
+
+הריצו `/clear`, ואז:
+
+> Extract the background sections of our Part B document in `docs/` into structured markdown files:
+>
+> - `docs/org-analysis/01-organization.md`: the organization and its current information systems (1.1).
+> - `docs/org-analysis/02-interviews.md`: the research appendices (1.6): interviews, questionnaires, observations. For scanned pages and screenshots, record the page number and a one-line title; do not transcribe them.
+> - `docs/org-analysis/03-problems.md`: the problems table (1.3) and the business problem statement (1.4).
+> - `docs/org-analysis/04-business-processes.md`: the business processes (1.2), and for each BPMN diagram (2) its title, its page number and any text we wrote about it.
+> - `docs/00c-user-stories.md`: all the user stories (4) with their acceptance criteria and priorities, and the two traceability tables.
+>
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+>
+> Rules:
+>
+> - Keep our wording and our IDs. Do not paraphrase, summarize or invent.
+> - **Language: our document is in Hebrew with some English (the class diagram, class names, IDs such as `FR-3`). That is intentional.** Hebrew text stays in Hebrew and English names stay in English, in every file. Do not translate, do not produce a second version in another language, and do not ask me about language.
+>
+> When you finish, report how many problems, processes and user stories you extracted.
+
+> **על הדיאגרמות:** תרשימי ה-Use Case ותרשים המחלקות נמצאים כתמונות בתוך ה-PDF של חלק ב׳,
+> ו-Claude יודע לקרוא תמונות. **אתם לא אמורים להעלות שום קובץ נוסף.**
+>
+> **תרשימי מצבים עדיין אין, וזה תקין:** הם חלק מחלק ג׳. כשיהיו מוכנים (אחד או שניים), מוסיפים
+> אותם בשלב 7.0.
+>
+> אם Claude מדווח שהוא לא מצליח לקרוא תרשים (רזולוציה נמוכה, חיתוך, סריקה מטושטשת), הוא אמור
+> **לעצור ולבקש**, ולא לנחש. תנו לו את אותו תרשים בדרך אחרת: קובץ ה-`.xmi` שהגשתם, ייצוא
+> **PNG/SVG/HTML**, או קובץ ה-**Visual Paradigm**.
+>
+> **מה שאסור:** לתת ל-Claude "להשלים" תרשים שהוא לא הצליח לקרוא. ישות מומצאת בשלב הזה
 > מתגלגלת ל-`CLAUDE.md`, משם לסכמת בסיס הנתונים, ומשם לקוד.
 
-**ואז בדקו כל קובץ שחולץ מול ה-PDF.** התעקשו מול Claude כשספירות, טבלאות או ניסוחים סוטים מהמקור.
+**ואז בדקו כל קובץ שחולץ מול ה-PDF**, קודם את תרשים המחלקות, מילון הנתונים והחוקים העסקיים. התעקשו מול Claude כשספירות, טבלאות או ניסוחים סוטים מהמקור.
 
 ---
 
-> 🔄 **התחילו Session חדש לפני השלב הזה.** שלב 2 קרא את כל ה-PDF שלכם. זה החלק הכבד ביותר. `CLAUDE.md` עדיין לא קיים. השתמשו ב-Prompt מהסעיף "פתיחת Session חדש".
+> 🔄 **התחילו Session חדש לפני השלב הזה.** שלב 2 קרא חלקים גדולים מהמסמך שלכם. זה החלק הכבד ביותר. `CLAUDE.md` עדיין לא קיים. השתמשו ב-Prompt מהסעיף "פתיחת Session חדש".
 
 # שלב 3: יצירת ה-CLAUDE.md של הפרויקט
 
-> I have my group's project documents in `docs/`: extracted markdown files (organization, problems, interviews, business processes, requirements, use cases, and design diagrams under `docs/design/`) plus the original PDFs as backup. Prefer the markdown files; consult the PDFs only when the markdown is unclear or when you need to look at a diagram.
+> I have my group's project documents in `docs/`, extracted to markdown: requirements (`00-requirements.md`), data dictionary (`00a-data-dictionary.md`), business rules (`00b-business-rules.md`), use cases (`00e-use-cases.md`) and the class diagram (`design/class-diagram.md`). User stories (`00c-user-stories.md`) and `org-analysis/` may not be there yet; that is fine. The original Part B PDF is there as backup: consult it only when the markdown is unclear.
 >
 > The folder `cloned/` is the SAD course's sample project. Read `cloned/PATTERNS.md` (shared architecture conventions for all SAD projects) and `cloned/CLAUDE.md` (the sample project, for context only; do not copy its domain content).
 >
-> Read all the documents in `docs/` and produce a `CLAUDE.md` at the root of this folder for my project. It should be self-contained: inline the architecture conventions from PATTERNS.md verbatim, then add my project's domain based on what you read: what the system is, the entities and load order from the class diagram, the use cases we're implementing, and any decisions our group has already made.
+> Read our documents and produce a `CLAUDE.md` at the root of this folder for my project. Inline the architecture conventions from PATTERNS.md verbatim, then add my project's domain:
 >
-> Ask me clarifying questions before writing if anything is ambiguous.
+> - What the system is, and its actors.
+> - The entities, with the name from the data dictionary next to the English class name from the class diagram, and the load order. The English names are the ones used in the code and the database.
+> - The use cases in scope, each with its actor and the `FR-n` it covers. **The scope is the whole system**: everything except requirements marked `Won't`. Do not choose a subset.
+> - Decisions our group has already made, and the mismatches listed in "Dictionary vs. class diagram" that we still have to settle.
+> - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
+> - Language: our documents are in Hebrew with some English names, and stay that way; never translate them. Code and database names are in English, UI text is in Hebrew.
+> - State diagrams: we do not have them yet. They will be added later as `docs/design/state-diagram-<EntityName>.md`. Until then do not ask about them and do not invent states or transitions.
+>
+> Ask me clarifying questions before writing if anything in the domain is ambiguous. Do not ask about scope, language or state diagrams; they are settled above.
 
-**על מה להתמקד בבדיקה:** היקף המימוש, סדר הטעינה, החלטות הקבוצה, ספירות, וסתירות שקטות בין מסמכים. אל תבזבזו זמן על שמות תכונות וערכי enum: הקומפיילר יתפוס אותם בהמשך.
+**על מה להתמקד בבדיקה:** היקף המימוש (המערכת כולה, חוץ מדרישות `Won't`), סדר הטעינה, החלטות הקבוצה, ספירות, וסתירות בין מילון הנתונים לתרשים המחלקות. אל תבזבזו זמן על שמות תכונות וערכי enum: הקומפיילר יתפוס אותם בהמשך.
 
 ---
 
@@ -459,15 +521,16 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 ## 4.1: יצירת הסכמה
 
-> Read `docs/design/class-diagram.md` and the load-order section of `CLAUDE.md`. Generate `scripts/create_database.sql` with `CREATE TABLE` statements for every entity, with these defaults:
+> Read `docs/design/class-diagram.md`, `docs/00a-data-dictionary.md` and the load-order section of `CLAUDE.md`. The class diagram decides which tables and columns exist; the data dictionary decides each field's format, length, required, unique and allowed values. Generate `scripts/create_database.sql` with `CREATE TABLE` statements for every entity, with these defaults:
 >
 > - One `INT NOT NULL PRIMARY KEY` per table named `<entity>_id`. Do not use `IDENTITY(1,1)`; primary keys are assigned in C# per the Primary Key Strategy in `CLAUDE.md`.
 > - `NVARCHAR(50)` for short strings; `NVARCHAR(MAX)` only for long free text.
 > - `INT` for counts, `DECIMAL(10,2)` for money, `DATETIME2` for timestamps.
-> - All columns `NOT NULL` by default. If a column is genuinely optional in the design, mark it nullable and add a one-line comment.
+> - `NOT NULL` for every field the data dictionary marks as required, nullable for the others. If the dictionary does not say, use `NOT NULL`.
 > - Foreign keys with `ON DELETE NO ACTION ON UPDATE NO ACTION` by default.
 > - For enum-like attributes, use `NVARCHAR(20)` with a `CHECK` constraint listing the allowed values. No lookup tables.
-> - `UNIQUE` only where the class diagram or requirements explicitly say so.
+> - Where the class diagram and the data dictionary disagree, follow the class diagram and add a `-- TODO: <question>` comment.
+> - `UNIQUE` only where the data dictionary marks the field as unique.
 > - Order the `CREATE TABLE` statements so every FK target exists before its referencing table.
 >
 > Do not invent columns. If a type or nullability is genuinely ambiguous, leave a `-- TODO: <question>` comment. Write the file but do not run it yet.
@@ -507,10 +570,12 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 # שלב 4.5: נתוני דמה
 
 > Generate `scripts/seed_data.sql` with realistic test data for every table, in load order. Guidelines:
+>
 > - Real-feeling Hebrew names, real-looking emails, plausible dates. No "Test User 1".
 > - Cover every role/status/enum value at least once.
 > - For multi-actor systems: at least 2 users per role.
 > - ~5–10 rows per base entity, ~10–20 for transactional/association tables.
+> - Values follow the formats in `docs/00a-data-dictionary.md`, and no row breaks a rule in `docs/00b-business-rules.md`.
 > - Every FK references an existing row. No orphans.
 > - Passwords (if any) like `password123` (throwaway test users).
 >
@@ -573,11 +638,12 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > Tell me which design you've chosen, name every credential-holding entity and the home panel each routes to, and ask for my confirmation before generating any files.
 >
 > Once I confirm, generate the entry-flow files in one batch:
+>
 > - `mainForm.cs` (+ Designer + resx): matches the sample's pattern, hosts `showPanel(UserControl)`. Entry point loads `LoginPanel` first.
 > - If (a):
 >   - `LoginPanel.cs` (+ Designer + resx): email + password, Hebrew labels, multi-table credential check (iterate every credential-holding entity's `Program.Xs` list), route to the matching role home on success, Hebrew error on failure.
 >   - Optional dev shortcut button ("כניסת מפתח") to bypass auth and open a debug panel.
->   - One `<Role>HomePanel.cs` (+ Designer + resx) per role. Placeholder buttons for that role's UCs (read from the UC diagram), wired to `MessageBox.Show("TODO")`.
+>   - One `<Role>HomePanel.cs` (+ Designer + resx) per role. Placeholder buttons for that role's UCs (read from `docs/00e-use-cases.md`), wired to `MessageBox.Show("TODO")`.
 > - If (b): `mainForm` opens directly to a flat menu of placeholder UC buttons.
 >
 > Add an "Entry Flow" section to `CLAUDE.md` documenting the design.
@@ -591,11 +657,13 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 ## 6.1: יצירת כל המסכים
 
 > For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
-> - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
-> - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
-> - Wire each panel under the role home panel whose actor owns that UC (read the UC diagram and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
 >
-> Report at the end which panels (and any entity classes) you generated, and which role home each panel was wired under.
+> - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
+> - Before saving, validate the input against `docs/00a-data-dictionary.md`: required fields, formats, allowed values and unique fields, each with a clear Hebrew message.
+> - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
+> - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
+>
+> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which business rules (`BR-n`) from `docs/00b-business-rules.md` concern these entities and are not enforced yet.
 
 ## 6.2: הרצה ב-Visual Studio
 
@@ -613,16 +681,36 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 # שלב 7: מכונות מצבים (שיעורי בית, לא נלמד בשיעור)
 
+## 7.0: הוספת תרשימי המצבים
+
+הריצו את זה כשתרשימי המצבים של חלק ג׳ מוכנים (אחד או שניים). שימו ב-`docs/` את המסמך של חלק ג׳, או ב-`docs/design/` ייצוא של התרשימים (`.xmi`, ‏PNG,‏ SVG או HTML).
+
+> Our state diagrams are ready. We have one or two, each for a different entity. Find them in section 8 of our Part C document in `docs/`, or in the export files I put in `docs/design/` (`.xmi`, PNG, SVG or HTML). If you find neither, stop and ask me for them.
+>
+> For each diagram, look at it and write `docs/design/state-diagram-<EntityName>.md`, using the class name from our class diagram:
+>
+> - Every state, including composite states and the states inside them, the initial state and the final states, with their entry, do and exit actions.
+> - Every transition as a table row: source state, target state, event, guard, action, and the business rule (`BR-n`) it relies on, or `-` if there is none.
+>
+> Rules:
+>
+> - Keep our wording and language; do not translate and do not ask me about it. If the state names are in Hebrew, add a column with the English identifier to use in the code.
+> - Transcribe only what the diagram shows. If you cannot read part of it, stop and tell me which part; do not guess.
+> - If the diagram relies on a business rule that is not in `docs/00b-business-rules.md`, add it there with the ID we gave it in the document. If we gave it no ID, ask me.
+>
+> Then compare the states with the entity's status attribute in `docs/design/class-diagram.md` and its `CHECK` constraint in `scripts/create_database.sql`, and list every difference. Do not change the schema yet. Finally, update the "State diagrams" line in `CLAUDE.md` to point to the new files.
+
 ## 7.1: איתור ישויות עם מצבים
 
-> Read `docs/design/state-diagram.md` and any other state diagrams. For each entity with a non-trivial state machine, list: the entity, every state, every transition (source, target, trigger, guard, side effects in other entities). Do not implement anything yet; produce the inventory and ask for confirmation.
+> Read every `docs/design/state-diagram-*.md`. For each entity, list: the entity, every state, every transition (source, target, trigger, guard, side effects in other entities). Do not implement anything yet; produce the inventory and ask for confirmation.
 
 ## 7.3: יצירת מתודות המעבר וה-Stored Procedures
 
-> For `<EntityName>`, read `docs/design/state-diagram.md` and enumerate the state transitions for this entity. Then generate the transition methods on the entity class and the matching stored procedures.
+> For `<EntityName>`, read `docs/design/state-diagram-<EntityName>.md` and enumerate the state transitions for this entity. Then generate the transition methods on the entity class and the matching stored procedures.
 >
 > For each transition:
-> - Method on the entity class named after the domain verb (`cancel()`, `lateCancel()`, `promote()`), NOT `update(...)`. Encode the guard inline; if the guard fails, throw or return false with a Hebrew message.
+>
+> - Method on the entity class named after the domain verb (`cancel()`, `lateCancel()`, `promote()`), NOT `update(...)`. Encode the guard inline, with a comment naming the business rule it enforces (`BR-n`, from `docs/00b-business-rules.md`); if the guard fails, throw or return false with a Hebrew message.
 > - Matching stored procedure (`sp_<entity>_<verb>`) that updates the state column and applies any side effects in other tables, all inside `BEGIN TRAN ... COMMIT TRAN` with `ROLLBACK` on error.
 > - In-memory list updates that mirror the DB changes.
 >

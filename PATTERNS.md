@@ -109,7 +109,7 @@ This separation is intentional and pedagogically important. Do not merge them.
 | UI labels, button text, MessageBox text | Hebrew |
 | DB text fields | Hebrew (use `NVARCHAR`, never `VARCHAR`) |
 | Student guide docs (`docs/*.md`) | Hebrew |
-| Requirements and UC spec documents | English |
+| Analysis documents (requirements, data dictionary, business rules, UC specs) | The language the team wrote them in, usually Hebrew with English names. Never translate them. (In this sample: English) |
 | UC diagram text (actor labels, UC names, flow steps) | Hebrew |
 
 ### RTL Layout for Hebrew UI
