@@ -363,7 +363,9 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 |---|---|---|
 | **א׳** | דרישות, מילון נתונים, חוקים עסקיים, תרשים המחלקות | בכיתה, ראשון |
 | **ב׳** | תרחישי ה-Use Case ומטריצת הקישור | בכיתה, לפני שלב 3 |
-| **ג׳** | רקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש | אפשר בבית, הקוד לא תלוי בו |
+| **ג׳** | מטרות ורקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש ותנאי הקבלה שלהם | בכיתה, לפני שלב 3 |
+
+**למה גם הרקע?** הבעיות, המטרות והתהליכים אומרים ל-Claude מה המערכת צריכה להשיג, ותנאי הקבלה של סיפורי המשתמש אומרים מתי פעולה נחשבת תקינה. שלב 3 ושלב 5.4 קוראים אותם. **ממשיכים לשלב 3 רק אחרי שלושת ה-Prompts.**
 
 ### Prompt א׳: מה שממנו בונים
 
@@ -376,7 +378,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > - `docs/00b-business-rules.md`: the business rules catalogue (3.3). **Every rule** with its ID, text, source, owner and the requirements that enforce it.
 > - `docs/design/class-diagram.md`: section 7. **Look at the class diagram image and transcribe the model from it**: every class with its attributes and data types, every enumeration with its values, every relationship with the multiplicity on both ends, association classes, compositions and inheritance. Then, from the text of section 7: the explanations, the assumptions, and the table of entities that are not represented in the diagram. If the diagram is split into several diagrams by area, merge them into one model and list each class once. Methods are not required at this stage: transcribe them if they appear, and do not report them as missing.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > **Finding the class diagram:** open the PDF pages of section 7 and look at them, even if step 2.0 did not flag them; some diagrams contain selectable text and are not flagged. If the names are too small to read, render the page larger with `uv run --with pymupdf cloned/scripts/check_pdfs.py docs/PartB_GroupNN.pdf --render PAGE --dpi 300` (`PAGE` is the PDF page number, or several separated by commas) and look at the PNG.
 >
@@ -409,7 +411,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > 4. For each use case, the PDF page numbers of its screens (5.4). Do not open or describe the screens now; we will need them when we build the UI.
 > 5. The matrix (6) as a list: each `FR-n` and the use cases that cover it.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > Rules:
 >
@@ -420,7 +422,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 >
 > When you finish, report how many use cases appear in the diagrams and how many have a full specification, and list any use case that appears in only one of the two, and any `FR-n` that no use case covers.
 
-### Prompt ג׳: הרקע (אפשר בבית)
+### Prompt ג׳: המטרות והרקע
 
 הריצו `/clear`, ואז:
 
@@ -432,7 +434,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > - `docs/org-analysis/04-business-processes.md`: the business processes (1.2), and for each BPMN diagram (2) its title, its page number and any text we wrote about it.
 > - `docs/00c-user-stories.md`: all the user stories (4) with their acceptance criteria and priorities, and the two traceability tables.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > Rules:
 >
@@ -462,17 +464,17 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 # שלב 3: יצירת ה-CLAUDE.md של הפרויקט
 
-> I have my group's project documents in `docs/`, extracted to markdown: requirements (`00-requirements.md`), data dictionary (`00a-data-dictionary.md`), business rules (`00b-business-rules.md`), use cases (`00e-use-cases.md`) and the class diagram (`design/class-diagram.md`). User stories (`00c-user-stories.md`) and `org-analysis/` may not be there yet; that is fine. The original Part B PDF is there as backup: consult it only when the markdown is unclear.
+> I have my group's project documents in `docs/`, extracted to markdown: requirements (`00-requirements.md`), data dictionary (`00a-data-dictionary.md`), business rules (`00b-business-rules.md`), use cases (`00e-use-cases.md`), user stories with their acceptance criteria (`00c-user-stories.md`), the class diagram (`design/class-diagram.md`), and the organization, its problems and its processes (`org-analysis/`). If one of these is missing, stop and tell me. The original Part B PDF is there as backup: consult it only when the markdown is unclear.
 >
 > The folder `cloned/` is the SAD course's sample project. Read `cloned/PATTERNS.md` (shared architecture conventions for all SAD projects) and `cloned/CLAUDE.md` (the sample project, for context only; do not copy its domain content).
 >
 > Read our documents and produce a `CLAUDE.md` at the root of this folder for my project. Inline the architecture conventions from PATTERNS.md verbatim, then add my project's domain:
 >
-> - What the system is, and its actors.
+> - What the system is, the problems it has to solve and the objectives it has to achieve (from `org-analysis/` and the proposed system in `00-requirements.md`), and its actors. Keep it to a few lines: this is what you use to choose between two readings of a requirement.
 > - The entities, with the name from the data dictionary next to the English class name from the class diagram, and the load order. The English names are the ones used in the code and the database.
 > - The use cases in scope, each with its actor and the `FR-n` it covers. **The scope is the whole system**: everything except requirements marked `Won't`. Do not choose a subset.
 > - Decisions our group has already made, and the mismatches listed in "Dictionary vs. class diagram" that we still have to settle.
-> - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
+> - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`; what counts as correct behavior comes from the use cases and the acceptance criteria. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
 > - Language: our documents are in Hebrew with some English names, and stay that way; never translate them. Code and database names are in English, UI text is in Hebrew.
 > - State diagrams: we do not have them yet. They will be added later as `docs/design/state-diagram-<EntityName>.md`. Until then do not ask about them and do not invent states or transitions.
 >
@@ -621,9 +623,56 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 > For every entity in the class diagram, generate `<EntityName>.cs` following the entity pattern in `CLAUDE.md` (and the sample's `cloned/example_project/Worker.cs` as a reference). Use column names and types from `scripts/create_database.sql` and SP names from `scripts/stored_procedures.sql`. Add each entity's static list to `Program.cs` and call its `initXyzs()` in `Program.initLists()` in correct load order.
 >
-> Do not invent fields. Do not invent SP names. If anything is unclear, ask before writing.
+> This step creates the fields, loading and saving only. The business logic is added to these classes in the next step.
+>
+> Do not invent fields. Do not invent SP names. If anything is unclear, ask before writing. When you finish, build and fix any errors.
 
-## 5.4: בדיקת הישויות (ידנית)
+## 5.4: כל הלוגיקה העסקית, בתוך המחלקות
+
+כל החוקים, החישובים, הדוחות והפעולות שבמסמכים שלכם נכנסים לקוד עכשיו, ב-C#. הריצו `/clear`, ואז:
+
+> Write the business logic of our system into the entity classes. **All the logic our documents describe is coded now, in C#.** Do not leave any of it for a later phase, and do not leave empty or TODO methods.
+>
+> **Step 1: list the logic.** Go through our documents one file at a time and write `docs/design/logic-map.md`: a table with one row per piece of logic, and the columns source (`BR-n`, `FR-n.m`, or use case and step), what it does, class, method, status. Take it from:
+>
+> - `docs/00b-business-rules.md`: every rule.
+> - `docs/00-requirements.md`: every calculation, limit, automatic action and report.
+> - `docs/00e-use-cases.md`: pre-conditions, alternates and exceptions, and every action that changes more than one entity.
+> - `docs/00c-user-stories.md`: the acceptance criteria that add a condition not listed yet.
+> - `docs/00a-data-dictionary.md`: one row per entity for its field checks (required, format, allowed values, unique).
+>
+> Read `docs/org-analysis/03-problems.md` and `docs/org-analysis/04-business-processes.md` first, to understand what the system has to achieve. Leave out plain CRUD and requirements marked `Won't`. If one of these files is missing, stop and tell me: it comes from step 2.1.
+>
+> If a rule cannot be coded because a number or a decision is missing, collect these questions and ask me all of them together at the end of this step. If there are none, continue to step 2 without waiting.
+>
+> **Step 2: write the code**, one class at a time, updating the status column after each class. If we have to continue in a new session, continue from the first row that is not done.
+>
+> - Every piece of logic is a method of the entity class it belongs to. No service classes. An action that changes several entities goes in the class of the entity the use case is about. Put the source in a comment above the code (`// BR-7`).
+> - **Field checks:** a static method `validateXyz(...)` per entity, called before creating or updating. It returns a Hebrew message describing the problem, or `null` if everything is valid.
+> - **Actions** (approve, cancel, assign, close and so on): one method per action, named after the verb. It checks **all** the conditions before it changes anything, and returns a Hebrew message if one fails, or `null` on success. A status changes only inside these methods. We have no state diagram yet: code the status changes our documents describe, and do not invent statuses or transitions.
+> - **Calculations and reports:** computed in C# over the `Program` lists. A report is a static method that takes the filters as parameters and returns the list of result rows.
+> - **Stored procedures only save and load.** Use the CRUD procedures we already have. Do not write calculations, conditions, `GROUP BY` or multi-table updates in SQL.
+> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. To use it, separate building the command from running it in `createXyz`, `updateXyz` and `deleteXyz`. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
+> - **Actions started by time** (reminders, expiry, automatic closing): write the method and call it from `Program` after `initLists()`, so it runs every time the application starts.
+> - **Data from an external system:** one method that stands for the call and returns sample data. Mark it in the table.
+>
+> **Step 3: check.** Build and fix the errors. If panels already exist, update them to call the new methods instead of checking rules themselves. Add one line to the document map in `CLAUDE.md`: `docs/design/logic-map.md` says which method implements each rule. Then report: how many rows are in the table, how many are done, and every `BR-n` that has no method, with the reason.
+
+נעצר באמצע? Session חדש, אותו Prompt: הוא ממשיך מהשורה הראשונה שלא סומנה. **כבר עברתם את שלב 5?** הריצו אותו עכשיו, הוא מעדכן גם מסכים קיימים.
+
+### בדיקה
+
+פתחו את `docs/design/logic-map.md`. זו רשימת הלוגיקה של המערכת שלכם, והמקום שבו רואים אם משהו נשמט:
+
+- **כיסוי:** לכל `BR-n` במסמך שלכם יש שורה, ולכל שורה יש מתודה. חוק בלי מתודה צריך סיבה שאתם מסכימים איתה.
+- **נכונות:** בחרו שלושה חוקים חשובים, פתחו את המתודה והשוו למסמך: המספרים, הכיוון של ההשוואה (״לפחות״ מול ״יותר מ״), ומה קורה כשהתנאי לא מתקיים.
+- **חישוב אחד ביד:** בחרו חישוב או דוח, חשבו את התוצאה מנתוני הדמה ובקשו מ-Claude להראות מה המתודה מחזירה.
+- **קודם בודקים, אחר כך משנים:** בפעולה שנוגעת בכמה ישויות, כל התנאים נבדקים לפני השינוי הראשון, והשמירה עוברת דרך `execute_transaction`.
+- **אין לוגיקה ב-SQL:** הקובץ `stored_procedures.sql` נשאר עם פעולות CRUD בלבד.
+
+מצאתם חוק שמומש לא נכון? הפנו את Claude למקור:
+
+> `BR-n` says [the rule, in our words]. The method `<Class>.<method>` does [what it does]. Fix the method and check that no other method repeats the mistake.
 
 ## 5.5: עיצוב ויצירת מסך הכניסה
 
@@ -659,11 +708,13 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 > For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
 >
 > - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
-> - Before saving, validate the input against `docs/00a-data-dictionary.md`: required fields, formats, allowed values and unique fields, each with a clear Hebrew message.
+> - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method).
+> - The status field is read-only. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
+> - Calculated values are shown by calling the method that computes them.
 > - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
 > - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
 >
-> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which business rules (`BR-n`) from `docs/00b-business-rules.md` concern these entities and are not enforced yet.
+> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which methods in `docs/design/logic-map.md` no screen calls yet (reports and multi-entity use cases get their screens later).
 
 ## 6.2: הרצה ב-Visual Studio
 
@@ -704,23 +755,24 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 
 > Read every `docs/design/state-diagram-*.md`. For each entity, list: the entity, every state, every transition (source, target, trigger, guard, side effects in other entities). Do not implement anything yet; produce the inventory and ask for confirmation.
 
-## 7.3: יצירת מתודות המעבר וה-Stored Procedures
+## 7.3: יישור המתודות לפי התרשים
 
-> For `<EntityName>`, read `docs/design/state-diagram-<EntityName>.md` and enumerate the state transitions for this entity. Then generate the transition methods on the entity class and the matching stored procedures.
+> For `<EntityName>`, compare `docs/design/state-diagram-<EntityName>.md` with the methods that already exist in `<EntityName>.cs` (they were written in step 5.4 and are listed in `docs/design/logic-map.md`). The diagram is the reference.
 >
-> For each transition:
+> First show me a table: every transition in the diagram, the method that implements it, and whether the source state, the guard and the actions match, differ or are missing. Also list every status change in the code that the diagram does not show, and ask me what to do with it. Wait for my answer.
 >
-> - Method on the entity class named after the domain verb (`cancel()`, `lateCancel()`, `promote()`), NOT `update(...)`. Encode the guard inline, with a comment naming the business rule it enforces (`BR-n`, from `docs/00b-business-rules.md`); if the guard fails, throw or return false with a Hebrew message.
-> - Matching stored procedure (`sp_<entity>_<verb>`) that updates the state column and applies any side effects in other tables, all inside `BEGIN TRAN ... COMMIT TRAN` with `ROLLBACK` on error.
-> - In-memory list updates that mirror the DB changes.
+> Then fix the code so that every transition has one method:
 >
-> Append SPs to `scripts/stored_procedures.sql` and run them via the mssql MCP. Then add the methods to the entity class.
+> - The method is named after the domain verb (`cancel()`, `lateCancel()`, `promoteFromWaitlist()`), NOT `update(...)`.
+> - It first checks that the object is in the transition's source state and that the guard holds, with the `BR-n` in a comment. If not, it changes nothing and returns a Hebrew message.
+> - It then changes the status and performs the transition's action and the exit and entry actions of the states.
+> - Everything is written in C#. Save through the existing CRUD stored procedures, and when more than one row changes use `execute_transaction` in `SQL_CON`, so that everything is saved or nothing is. Do not add stored procedures with logic. Update the `Program` lists only after the save succeeded.
 >
-> Do not change any existing CRUD methods.
+> Update `docs/design/logic-map.md`, build, and fix any errors.
 
-## 7.5: כפתורי פעולה
+## 7.5: כפתור לכל מעבר
 
-> On `<EntityName>Panel.cs`, replace the generic Update button with verb buttons matching the user-triggered state transitions for this entity: one button per transition, Hebrew label describing the verb. Each button calls the corresponding transition method, handles guard failures with a Hebrew MessageBox, and refreshes the list view on success.
+> On `<EntityName>Panel.cs`, make the action buttons match `docs/design/state-diagram-<EntityName>.md`: one button per transition that a user triggers, with a Hebrew verb, and no control that edits the status directly. Enable a button only when the selected row is in the transition's source state. Each button calls the transition method, shows the Hebrew message if the transition was refused, and refreshes the list on success. Remove buttons that no longer match a transition.
 
 ---
 

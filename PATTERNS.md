@@ -68,6 +68,14 @@ All data lives in `Program.*` static lists after startup. No DB calls during nor
 ### DB Operations
 All DB access goes through stored procedures. **No ad-hoc SQL strings in application code.** This is an NFR.
 
+### Business Logic Lives in C#
+Every rule, validation, calculation, report aggregation and multi-entity action is a method on an entity class, with the source rule (`BR-n`) in a comment. Stored procedures only load and save rows: no conditions, no calculations, no `GROUP BY`, no updates of other tables. This is a requirement of Part C.
+
+- **Panels hold no rules.** They call an entity method and show the Hebrew message it returns.
+- **Check everything, then change.** An action method checks all its conditions before its first change.
+- **Saving several rows together** goes through one method in `SQL_CON` that runs the CRUD commands inside a single `SqlTransaction`: all of them are saved, or none.
+- **A status changes only through an action method** (`cancel()`, `approve()`), never by editing the field.
+
 ### Panel Navigation
 Single-window model. All screens are `UserControl` panels. Navigation: `mainForm.showPanel(new XYZPanel())`. Every panel has a Back button. **No additional Forms or dialogs during normal operation.**
 
@@ -151,5 +159,6 @@ These apply across all SAD projects:
 - **Login is not a UC.** Authentication is an NFR precondition. A `LoginPanel` is a technical artifact. Do not add Login to UC diagrams or UC specs.
 - **Wireframes belong inside the UC diagram modal**, not in separate files.
 - **No ad-hoc SQL.** All DB operations use stored procedures.
-- **No service layer.** Entity classes own their own DB methods.
+- **No service layer.** Entity classes own their own DB methods and the business logic.
+- **No business logic in SQL.** Stored procedures are CRUD only; rules and calculations are C# methods.
 - **Single window, panel navigation.** No additional forms or dialogs during normal operation.

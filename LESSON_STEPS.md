@@ -404,6 +404,7 @@ sad-<group>/
 ```
 
 שני הקבצים המרכזיים בתוך פרויקט הדוגמה המשוכפל:
+
 - **`PATTERNS.md`**: תבנית הישות, ניווט בין מסכים, מוסכמות שפה, "התחברות אינה Use Case" ועוד. כל פרויקט סטודנטים יורש את הקובץ הזה כלשונו.
 - **`CLAUDE.md`**: מהו פרויקט ניהול ההזמנות לדוגמה, מפת המסמכים שלו והישויות שלו. קראו לצורך התמצאות; **אל תעתיקו** אותו: ה-`CLAUDE.md` שלכם מתאר את *התחום שלכם*.
 
@@ -413,7 +414,7 @@ sad-<group>/
 
 **מה השלב הזה עושה ולמה:** Claude עובד הרבה יותר טוב כשהניתוח שלכם נמצא ב-markdown מובנה מאשר בקובצי PDF. השלב הזה ממיר את המסמכים שלכם לפורמט ש-Claude יקרא לאורך כל שאר הפרויקט. הוא גם מאלץ אתכם לבדוק את הניתוח שלכם ולאתר פערים וסתירות: עדיף לגלות בעיות עכשיו מאשר אחרי שכתבתם קוד לפיהן.
 
-**לפני שמתחילים:** שלב 2.0 למטה בודק בשלוש דקות שה-PDF תקין. בלעדיו השלב הזה יכול לקחת שעה וחצי. אם הזמן בכיתה קצר, הריצו את Prompt א׳ ואת Prompt ב׳; את Prompt ג׳ (הרקע) השאירו לבית.
+**לפני שמתחילים:** שלב 2.0 למטה בודק בשלוש דקות שה-PDF תקין. בלעדיו השלב הזה יכול לקחת שעה וחצי. את שלושת ה-Prompts של החילוץ מריצים בכיתה, לפני שלב 3.
 
 **מה יש לכם בשלב הזה:** מסמך אחד, חלק ב׳, שכולל הכול: חלק א׳ המתוקן (סעיפים 1 עד 6: ניתוח ארגוני, BPMN, מילון נתונים, דרישות, חוקים עסקיים, סיפורי משתמש, Use Cases ומטריצה) ותרשים המחלקות (סעיף 7). **תרשימי מצבים עדיין אין, וזה תקין**: הם חלק מחלק ג׳, ומוסיפים אותם בשלב 7.0.
 
@@ -430,11 +431,11 @@ docs/
 ├── 00-requirements.md             ← Proposed system, functional requirements, NFRs.
 ├── 00a-data-dictionary.md         ← Every entity and its fields.
 ├── 00b-business-rules.md          ← Every business rule (BR-n).
-├── 00c-user-stories.md            ← User stories. (third prompt, can be done at home)
+├── 00c-user-stories.md            ← User stories and acceptance criteria. (third prompt)
 ├── 00e-use-cases.md               ← Actors, all use cases, full specs, FR-to-UC matrix.
 ├── design/
 │   └── class-diagram.md           ← Classes, attributes, enumerations, relationships.
-└── org-analysis/                  ← Background. (third prompt, can be done at home)
+└── org-analysis/                  ← Goals and background. (third prompt)
     ├── 01-organization.md
     ├── 02-interviews.md
     ├── 03-problems.md
@@ -500,7 +501,6 @@ docs/
 1. **ייצאו מחדש מהמקור.** ‏Word: ‏File ← **Save As** ← `PDF`. ‏Visual Paradigm: ‏Project ← Export ← PDF. (‏`Print` ← "Microsoft Print to PDF" לפעמים מייצר עמודי תמונה. העדיפו Save As.)
 2. **תנו ל-Claude את ה-`.docx` עצמו.** העתיקו את קובץ ה-Word ל-`docs/`: ‏Claude קורא אותו ישירות, וזה אפילו עדיף על PDF.
 3. **רק אם אין מקור**, המשיכו עם ה-PDF כמו שהוא, אבל דעו שהשלב ייקח הרבה יותר זמן.
-   חלצו בכיתה רק את Prompt א׳, ודחו את השאר לשיעורי בית.
 
 > **הדיאגרמות הן חריג מכוון.** תרשים המחלקות ותרשימי ה-UC הם תמונות בתוך ה-PDF, וזה בסדר
 > גמור: הם מעט עמודים, ו-Claude פותח רק אותם. מה שחייב להיות טקסט אמיתי הוא גוף המסמך:
@@ -518,7 +518,9 @@ docs/
 |---|---|---|
 | **א׳** | דרישות, מילון נתונים, חוקים עסקיים, תרשים המחלקות | בכיתה, ראשון |
 | **ב׳** | תרחישי ה-Use Case ומטריצת הקישור | בכיתה, לפני שלב 3 |
-| **ג׳** | רקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש | אפשר בבית, הקוד לא תלוי בו |
+| **ג׳** | מטרות ורקע: ארגון, ראיונות, בעיות, תהליכים, סיפורי משתמש ותנאי הקבלה שלהם | בכיתה, לפני שלב 3 |
+
+**למה גם הרקע?** הבעיות, המטרות והתהליכים אומרים ל-Claude מה המערכת צריכה להשיג, ותנאי הקבלה של סיפורי המשתמש אומרים מתי פעולה נחשבת תקינה. שלב 3 ושלב 5.4 קוראים אותם. **ממשיכים לשלב 3 רק אחרי שלושת ה-Prompts.**
 
 #### Prompt א׳: מה שממנו בונים
 
@@ -531,7 +533,7 @@ docs/
 > - `docs/00b-business-rules.md`: the business rules catalogue (3.3). **Every rule** with its ID, text, source, owner and the requirements that enforce it.
 > - `docs/design/class-diagram.md`: section 7. **Look at the class diagram image and transcribe the model from it**: every class with its attributes and data types, every enumeration with its values, every relationship with the multiplicity on both ends, association classes, compositions and inheritance. Then, from the text of section 7: the explanations, the assumptions, and the table of entities that are not represented in the diagram. If the diagram is split into several diagrams by area, merge them into one model and list each class once. Methods are not required at this stage: transcribe them if they appear, and do not report them as missing.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > **Finding the class diagram:** open the PDF pages of section 7 and look at them, even if step 2.0 did not flag them; some diagrams contain selectable text and are not flagged. If the names are too small to read, render the page larger with `uv run --with pymupdf cloned/scripts/check_pdfs.py docs/PartB_GroupNN.pdf --render PAGE --dpi 300` (`PAGE` is the PDF page number, or several separated by commas) and look at the PNG.
 >
@@ -564,7 +566,7 @@ docs/
 > 4. For each use case, the PDF page numbers of its screens (5.4). Do not open or describe the screens now; we will need them when we build the UI.
 > 5. The matrix (6) as a list: each `FR-n` and the use cases that cover it.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > Rules:
 >
@@ -575,7 +577,7 @@ docs/
 >
 > When you finish, report how many use cases appear in the diagrams and how many have a full specification, and list any use case that appears in only one of the two, and any `FR-n` that no use case covers.
 
-#### Prompt ג׳: הרקע (אפשר בבית)
+#### Prompt ג׳: המטרות והרקע
 
 הריצו `/clear`, ואז:
 
@@ -587,7 +589,7 @@ docs/
 > - `docs/org-analysis/04-business-processes.md`: the business processes (1.2), and for each BPMN diagram (2) its title, its page number and any text we wrote about it.
 > - `docs/00c-user-stories.md`: all the user stories (4) with their acceptance criteria and priorities, and the two traceability tables.
 >
-> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth.
+> **How to read the source.** Step 2.0 extracted the text into `docs/_extracted/*.txt` (every page starts with `===== page N =====`) and listed where each section starts in `docs/_extracted/section-map.md`. Read only the page ranges you need from the `.txt`. Do not read the whole document and do not page through the PDF. If a `.docx` of the same document is in `docs/`, prefer it for tables. Where an extracted table or line is scrambled, open that one page in the PDF; the PDF is the source of truth. Punctuation that the text extraction moved or split (`FR-` and `10` on separate lines) should be put back in place; that is not a change of wording.
 >
 > Rules:
 >
@@ -669,17 +671,17 @@ docs/
 
 ### שלב 3.2: הדביקו את ה-Prompt הבא
 
-> I have my group's project documents in `docs/`, extracted to markdown: requirements (`00-requirements.md`), data dictionary (`00a-data-dictionary.md`), business rules (`00b-business-rules.md`), use cases (`00e-use-cases.md`) and the class diagram (`design/class-diagram.md`). User stories (`00c-user-stories.md`) and `org-analysis/` may not be there yet; that is fine. The original Part B PDF is there as backup: consult it only when the markdown is unclear.
+> I have my group's project documents in `docs/`, extracted to markdown: requirements (`00-requirements.md`), data dictionary (`00a-data-dictionary.md`), business rules (`00b-business-rules.md`), use cases (`00e-use-cases.md`), user stories with their acceptance criteria (`00c-user-stories.md`), the class diagram (`design/class-diagram.md`), and the organization, its problems and its processes (`org-analysis/`). If one of these is missing, stop and tell me. The original Part B PDF is there as backup: consult it only when the markdown is unclear.
 >
 > The folder `cloned/` is the SAD course's sample project. Read `cloned/PATTERNS.md` (shared architecture conventions for all SAD projects) and `cloned/CLAUDE.md` (the sample project, for context only; do not copy its domain content).
 >
 > Read our documents and produce a `CLAUDE.md` at the root of this folder for my project. Inline the architecture conventions from PATTERNS.md verbatim, then add my project's domain:
 >
-> - What the system is, and its actors.
+> - What the system is, the problems it has to solve and the objectives it has to achieve (from `org-analysis/` and the proposed system in `00-requirements.md`), and its actors. Keep it to a few lines: this is what you use to choose between two readings of a requirement.
 > - The entities, with the name from the data dictionary next to the English class name from the class diagram, and the load order. The English names are the ones used in the code and the database.
 > - The use cases in scope, each with its actor and the `FR-n` it covers. **The scope is the whole system**: everything except requirements marked `Won't`. Do not choose a subset.
 > - Decisions our group has already made, and the mismatches listed in "Dictionary vs. class diagram" that we still have to settle.
-> - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
+> - A document map: which file in `docs/` to read for what. In particular: field formats, required and unique come from the data dictionary; every rule the code enforces comes from the business rules and is referred to by its `BR-n`; what counts as correct behavior comes from the use cases and the acceptance criteria. Do not copy the dictionary, the rules or the use case specs into `CLAUDE.md`: it is loaded in every session and must not grow with them.
 > - Language: our documents are in Hebrew with some English names, and stay that way; never translate them. Code and database names are in English, UI text is in Hebrew.
 > - State diagrams: we do not have them yet. They will be added later as `docs/design/state-diagram-<EntityName>.md`. Until then do not ask about them and do not invent states or transitions.
 >
@@ -708,6 +710,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 - **סתירות בין מסמכים שהוטאטאו מתחת לשטיח.** אם מילון הנתונים אומר דבר אחד ותרשים המחלקות אומר דבר אחר, Claude לרוב יבחר באחד מהם בשקט. ודאו שאי-ההתאמות מופיעות ב-`CLAUDE.md`. עצם קיומה של הסתירה חשוב יותר מהאופן שבו היא נפתרה.
 
 בעדיפות נמוכה יותר (אלה נוטות לתקן את עצמן בהמשך, תקנו ב-`CLAUDE.md` רק אם זה מהיר):
+
 - שמות תכונות וערכי enum: הקומפיילר תופס אותם ברגע שמתייחסים אליהם.
 - חתימות מתודות: אותו דבר.
 - ניסוח ש"מרגיש לא נכון" אבל לא משנה את המשמעות.
@@ -744,7 +747,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 ## שלב 4: סכמת בסיס הנתונים ו-Stored Procedures בסיסיים
 
-בסיום השלב הזה בסיס הנתונים של הקבוצה ב-Azure SQL יאוכלס בכל הטבלאות מדיאגרמת המחלקות שלכם, ולכל ישות תהיה מערכת Stored Procedures בסיסית ל-CRUD. כל פעולת SQL מונעת מ-Claude Code דרך שרת ה-MSSQL MCP: אתם נשארים ב-Claude Code לאורך כל הדרך. Stored Procedures מורכבים (דוחות, טרנזקציות מרובות ישויות, מעברי מצבים) נדחים לשלב 5 ואילך, שם יש נקודת קריאה אמיתית שמכתיבה את צורתם.
+בסיום השלב הזה בסיס הנתונים של הקבוצה ב-Azure SQL יאוכלס בכל הטבלאות מדיאגרמת המחלקות שלכם, ולכל ישות תהיה מערכת Stored Procedures בסיסית ל-CRUD. כל פעולת SQL מונעת מ-Claude Code דרך שרת ה-MSSQL MCP: אתם נשארים ב-Claude Code לאורך כל הדרך. ה-Stored Procedures רק שומרים וקוראים נתונים. הלוגיקה העסקית (חוקים, חישובים, דוחות, פעולות על כמה ישויות) נכתבת ב-C#, בשלב 5.4.
 
 **דרישות קדם:** שלב 1 הושלם (ה-MCP מחובר, ו-Claude אימת שהוא מצליח להריץ `SELECT @@VERSION`).
 
@@ -831,7 +834,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 >
 > For association class tables: the create/update SPs take both FK values as parameters; the get_by_id uses the composite or surrogate key as defined in the schema.
 >
-> Do not generate report SPs, state-transition SPs, or any procedure that involves more than one table. Those come later.
+> Do not generate report SPs, state-transition SPs, or any procedure that involves more than one table. Calculations, reports and business rules are written in C# in phase 5, never in SQL.
 >
 > Write the file but do not run it yet.
 
@@ -849,6 +852,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 **זמן צפוי:** 10 דקות.
 
 לפני שאתם מתחילים לכתוב C# בשלב 5, אכלסו את בסיס הנתונים בנתוני בדיקה ריאליסטיים. הסיבות:
+
 - ה-`LoginPanel` שלכם (שלב 5.5) זקוק לפחות למשתמש אחד מכל תפקיד כדי להתחבר איתו.
 - הרבה יותר קל לאמת את מסכי ה-CRUD שלכם (שלב 6) מול תצוגת רשימה שכבר יש בה שורות מאשר מול טבלה ריקה.
 - הקלדה ידנית של שורות דרך הממשק כדי לבדוק את הממשק היא לוגיקה מעגלית: אי אפשר לסמוך על הממשק לפני שבדקתם אותו.
@@ -870,6 +874,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > Do not insert yet: write the file, I'll review.
 
 סקירה מהירה:
+
 - בדקו כמה שורות לדוגמה לצורך ריאליזם (טקסט בעברית, ערכים סבירים, הפניות מפתח זר).
 - ודאו שכל ערך enum או סטטוס מיוצג.
 - ודאו שיש לפחות משתמש אחד לכל תפקיד.
@@ -898,11 +903,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 ### מה בכוונה לא נכלל בשלב 4
 
-- **Stored Procedures לדוחות** (נוכחות חודשית, הכנסה חודשית): הם מקודדים לוגיקה עסקית שברור יותר לכתוב כשיש נקודת קריאה אמיתית שמכתיבה אותה.
-- **Stored Procedures למעברי מצבים** עבור `Registration` (ביטול, ביטול מאוחר, קידום מרשימת המתנה): מאותה סיבה; כתבו אותם כשה-UC שקורא להם ימומש.
-- **טרנזקציות מרובות טבלאות**: נכתבות לפי UC, לא לפי ישות.
-
-אלה שייכים לשלב 5 ואילך.
+- **לוגיקה עסקית ב-SQL.** חוקים, חישובים, אגרגציות של דוחות, מעברי מצבים ופעולות על כמה ישויות נכתבים ב-C#, כולם בשלב 5.4. זו דרישה של חלק ג׳: כל מניפולציה על הנתונים, כולל חישובים של דוח מורכב, מתבצעת בקוד בלבד, וה-Stored Procedures הם רק הממשק לבסיס הנתונים.
 
 **נקודת Commit:** בצעו commit לסקריפטי ה-SQL:
 
@@ -922,9 +923,11 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 ## שלב 5: שלד פרויקט ה-C#, כל מחלקות הישויות ומסך הכניסה
 
 בסיום השלב הזה יהיה לכם פרויקט WinForms ב-C# שנבנה, ובו:
+
 - מבנה התיקיות והקבצים של פרויקט הדוגמה
 - חיבור עובד לבסיס הנתונים
 - מחלקת ישות לכל ישות בדיאגרמת המחלקות, לפי תבנית הישות ב-`PATTERNS.md`
+- כל הלוגיקה העסקית שמופיעה במסמכים שלכם, כתובה ב-C# בתוך המחלקות, וטבלה שמראה איזו מתודה מממשת כל חוק
 - ‏`MainForm` עם מסך כניסה ומסך בית לכל תפקיד, שפותח מסכים באמצעות `showPanel()`
 
 בשלב 6 תיצרו את כל מסכי ה-CRUD בבת אחת.
@@ -968,22 +971,72 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 ### שלב 5.3: יצירת כל מחלקות הישויות
 
-‏Prompt אחד שיוצר את כל מחלקות הישויות יחד. ב-Claude Code:
+‏Prompt אחד שיוצר את כל מחלקות הישויות יחד: השדות, הטעינה והשמירה. הלוגיקה נכנסת אליהן בשלב 5.4. ב-Claude Code:
 
 > For every entity in the class diagram, generate `<EntityName>.cs` at the root of our project. Look at `cloned/example_project/Worker.cs` (or another base entity in the sample) and follow its pattern exactly. Use the column names and types from `scripts/create_database.sql` and the stored procedure names from `scripts/stored_procedures.sql`. Follow the entity pattern in `CLAUDE.md` (sections inlined from `PATTERNS.md`): is_new constructor, createXyz/updateXyz/deleteXyz, static initXyzs, static seekXyz. Add each entity's static list to `Program.cs` and call its `initXyzs()` in `Program.initLists()` in the load order documented in `CLAUDE.md` (base entities first, association classes last).
 >
-> Do not invent fields. Do not invent SP names. If anything is unclear, ask before writing.
+> This step creates the fields, loading and saving only. The business logic is added to these classes in the next step.
+>
+> Do not invent fields. Do not invent SP names. If anything is unclear, ask before writing. When you finish, build and fix any errors.
 
-### שלב 5.4: בדיקת הישויות
+בדיקה קצרה:
 
-אותה משמעת בדיקה, על כל המחלקות. התמקדו ב:
-- חתימת הבנאי תואמת לתבנית ה-`is_new` של פרויקט הדוגמה
-- כל `createXyz/updateXyz/deleteXyz` משתמש ב-Stored Procedure המתאים מתוך `stored_procedures.sql`
-- שמות הפרמטרים תואמים בדיוק לשמות הפרמטרים ב-Stored Procedure
-- ‏`initXyzs` קורא ל-Stored Procedure מסוג `_get_all` וטוען מחדש עם `is_new = false`
-- לכל ישות יש רשימה סטטית `Program.<entity>s` ב-`Program.cs`, וסדר הטעינה ב-`initLists()` תואם ל-`CLAUDE.md`
+- כל `createXyz/updateXyz/deleteXyz` משתמש ב-Stored Procedure המתאים מתוך `stored_procedures.sql`, ושמות הפרמטרים זהים
+- ‏`initXyzs` קורא ל-Stored Procedure מסוג `_get_all` וטוען עם `is_new = false`
+- לכל ישות יש רשימה סטטית ב-`Program.cs`, וסדר הטעינה ב-`initLists()` תואם ל-`CLAUDE.md`
 
-בנו ופתרו שגיאות קומפילציה דרך Claude.
+### שלב 5.4: כל הלוגיקה העסקית, בתוך המחלקות
+
+**מה השלב הזה עושה:** מכניס לקוד את כל מה שהניתוח שלכם כבר קבע: חוקים עסקיים, בדיקות תקינות, חישובים, דוחות ופעולות שנוגעות בכמה ישויות. לא דוחים אף חוק לשלב אחר. המסכים של שלב 6 רק יקראו למתודות האלה.
+
+**למה ב-C# ולא ב-SQL:** זו דרישה של חלק ג׳. כל מניפולציה על הנתונים, כולל החישובים של דוח מורכב, מתבצעת בקוד בלבד. ה-Stored Procedures רק קוראים ושומרים.
+
+הריצו `/clear`, ואז:
+
+> Write the business logic of our system into the entity classes. **All the logic our documents describe is coded now, in C#.** Do not leave any of it for a later phase, and do not leave empty or TODO methods.
+>
+> **Step 1: list the logic.** Go through our documents one file at a time and write `docs/design/logic-map.md`: a table with one row per piece of logic, and the columns source (`BR-n`, `FR-n.m`, or use case and step), what it does, class, method, status. Take it from:
+>
+> - `docs/00b-business-rules.md`: every rule.
+> - `docs/00-requirements.md`: every calculation, limit, automatic action and report.
+> - `docs/00e-use-cases.md`: pre-conditions, alternates and exceptions, and every action that changes more than one entity.
+> - `docs/00c-user-stories.md`: the acceptance criteria that add a condition not listed yet.
+> - `docs/00a-data-dictionary.md`: one row per entity for its field checks (required, format, allowed values, unique).
+>
+> Read `docs/org-analysis/03-problems.md` and `docs/org-analysis/04-business-processes.md` first, to understand what the system has to achieve. Leave out plain CRUD and requirements marked `Won't`. If one of these files is missing, stop and tell me: it comes from step 2.1.
+>
+> If a rule cannot be coded because a number or a decision is missing, collect these questions and ask me all of them together at the end of this step. If there are none, continue to step 2 without waiting.
+>
+> **Step 2: write the code**, one class at a time, updating the status column after each class. If we have to continue in a new session, continue from the first row that is not done.
+>
+> - Every piece of logic is a method of the entity class it belongs to. No service classes. An action that changes several entities goes in the class of the entity the use case is about. Put the source in a comment above the code (`// BR-7`).
+> - **Field checks:** a static method `validateXyz(...)` per entity, called before creating or updating. It returns a Hebrew message describing the problem, or `null` if everything is valid.
+> - **Actions** (approve, cancel, assign, close and so on): one method per action, named after the verb. It checks **all** the conditions before it changes anything, and returns a Hebrew message if one fails, or `null` on success. A status changes only inside these methods. We have no state diagram yet: code the status changes our documents describe, and do not invent statuses or transitions.
+> - **Calculations and reports:** computed in C# over the `Program` lists. A report is a static method that takes the filters as parameters and returns the list of result rows.
+> - **Stored procedures only save and load.** Use the CRUD procedures we already have. Do not write calculations, conditions, `GROUP BY` or multi-table updates in SQL.
+> - **Actions that save more than one row must succeed or fail together.** Add a method `execute_transaction(List<SqlCommand>)` to `SQL_CON`: it runs all the commands on one connection inside one `SqlTransaction`, commits at the end, rolls back on any error, shows one message only, and returns `true` or `false`. To use it, separate building the command from running it in `createXyz`, `updateXyz` and `deleteXyz`. A new object that is part of such an action is constructed with `is_new = false` and an ID from `getNextXyzId()`. Add it to its `Program` list only after the commit; if the transaction fails, restore the previous values of the objects you changed.
+> - **Actions started by time** (reminders, expiry, automatic closing): write the method and call it from `Program` after `initLists()`, so it runs every time the application starts.
+> - **Data from an external system:** one method that stands for the call and returns sample data. Mark it in the table.
+>
+> **Step 3: check.** Build and fix the errors. If panels already exist, update them to call the new methods instead of checking rules themselves. Add one line to the document map in `CLAUDE.md`: `docs/design/logic-map.md` says which method implements each rule. Then report: how many rows are in the table, how many are done, and every `BR-n` that has no method, with the reason.
+
+**זה ה-Prompt הארוך בשיעור.** אם Claude נעצר באמצע או שהמכסה נגמרה, פתחו Session חדש והדביקו את אותו Prompt: הוא ימשיך מהשורה הראשונה בטבלה שעוד לא סומנה.
+
+**כבר עברתם את שלב 5, ואולי גם את שלב 6?** הריצו את ה-Prompt הזה עכשיו. הוא עומד בפני עצמו, וגם מעדכן מסכים קיימים.
+
+#### בדיקה
+
+פתחו את `docs/design/logic-map.md`. זו רשימת הלוגיקה של המערכת שלכם, והמקום שבו רואים אם משהו נשמט:
+
+- **כיסוי:** לכל `BR-n` במסמך שלכם יש שורה, ולכל שורה יש מתודה. חוק בלי מתודה צריך סיבה שאתם מסכימים איתה.
+- **נכונות:** בחרו שלושה חוקים חשובים, פתחו את המתודה והשוו למסמך: המספרים, הכיוון של ההשוואה (״לפחות״ מול ״יותר מ״), ומה קורה כשהתנאי לא מתקיים.
+- **חישוב אחד ביד:** בחרו חישוב או דוח, חשבו את התוצאה מנתוני הדמה ובקשו מ-Claude להראות מה המתודה מחזירה.
+- **קודם בודקים, אחר כך משנים:** בפעולה שנוגעת בכמה ישויות, כל התנאים נבדקים לפני השינוי הראשון, והשמירה עוברת דרך `execute_transaction`.
+- **אין לוגיקה ב-SQL:** הקובץ `stored_procedures.sql` נשאר עם פעולות CRUD בלבד.
+
+מצאתם חוק שמומש לא נכון? הפנו את Claude למקור:
+
+> `BR-n` says [the rule, in our words]. The method `<Class>.<method>` does [what it does]. Fix the method and check that no other method repeats the mistake.
 
 ### שלב 5.5: עיצוב ויצירת מסך הכניסה
 
@@ -1016,6 +1069,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > Add a short "Entry Flow" section to `CLAUDE.md` documenting the design you chose, including the list of credential-holding entities and which home each routes to.
 
 בדקו לפני שממשיכים:
+
 - זיהוי השחקנים תואם לדיאגרמת ה-UC (לא הומצאו שחקנים, ולא פוספסו).
 - מסך הבית של כל תפקיד מציג רק את ה-UC שאותו תפקיד באמת מבצע. אמתו מול דיאגרמת ה-UC שלכם.
 - ההתחברות (אם קיימת) מאמתת מול הישות הנכונה (`UserProfile` ללקוחות, `Employee` לעובדים, או מה שהעיצוב שלכם מגדיר).
@@ -1028,11 +1082,11 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 - **לוגיקת הרשאות מלאה**: מסך ההתחברות שנוצר בשלב 5.5 מאמת מול הרשימות בזיכרון בלבד. הצפנת סיסמאות, ניהול Session ונעילת חשבון הם NFR ולא Use Case, ולפי `PATTERNS.md` הם תוצר טכני שמתווסף בהמשך.
 - **מסכים מרובי ישויות** (למשל מסך שמציג לקוח יחד עם ההזמנות שלו): שייכים לשלב 6.
-- **דוחות**: הם קוראים ל-Stored Procedures של דוחות שתכתבו בשלב מאוחר יותר, יחד עם מסך הדוח עצמו.
+- **מסכי הדוחות**: החישוב של כל דוח כבר כתוב כמתודה משלב 5.4. המסך שמציג אותו נבנה בשלב 8.
 
 **נקודת Commit:** בצעו commit לכל קובצי ה-C# החדשים:
 
-> Commit all the C# project files (scaffold, DB connection, entity classes, entry flow) with the commit message "Phase 5: C# scaffold, entity classes and entry flow", then push to our group repo with `git push origin main`. Make sure `bin/`, `obj/` and `app.config` with a real password are not being committed; add them to `.gitignore` if they are. If the push is rejected, pull first, help me resolve any conflict, and push again.
+> Commit all the C# project files (scaffold, DB connection, entity classes with the business logic, entry flow) and `docs/design/logic-map.md` with the commit message "Phase 5: C# scaffold, entity classes, business logic and entry flow", then push to our group repo with `git push origin main`. Make sure `bin/`, `obj/` and `app.config` with a real password are not being committed; add them to `.gitignore` if they are. If the push is rejected, pull first, help me resolve any conflict, and push again.
 
 עכשיו כל חברי הצוות יכולים לבצע `git pull` ולבנות את אותו פרויקט אצלם.
 
@@ -1062,17 +1116,20 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > For every entity in `CLAUDE.md` that has a CRUD use case in our scope, generate its panel `<EntityName>Panel.cs` (UserControl + Designer + resx): a list view of all rows, fields to view/edit one row, Save / Update / Delete / Back buttons, Hebrew UI text. For each:
 >
 > - Follow the CRUD panels in `cloned/example_project/` exactly: event-handler shape, Designer.cs structure, RTL settings, return-to-home mechanism.
-> - Before saving, validate the input against `docs/00a-data-dictionary.md`: required fields, formats, allowed values and unique fields, each with a clear Hebrew message.
+> - Before saving, call the entity's `validateXyz(...)` method and show the Hebrew message it returns. Do not write rules or calculations in the panel: they are already in the entity classes (`docs/design/logic-map.md` lists every method).
+> - The status field is read-only. For every action method of the entity that this actor performs (approve, cancel, assign and so on), add a button with a Hebrew verb. It calls the method, shows the message if the action was refused, and refreshes the list.
+> - Calculated values are shown by calling the method that computes them.
 > - Wire each button to the entity's `createXyz / updateXyz / deleteXyz` methods. If an entity class is missing, generate `<EntityName>.cs` first, following the same pattern as the existing entity classes, and add its static list to `Program.cs` in the load order documented in `CLAUDE.md`.
 > - Wire each panel under the role home panel whose actor owns that UC (read `docs/00e-use-cases.md` and the "Entry Flow" section in `CLAUDE.md`), replacing that home's TODO placeholder button with `mainForm.showPanel(new <EntityName>Panel())`. The Back button returns to that role's home.
 >
-> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which business rules (`BR-n`) from `docs/00b-business-rules.md` concern these entities and are not enforced yet.
+> Report at the end which panels (and any entity classes) you generated, which role home each panel was wired under, and which methods in `docs/design/logic-map.md` no screen calls yet (reports and multi-entity use cases get their screens later).
 
 אם Claude הבין את התבנית לא נכון, השגיאה מתפשטת לכל המסכים. לכן ההרצה והבדיקה שאחרי חשובות.
 
 ### שלב 6.2: הריצו ב-Visual Studio
 
 הבנייה נשארת אצל Claude, אבל את האפליקציה מריצים מ-Visual Studio: `File → Open → Project/Solution`, ובוחרים את קובץ ה-`.sln` שבשורש הפרויקט. לחצו F5 ועברו את המסלול:
+
 1. מסך ההתחברות מופיע. התחברו כמשתמש בדיקה של אחד התפקידים.
 2. מסך הבית הנכון נפתח עבור אותו תפקיד.
 3. לחצו על כפתור של מסך CRUD. המסך נפתח.
@@ -1094,6 +1151,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 - **מחלקות הישויות:** לכל ישות שקיבלה מסך יש גם קובץ `<Entity>.cs` ורשימה סטטית ב-`Program.cs`,
   וסדר הטעינה ב-`initLists()` עדיין תואם ל-`CLAUDE.md` (ישויות בסיס קודם, מחלקות קישור אחרונות).
 - **כפתורים:** מטפלי האירועים קוראים למתודות הישות, ולא ל-placeholders.
+- **חוקים:** נסו להפר שניים-שלושה חוקים עסקיים דרך הממשק. ההודעה בעברית מופיעה, ובבסיס הנתונים לא השתנה כלום.
 - **בנייה:** קומפילציה נקייה, בלי אזהרות חדשות מעבר ל-CA1416 (שעדיין מושתקת).
 - **סריקה ויזואלית:** לכל מסך: F5 ← התחברו כשחקן הרלוונטי ← היכנסו למסך ← ודאו שהתוויות בעברית נראות נכון (יישור לימין, בלי `?????`), שתצוגת הרשימה מציגה נתונים אמיתיים מנתוני הדמה, ושהכפתורים קיימים.
 - **בדיקת חיווט מדגמית:** צרו שורה, עדכנו שורה, מחקו שורה, בשניים-שלושה מסכים. אם שלוש הפעולות עובדות על ישות בסיס ועל מחלקת קישור, סביר מאוד שהשאר תקינים.
@@ -1105,11 +1163,14 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 ### מה עדיין לא הושלם אחרי שלב 6
 
-- **מתודות מעבר מצבים** לישויות עם מכונות מצבים (למשל לוגיקת ביטול / ביטול מאוחר / קידום מרשימת המתנה של `Registration`). מסך ה-CRUD מטפל רק ב-create/update/delete בסיסיים; מעברי המצבים הם מתודות ו-Stored Procedures נפרדים.
-- **‏UC של דוחות** (נוכחות חודשית, הכנסה חודשית וכו׳). הם קוראים ל-Stored Procedures מרובי טבלאות ויש להם מסכים לקריאה בלבד, צורה שונה מ-CRUD.
-- **תרחישים חוצי ישויות** (למשל "הרשמה לשיעור" נוגעת ב-Registration + ScheduleSlot + CustomerSubscription בטרנזקציה אחת).
+הלוגיקה כבר בקוד. מה שנשאר הוא בעיקר מסכים:
 
-אלה "30% הנותרים" של פרויקטי סטודנטים אמיתיים: מתבצעים בזמנכם החופשי אחרי השיעור, עם Claude כסוכן. השיעור עצמו מסתיים כאן.
+- **תרשימי המצבים** (שלב 7): כשיהיו מוכנים, משווים אותם למתודות הקיימות ומשלימים מה שחסר.
+- **מסכי הדוחות** (שלב 8): החישוב כבר כתוב, וחסר המסך שמציג אותו.
+- **מסכים לתרחישים שנוגעים בכמה ישויות** (שלב 9): הפעולה כבר כתובה, וחסר המסך שמפעיל אותה.
+- **ליטוש הממשק** (שלב 10).
+
+את אלה עושים אחרי השיעור, עם אותם Prompts. השיעור עצמו מסתיים כאן.
 
 **נקודת Commit:** בצעו commit לכל המסכים החדשים:
 
@@ -1130,13 +1191,13 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 **לא נלמד בשיעור.** מבצעים אותו כשתרשימי המצבים של חלק ג׳ מוכנים.
 
-**מה השלב הזה עושה:** מתרגם את דיאגרמות המצבים שלכם לקוד, הדבר הראשון בפרויקט
-שאינו CRUD.
+**מה השלב הזה עושה:** מיישר את הקוד לפי תרשימי המצבים שלכם. שינויי הסטטוס שהופיעו במסמכים
+כבר כתובים כמתודות משלב 5.4; עכשיו יש תרשים, והוא הקובע.
 
-**בסיום השלב יהיה לכם:** מתודות מעבר עם תנאי שמירה, Stored Procedures טרנזקציוניים,
-וכפתורי פעולה בממשק במקום כפתור Update גנרי.
+**בסיום השלב יהיה לכם:** מתודה לכל מעבר בתרשים, עם תנאי השמירה והפעולות שלו, וכפתור פעולה
+לכל מעבר שמשתמש מפעיל.
 
-זה הדבר הראשון בפרויקט שלכם ש**אינו CRUD**. ציירתם דיאגרמות מצבים בעיצוב: כל מצב, כל מעבר, כל תנאי שמירה. השלב הזה מתרגם אותן לקוד, כך שהדיאגרמות מפסיקות להיות תיעוד והופכות ללוגיקה עצמה.
+ציירתם תרשימי מצבים: כל מצב, כל מעבר, כל תנאי שמירה. השלב הזה מוודא שהקוד עושה בדיוק את מה שהתרשים אומר, כך שהתרשים מפסיק להיות תיעוד והופך ללוגיקה עצמה.
 
 ### למה מכונות מצבים ראויות לשלב משלהן
 
@@ -1190,34 +1251,36 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 
 אם בפרויקט שלכם יש רק ישות אחת עם מצבים (מקרה נפוץ), השלב הזה טריוויאלי. אם יש יותר מאחת, התחילו עם זו שהמעברים שלה נוגעים בהכי מעט ישויות אחרות.
 
-### שלב 7.3: יצירת מתודות המעבר וה-Stored Procedures יחד
+### שלב 7.3: יישור המתודות לפי התרשים
 
-> For `<EntityName>`, read `docs/design/state-diagram-<EntityName>.md` and enumerate the state transitions for this entity. Then generate the transition methods on the entity class and the matching stored procedures.
+> For `<EntityName>`, compare `docs/design/state-diagram-<EntityName>.md` with the methods that already exist in `<EntityName>.cs` (they were written in step 5.4 and are listed in `docs/design/logic-map.md`). The diagram is the reference.
 >
-> For each transition:
+> First show me a table: every transition in the diagram, the method that implements it, and whether the source state, the guard and the actions match, differ or are missing. Also list every status change in the code that the diagram does not show, and ask me what to do with it. Wait for my answer.
 >
-> - Method on the entity class named after the domain verb (`cancel()`, `lateCancel()`, `promoteFromWaitlist()`), NOT `update(...)`. Encode the guard inline, with a comment naming the business rule it enforces (`BR-n`, from `docs/00b-business-rules.md`); if the guard fails, throw or return false with a Hebrew message the UI can show.
-> - Matching stored procedure (`sp_<entity>_<verb>`) that updates the state column and applies any side effects in other tables, all inside a `BEGIN TRAN ... COMMIT TRAN` block with `ROLLBACK` on error. This is the first time we use transactions; do it explicitly.
-> - In-memory list updates that mirror the DB changes (so the running app sees consistent state without reloading).
+> Then fix the code so that every transition has one method:
 >
-> Append the SPs to `scripts/stored_procedures.sql` and run them against the DB via the mssql MCP. Then add the methods to the entity class.
+> - The method is named after the domain verb (`cancel()`, `lateCancel()`, `promoteFromWaitlist()`), NOT `update(...)`.
+> - It first checks that the object is in the transition's source state and that the guard holds, with the `BR-n` in a comment. If not, it changes nothing and returns a Hebrew message.
+> - It then changes the status and performs the transition's action and the exit and entry actions of the states.
+> - Everything is written in C#. Save through the existing CRUD stored procedures, and when more than one row changes use `execute_transaction` in `SQL_CON`, so that everything is saved or nothing is. Do not add stored procedures with logic. Update the `Program` lists only after the save succeeded.
 >
-> Do not change any existing CRUD methods (`create*`, `update*`, `delete*`); state transitions are new methods alongside them.
+> Update `docs/design/logic-map.md`, build, and fix any errors.
 
 ### שלב 7.4: בדיקת קוד מכונת המצבים
 
 התמקדו בשגיאות השקטות:
 
-- **תנאי שמירה קיימים ונכונים.** לכל מעבר שאמור להיות לו תנאי שמירה, יש אחד. ביטול מאוחר באמת בודק את גבול 24 השעות, ולא רק סומך על הקורא.
-- **תופעות לוואי אטומיות.** כל Stored Procedure של מעבר משתמש ב-`BEGIN TRAN ... COMMIT TRAN`. אם שחרור המקום או החזר הקרדיט נכשל, גם שינוי המצב מתבטל.
-- **אין שינויי מצב דרך `update<Entity>(...)`.** עדכון ה-CRUD הגנרי לא אמור לגעת בעמודת המצב. שינויי מצב עוברים אך ורק דרך מתודות המעבר הייעודיות. (אם לא תאכפו את זה, מישהו בסוף יבצע `reg.update(status='Cancelled')` ויעקוף בשקט כל תנאי שמירה.)
-- **הרשימה בזיכרון משקפת את בסיס הנתונים.** אחרי מעבר, מצב הישות ב-`Program.<entity>s` תואם למה שבבסיס הנתונים. דרך קלה לבדוק: הריצו SELECT על השורה דרך ה-MCP אחרי מעבר שבוצע מהממשק.
+- **תנאי שמירה קיימים ונכונים.** לכל מעבר עם תנאי בתרשים, המתודה בודקת אותו בעצמה. ביטול מאוחר באמת בודק את גבול 24 השעות, ולא סומך על המסך שקרא לו.
+- **מצב המקור נבדק.** אי אפשר לבטל הרשמה שכבר בוטלה, גם אם המסך הציג כפתור.
+- **הכול או כלום.** מעבר שמשנה כמה שורות נשמר דרך `execute_transaction`. אם שחרור המקום או החזר הקרדיט נכשל, גם שינוי המצב לא נשמר.
+- **אין שינויי מצב דרך עדכון רגיל.** שום מסך לא משנה את הסטטוס ישירות. שינויי מצב עוברים אך ורק דרך מתודות המעבר.
+- **הרשימה בזיכרון תואמת לבסיס הנתונים.** הריצו SELECT על השורה דרך ה-MCP אחרי מעבר שבוצע מהממשק, והשוו למה שמוצג במסך.
 
-### שלב 7.5: חיבור כפתורי ממשק שמפעילים מעברים, לא עדכוני CRUD
+### שלב 7.5: כפתור לכל מעבר
 
-פתחו את מסך ה-CRUD הרלוונטי לישות עם המצבים. החליפו את כפתור ה-"Update" או ה-"Save" הגנרי ב**כפתורי פעולה**, אחד לכל מעבר שמופעל על ידי משתמש.
+המסכים משלב 6 כבר כוללים כפתורי פעולה. עכשיו מוודאים שהם תואמים לתרשים:
 
-> On `<EntityName>Panel.cs`, replace the generic Update button with verb buttons matching the user-triggered state transitions for this entity (read `docs/design/state-diagram-<EntityName>.md` to enumerate them): one button per transition, Hebrew label describing the verb. Each button calls the corresponding transition method on the entity, handles guard failures by showing the Hebrew error message in a `MessageBox`, and refreshes the list view on success.
+> On `<EntityName>Panel.cs`, make the action buttons match `docs/design/state-diagram-<EntityName>.md`: one button per transition that a user triggers, with a Hebrew verb, and no control that edits the status directly. Enable a button only when the selected row is in the transition's source state. Each button calls the transition method, shows the Hebrew message if the transition was refused, and refreshes the list on success. Remove buttons that no longer match a transition.
 
 חלק מהמעברים מופעלים על ידי המערכת (`promoteFromWaitlist` רץ כשמתפנה מקום, לא מכפתור): אלה לא מקבלים כפתורים בממשק; קוראים להם ממתודות מעבר אחרות.
 
@@ -1237,96 +1300,85 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 > 2. After I trigger the transition through the UI, SELECT them again.
 > 3. Compare and confirm both the state change and every documented side effect happened.
 
-אם ההפרש לא תואם לדיאגרמת המצבים, המעבר באגי. תקנו את המתודה או את ה-Stored Procedure ובדקו שוב.
+אם ההפרש לא תואם לדיאגרמת המצבים, המעבר באגי. תקנו את המתודה ובדקו שוב.
 
 ### מה בכוונה לא נכלל בשלב 7
 
-- **‏UC של דוחות** (נוכחות חודשית, הכנסה חודשית): צורה שונה, ומקבלים שלב משלהם אם תגיעו לשם.
-- **תרחישים חוצי אגרגטים** (למשל פעולת משתמש אחת שעוברת דרך כמה מכונות מצבים בישויות שונות): נדיר בפרויקטי סטודנטים; טפלו לפי מקרה.
+- **מסכי הדוחות**: שלב 8.
+- **מסכים לתרחישים שנוגעים בכמה ישויות**: שלב 9.
 
 ---
 
-## שלב 8: דוחות (שיעורי בית)
-
-**לא נלמד בשיעור.** אותו מבנה כמו שלבי השיעור, מתועד כאן כדי שתוכלו לבצע אותו בעצמכם.
-
-**מה השלב הזה עושה:** בונה מסכים לקריאה בלבד עם נתונים מצטברים, צורה שונה לגמרי מ-CRUD.
-
-**בסיום השלב יהיה לכם:** דוח עובד עם מסננים, שמבוסס על Stored Procedure עם `JOIN` ו-`GROUP BY`.
-
-לדוחות יש צורת ממשק שונה מ-CRUD: קריאה בלבד, עם פרמטרים (טווחי תאריכים, מסננים, רשימות נפתחות), והנתונים שהם מציגים **מצטברים** (ספירות, סכומים, אחוזים, קיבוצים), ולא שורות גולמיות. ה-Stored Procedure שמאחורי דוח משתמש ב-`JOIN`, ב-`GROUP BY` ובפונקציות חלון, ולא ב-SELECT מטבלה יחידה. במסך יש מסננים למעלה וטבלת תוצאות מתחת, בלי כפתורי Save/Update/Delete.
-
-### שלב 8.1: איתור ה-UC של דוחות בהיקף שלכם
-
-> Read `docs/00e-use-cases.md` and `docs/00-requirements.md` (or wherever your reports are specified). List every UC whose primary actor is a manager/admin and whose behavior is "view summarized data over some range." For each, name: the input parameters (date range, filter values), the columns shown in the output, and any grouping or aggregation rules.
-
-בדקו את הרשימה מול כוונת הקבוצה שלכם. בחרו את הדוח הפשוט ביותר למימוש ראשון.
-
-### שלב 8.2: יצירת ה-Stored Procedure של הדוח
-
-> Generate `sp_<reportName>` and append it to `scripts/stored_procedures.sql`, then run it via the mssql MCP. The SP takes the report's input parameters (use sensible SQL types: `DATETIME2` for dates, `NVARCHAR` for filter strings, etc.) and returns the aggregated rows defined in Step 8.1's inventory. Use `JOIN` / `GROUP BY` as needed. Hebrew column aliases where the output is user-facing.
->
-> Before running, show me the SP and let me review the joins and groupings.
-
-### שלב 8.3: יצירת מסך הדוח
-
-> Generate `<ReportName>Panel.cs` (+ Designer + resx), a read-only panel with: filter controls at the top matching the SP's input parameters (DateTimePickers, ComboBoxes, etc.), a "Generate" button, and a DataGridView below. On click, the panel calls the report SP with the user-entered parameters and binds the result set to the grid. RTL layout. Hebrew labels. No Save/Update/Delete buttons; this is read-only.
->
-> Wire the panel into the appropriate manager role home (replacing a TODO button if one exists for this report).
-
-### שלב 8.4: אימות הדוח
-
-הריצו אותו דרך הממשק. בדקו כמה שורות ידנית:
-- בחרו שורה אחת מפלט הדוח.
-- חזרו לנתוני המקור דרך ה-MCP (`SELECT * FROM <table> WHERE <criteria>`) וודאו ידנית שהחישוב המצטבר תואם.
-
-אם המספרים שגויים, הבאג כמעט תמיד נמצא ב-`GROUP BY` או ב-`JOIN` של ה-Stored Procedure. בקשו מ-Claude לגזור מחדש את ה-Stored Procedure מהדרישות ולהשוות לגרסה שהוא ייצר.
-
----
-
-## שלב 9: תרחישי UC מורכבים (שיעורי בית)
+## שלב 8: מסכי הדוחות (שיעורי בית)
 
 **לא נלמד בשיעור.** מתועד כאן כדי שתוכלו לבצע אותו בעצמכם.
 
-חלק מה-UC הם **טרנזקציות מתוזמרות**: פעולת משתמש אחת שנוגעת בכמה ישויות באופן אטומי. "הרשמה לשיעור" היא הדוגמה הקלאסית: היא מפחיתה קרדיטים ב-`CustomerSubscription`, מגדילה את `registrationCount` ב-`ScheduleSlot`, יוצרת שורת `Registration`, ומפעילה התראה. כל הארבע קורות, או שאף אחת לא.
+**מה השלב הזה עושה:** בונה מסכים לקריאה בלבד מעל החישובים שכבר נכתבו ב-C# בשלב 5.4.
 
-המבנה דומה למעבר במכונת מצבים (שלב 7), אבל ברמת ה-UC ולא קשור למחזור החיים של ישות בודדת. תשתמשו שוב באותה משמעת טרנזקציות.
+**בסיום השלב יהיה לכם:** דוח עובד עם מסננים, שהחישוב שלו כולו בקוד.
 
-### שלב 9.1: איתור התרחישים המורכבים
+לדוחות יש צורת ממשק שונה מ-CRUD: קריאה בלבד, עם פרמטרים (טווחי תאריכים, מסננים, רשימות נפתחות), והנתונים שהם מציגים **מצטברים** (ספירות, סכומים, אחוזים, קיבוצים), ולא שורות גולמיות. במסך יש מסננים למעלה וטבלת תוצאות מתחת, בלי כפתורי Save/Update/Delete.
 
-> Read `docs/00e-use-cases.md` and `docs/00b-business-rules.md`, and list every UC whose main scenario touches more than one entity in a single user action. For each, name: the entities involved, the operation on each, the order they must happen in, and any guards (preconditions that must be true before any side effect fires), with the `BR-n` behind each guard.
+**החישוב נשאר ב-C#.** לפי דרישות חלק ג׳, גם האגרגציות של דוח מורכב מתבצעות בקוד בלבד. לא כותבים Stored Procedure עם `GROUP BY`.
+
+### שלב 8.1: איתור הדוחות והמתודות שלהם
+
+> Read `docs/design/logic-map.md`, `docs/00e-use-cases.md` and `docs/00-requirements.md`, and list every report in our system. For each, name: the actor, the input parameters (date range, filter values), the columns shown, the grouping and the calculations, and the C# method that computes it. If a report has no method yet, or the method does not compute everything the requirement asks for, complete it in C# over the `Program` lists, following the rules of the other methods.
+
+בדקו את הרשימה מול כוונת הקבוצה שלכם. בחרו את הדוח הפשוט ביותר למסך הראשון.
+
+### שלב 8.2: יצירת מסך הדוח
+
+> Generate `<ReportName>Panel.cs` (+ Designer + resx), a read-only panel with: filter controls at the top matching the report method's parameters (DateTimePickers, ComboBoxes, etc.), a "Show report" button (label in Hebrew), and a DataGridView below. On click, the panel calls the report method in the entity class and binds the result to the grid. No calculations in the panel and no new stored procedures. RTL layout. Hebrew labels. No Save/Update/Delete buttons; this is read-only.
 >
-> Distinguish these from simple CRUD UCs (touch one entity) and state-machine transitions (touch one entity's state column plus minor side effects).
+> Wire the panel into the home panel of the actor who uses this report (replacing a TODO button if one exists for it).
+
+### שלב 8.3: אימות הדוח
+
+הריצו אותו דרך הממשק. בדקו כמה שורות ידנית:
+
+- בחרו שורה אחת מפלט הדוח.
+- חזרו לנתוני המקור דרך ה-MCP (`SELECT * FROM <table> WHERE <criteria>`) וודאו ידנית שהחישוב המצטבר תואם.
+
+אם המספרים שגויים, הבאג נמצא במתודת החישוב. הפנו את Claude לדרישה ולשורה שבדקתם, ובקשו ממנו לתקן את המתודה.
+
+---
+
+## שלב 9: מסכים לתרחישים מורכבים (שיעורי בית)
+
+**לא נלמד בשיעור.** מתועד כאן כדי שתוכלו לבצע אותו בעצמכם.
+
+חלק מה-UC נוגעים בכמה ישויות בפעולת משתמש אחת. "הרשמה לשיעור" היא הדוגמה הקלאסית: היא מפחיתה קרדיטים ב-`CustomerSubscription`, מגדילה את `registrationCount` ב-`ScheduleSlot` ויוצרת שורת `Registration`. כל אלה קורים, או שאף אחד לא.
+
+הפעולות עצמן כבר כתובות ב-C# משלב 5.4. בשלב הזה בודקים אותן ובונים להן מסך.
+
+### שלב 9.1: איתור התרחישים והמתודות שלהם
+
+> Read `docs/design/logic-map.md` and `docs/00e-use-cases.md`, and list every use case whose main flow changes more than one entity in a single user action. For each, name: the C# method that performs it, the entities it changes, the conditions it checks with the `BR-n` behind each, and the panel that calls it, if there is one.
+>
+> Then check each method against the use case: every condition is checked before anything changes, every change in the main flow is there, the save goes through `execute_transaction`, and every exception in the use case has a Hebrew message. Show me what is missing and fix it in C#.
 
 ### שלב 9.2: בחרו קודם את ה-UC המרכזי ביותר
 
 "התרחיש הראשון שרץ מקצה לקצה" צריך להיות זה שמפעיל את החלק הגדול ביותר של התחום שלכם: בדרך כלל הפעולה הנפוצה ביותר של השחקן הראשי. ברגע שהוא עובד, השאר עוקבים אחר אותה תבנית.
 
-### שלב 9.3: יצירת ה-Stored Procedure המתזמר
+### שלב 9.3: חיבור הממשק לתרחיש
 
-> Generate `sp_<flowName>` and append to `scripts/stored_procedures.sql`. The SP takes the operation's inputs as parameters, validates every guard (returns an error code or `RAISERROR` if any fails), then performs every entity update inside a single `BEGIN TRAN ... COMMIT TRAN` block with `ROLLBACK` on any error.
->
-> Before running, show me the SP. I want to verify: every guard is enforced; the order of operations is correct; nothing is left for the application code to "remember" to do.
+> Build the screen for the use case `<UC name>`: follow its main flow in `docs/00e-use-cases.md`, and look at the PDF pages of its screens listed there. Gather the user's input, call the existing method, show a Hebrew success message or the message the method returned, and refresh any visible lists so the change is immediately visible. No rules or calculations in the panel. Wire it under the home panel of the actor who performs this use case.
 
-### שלב 9.4: יצירת המתודה המתזמרת בישות המקור
+### שלב 9.4: הריצו את התרחיש מקצה לקצה
 
-> Add a domain-verb method to the originating entity (e.g., `UserProfile.registerForClass(slotId)`). The method calls the SP, on success updates the in-memory state of every affected entity (`Program.Registrations` adds the new row, the affected `ScheduleSlot.registrationCount` increments, the affected `CustomerSubscription.remainingCredits` decrements), and on failure surfaces the SP's error message to the caller as a Hebrew string the UI can show.
+לכל תנאי (כל "מה אם זה נכשל"):
 
-### שלב 9.5: חיבור הממשק לתרחיש
-
-> Add a button/control on the relevant panel that triggers this flow. On click, gather user input (the slot to register for, etc.), call the orchestrating method, show a Hebrew success or failure message, and refresh any visible lists so the change is immediately visible.
-
-### שלב 9.6: הריצו את התרחיש מקצה לקצה
-
-לכל מקרה של תנאי שמירה (כל תרחיש של "מה אם זה נכשל"):
 1. הכינו את תנאי הקדם (למשל רוקנו את הקרדיטים במנוי).
 2. הפעילו את התרחיש דרך הממשק.
-3. ודאו: הודעת השגיאה הנכונה בעברית מופיעה, ו**לא קרה שום שינוי מצב חלקי בבסיס הנתונים** (הבדיקה החשובה ביותר: פתחו SSMS או השתמשו ב-MCP כדי לאמת).
+3. ודאו: הודעת השגיאה הנכונה בעברית מופיעה, ו**לא קרה שום שינוי חלקי בבסיס הנתונים** (הבדיקה החשובה ביותר: אמתו דרך ה-MCP).
 
 למקרה המוצלח:
+
 1. הכינו תנאי קדם תקינים.
 2. הפעילו את התרחיש.
-3. ודאו שכל העדכונים הצפויים קרו בבסיס הנתונים, שכל רשימה בזיכרון שהושפעה עקבית, ושהממשק משקף את המצב החדש.
+3. ודאו שכל העדכונים הצפויים קרו בבסיס הנתונים, ושהממשק משקף את המצב החדש.
 
 ---
 
@@ -1345,6 +1397,7 @@ Claude ישאל שאלות הבהרה לפני שיכתוב את `CLAUDE.md`. ז
 ### שלב 10.2: הזינו ל-Claude את חומרי הגלם
 
 ‏Claude מעצב טוב יותר כשהוא רואה מה אתם רוצים, ולא מה שיש לכם. תנו לו:
+
 - תיאור של התחום שלכם בשורה אחת ("אפליקציה לניהול סטודיו פילאטיס, אווירה אינטימית של קבוצות קטנות, קהל היעד נשים, צבעי המותג חמים ונשיים").
 - צילום מסך של המסך הנוכחי (גררו לתוך שיחת Claude Code: הוא יודע לקרוא תמונות).
 - ה-wireframe המתאים מתוך `order_management_use_case_diagram.html` (או מחלון ה-UC שלכם), אם קיים.
