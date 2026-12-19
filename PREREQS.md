@@ -58,7 +58,7 @@ dir: rtl
 
 האפליקציה שנבנה בשיעור היא אפליקציית Windows Forms, ו-Visual Studio ו-SSMS קיימים רק ל-Windows. על Mac היא לא תיבנה ולא תרוץ. לכן על Mac מתקינים **Windows בתוך מכונה וירטואלית (VM)**, ועושים בתוכה את **כל** ההכנה ואת **כל** השיעור, לפי ההוראות ל-Windows שבהמשך המסמך. גם VSCode ו-Claude Code מותקנים בתוך ה-VM, לא על ה-Mac.
 
-**לפני שמתחילים, בדקו את ה-Mac שלכם:** תפריט Apple ← **About This Mac**.
+**לפני שמתחילים, בדקו את ה-Mac שלכם:** תפריט Apple ‏←‏ **About This Mac**.
 
 - **זיכרון (Memory):** צריך **16GB לפחות**. עם 8GB ה-VM איטי מדי לשיעור: עבדו על המחשב של חבר קבוצה עם Windows.
 - **דיסק:** כ-**80GB פנויים**.
@@ -99,7 +99,7 @@ dir: rtl
 | חיפוש בטקסט | ‏`Ctrl+F` | ‏`Control+F` |
 | חלון הפקודות של VSCode | ‏`Ctrl+Shift+P` | ‏`Control+Shift+P` |
 | התוספים של VSCode | ‏`Ctrl+Shift+X` | ‏`Control+Shift+X` |
-| פתיחת PowerShell | מקש **Windows** ← `powershell` | מקש **Command** ← `powershell` (ב-VM הוא מקש ה-Windows) |
+| פתיחת PowerShell | מקש **Windows** ‏←‏ `powershell` | מקש **Command** ‏←‏ `powershell` (ב-VM הוא מקש ה-Windows) |
 
 ---
 
@@ -122,14 +122,14 @@ dir: rtl
 
 1. היכנסו ל-<https://claude.ai>.
 2. הירשמו או התחברו.
-3. פרופיל ← **Upgrade** ← **Pro** (מספיק) או **Max** (מגבלות גבוהות יותר).
+3. פרופיל ‏←‏ **Upgrade** ‏←‏ **Pro** (מספיק) או **Max** (מגבלות גבוהות יותר).
 4. השלימו את התשלום.
 
 ## א3. תוסף Claude Code והתחברות
 
 1. ב-VSCode, פתחו Extensions‏ (Ctrl+Shift+X).
-2. חפשו **"Claude Code"** (מפורסם על ידי Anthropic) ← **Install**.
-3. פתחו את פאנל Claude Code (אייקון Claude בסרגל הצד, או Ctrl+Shift+P ← "Claude Code: Sign In").
+2. חפשו **"Claude Code"** (מפורסם על ידי Anthropic) ‏←‏ **Install**.
+3. פתחו את פאנל Claude Code (אייקון Claude בסרגל הצד, או Ctrl+Shift+P ‏←‏ "Claude Code: Sign In").
 4. התחברו עם **אותו חשבון** שבו רכשתם את מנוי ה-Pro/Max. אשרו בדפדפן כשתתבקשו.
 
 **אימות:** שלחו את ההודעה הבאה ב-Claude Code:
@@ -222,12 +222,12 @@ dir: rtl
 
 בפורטל של Azure‏ (portal.azure.com):
 
-1. שורת החיפוש העליונה ← **SQL databases** ← **+ Create**
+1. שורת החיפוש העליונה ‏←‏ **SQL databases** ‏←‏ **‎+ Create**
 2. **בראש העמוד מופיע באנר של הצעת החינם** ("Want to try Azure SQL Database for free?").
    לחצו **Apply offer**. ודאו שמופיע **"Free offer applied!"** לפני שממשיכים: זה מה שהופך
    את בסיס הנתונים לחינמי.
 3. מלאו:
-   - **Resource group:** לחצו "Create new" ← קראו לו `sad-groupname-rg`
+   - **Resource group:** לחצו "Create new" ‏←‏ קראו לו `sad-groupname-rg`
    - **Database name:** בחרו שם תיאורי (למשל `sharona_pilates`). **רשמו אותו.**
    - **Server:** לחצו "Create new":
      - **Server name:** חייב להיות ייחודי גלובלית, למשל `sad-groupname-sql`. זה יהפוך ל-`<servername>.database.windows.net`. **רשמו אותו.**
@@ -238,9 +238,9 @@ dir: rtl
      - לחצו **OK**.
    - **Compute + storage:** אחרי Apply offer הוא כבר מוגדר להצעת החינם. אל תשנו אותו.
    - אם מופיעה האפשרות **"Behavior when free limit reached"**, השאירו **Auto-pause the database until next month**: כך אף פעם לא תחויבו.
-4. **לשונית Networking:** Connectivity method: Public endpoint. הגדירו **"Allow Azure services and resources to access this server"** ← Yes.
-5. **Review + create** ← **Create**. המתינו כ-3 דקות.
-6. בסיום הפריסה לחצו **Go to resource** ← לחצו על קישור **שם השרת** ← **Networking** בסרגל הצד ← תחת Firewall rules לחצו **+ Add a firewall rule**: שם הכלל `allow-all`, ‏Start IP‏ `0.0.0.0`, ‏End IP‏ `255.255.255.255`. לחצו OK ואז **Save**.
+4. **לשונית Networking:** Connectivity method: Public endpoint. הגדירו **"Allow Azure services and resources to access this server"** ‏←‏ Yes.
+5. **Review + create** ‏←‏ **Create**. המתינו כ-3 דקות.
+6. בסיום הפריסה לחצו **Go to resource** ‏←‏ לחצו על קישור **שם השרת** ‏←‏ **Networking** בסרגל הצד ‏←‏ תחת Firewall rules לחצו **‎+ Add a firewall rule**: שם הכלל `allow-all`, ‏Start IP‏ `0.0.0.0`, ‏End IP‏ `255.255.255.255`. לחצו OK ואז **Save**.
 
 עכשיו יש בידיכם ארבעה ערכים לשיתוף עם חברי הצוות (שתפו בצ׳אט פרטי, **לעולם לא ב-git**):
 
@@ -448,7 +448,7 @@ SELECT @@VERSION;
 
 **רק חבר קבוצה אחד מבצע את זה.** הוא יהיה הבעלים של ה-repository.
 
-1. ב-GitHub לחצו על ה-**+** בפינה הימנית העליונה ← **New repository**
+1. ב-GitHub לחצו על ה-**+** בפינה הימנית העליונה ‏←‏ **New repository**
 2. **Repository name:** למשל `sad-groupname`
 3. סמנו **Private** (הפרויקט שלכם לא צריך להיות ציבורי)
 4. **אל תסמנו** "Add a README file": אתם כבר תעלו קבצים משלכם
@@ -493,8 +493,8 @@ SELECT @@VERSION;
 > ולא של חבר קבוצה אחר. זה מה שקובע את שם הכותב שיופיע לצד כל commit, וכך רואים
 > בהיסטוריה מי עשה מה. אם כולכם עובדים תחת אותו חשבון Claude, קל לפספס את זה.
 
-**אם אתם מעדיפים לעשות זאת ידנית:** פתחו PowerShell (מקש **Windows** ← הקלידו
-`powershell` ← **Enter**) והריצו:
+**אם אתם מעדיפים לעשות זאת ידנית:** פתחו PowerShell (מקש **Windows** ‏←‏ הקלידו
+`powershell` ‏←‏ **Enter**) והריצו:
 
 ```powershell
 winget install GitHub.cli
@@ -504,7 +504,7 @@ git config --global user.email "המייל שלכם ב-GitHub"
 gh auth status
 ```
 
-ב-`gh auth login` בחרו: **GitHub.com** ← **HTTPS** ← **Yes** (אימות עם פרטי ה-git) ←
+ב-`gh auth login` בחרו: **GitHub.com** ‏←‏ **HTTPS** ‏←‏ **Yes** (אימות עם פרטי ה-git) ‏←‏
 **Login with a web browser**. העתיקו את הקוד שמוצג, לחצו Enter, ואשרו בדפדפן.
 
 ---
@@ -532,10 +532,10 @@ gh auth status
 
 ## ד2. איך מייצאים נכון
 
-- **Word:** ‏File ← **Save As** (או Export ← Create PDF) ← בחרו `PDF` ברשימת סוגי הקובץ.
-  **אל** תשתמשו ב-`Print` ← "Microsoft Print to PDF" אם אפשר להימנע: הוא לפעמים מייצר עמודי תמונה.
-- **Google Docs:** ‏File ← Download ← **PDF Document**.
-- **Visual Paradigm:** ‏Project ← Export ← **PDF**.
+- **Word:** ‏File ‏←‏ **Save As** (או Export ‏←‏ Create PDF) ‏←‏ בחרו `PDF` ברשימת סוגי הקובץ.
+  **אל** תשתמשו ב-`Print` ‏←‏ "Microsoft Print to PDF" אם אפשר להימנע: הוא לפעמים מייצר עמודי תמונה.
+- **Google Docs:** ‏File ‏←‏ Download ‏←‏ **PDF Document**.
+- **Visual Paradigm:** ‏Project ‏←‏ Export ‏←‏ **PDF**.
 - **סריקה של תדפיס:** לא מתאים. מצאו את הקובץ המקורי.
 
 ## ד3. הביאו גם את קובץ המקור
@@ -606,10 +606,10 @@ gh auth status
 ## Visual Studio Community (2022 או 2026)
 
 **שתי הגרסאות עובדות.** אם כבר מותקנת אצלכם Visual Studio 2022 מקורס קודם, אין צורך לשדרג;
-רק ודאו שה-Workload‏ **‎.NET desktop development** מותקן (VS Installer ← Modify).
+רק ודאו שה-Workload‏ **‎.NET desktop development** מותקן (VS Installer ‏←‏ Modify).
 אם אין לכם Visual Studio בכלל, התקינו את Visual Studio 2026.
 
-<https://visualstudio.microsoft.com/downloads/> ← **Community**. במסך ה-Workloads, סמנו
+<https://visualstudio.microsoft.com/downloads/> ‏←‏ **Community**. במסך ה-Workloads, סמנו
 **‎.NET desktop development** (כולל את ה-‎.NET SDK ואת כלי ה-WinForms).
 אימות: `dotnet --list-sdks` מציג SDK בגרסה 8 ומעלה.
 
@@ -625,7 +625,7 @@ gh auth status
 winget install Microsoft.DotNet.DesktopRuntime.8
 ```
 
-או ידנית: <https://dotnet.microsoft.com/download/dotnet/8.0> ← תחת **"Run desktop apps"** ← **"Windows Desktop Runtime x64"**. אימות: `dotnet --list-runtimes` מציג `Microsoft.WindowsDesktop.App 8.x.x`.
+או ידנית: <https://dotnet.microsoft.com/download/dotnet/8.0> ‏←‏ תחת **"Run desktop apps"** ‏←‏ **"Windows Desktop Runtime x64"**. אימות: `dotnet --list-runtimes` מציג `Microsoft.WindowsDesktop.App 8.x.x`.
 
 > ‎.NET 8 יצא מתמיכה של מיקרוסופט בנובמבר 2026 (אין לו עוד עדכוני אבטחה). לפרויקט קורס שרץ
 > על המחשב שלכם זה לא משנה: הוא עדיין מותקן ועובד כרגיל.
@@ -633,7 +633,7 @@ winget install Microsoft.DotNet.DesktopRuntime.8
 ## SQL Server Express (רק במסלול החלופי)
 
 נדרש **רק** אם הקבוצה לא עובדת עם Azure. גרסה 2019 ומעלה:
-<https://www.microsoft.com/en-us/sql-server/sql-server-downloads> ← **Express** ← **Download now**.
+<https://www.microsoft.com/en-us/sql-server/sql-server-downloads> ‏←‏ **Express** ‏←‏ **Download now**.
 בחרו התקנת **Basic**. רשמו את שם ה-Instance. אם אתם ב-Azure, דלגו על זה לגמרי.
 
 אחרי ההתקנה יש להפעיל TCP/IP כדי ש-Claude Code יוכל להתחבר לבסיס הנתונים: ראו ג2-מ.
@@ -670,13 +670,13 @@ winget install astral-sh.uv
 
 | תסמין | סיבה סבירה | פתרון |
 |---|---|---|
-| ‏SSMS: "Cannot connect to `<server>`.database.windows.net" | כלל ה-Firewall לא נשמר | פורטל Azure ← SQL server ← Networking ← ודאו שכלל ה-Firewall‏ 0.0.0.0–255.255.255.255 קיים ונשמר |
+| ‏SSMS: "Cannot connect to `<server>`.database.windows.net" | כלל ה-Firewall לא נשמר | פורטל Azure ‏←‏ SQL server ‏←‏ Networking ‏←‏ ודאו שכלל ה-Firewall‏ 0.0.0.0–255.255.255.255 קיים ונשמר |
 | ‏Azure: הכול עובד מהבית ושום דבר לא מתחבר מהאוניברסיטה | פורט 1433 חסום ברשת הסטודנטים | זו לא תקלת MCP ולא תקלת Firewall. חברו את המחשב ל-hotspot מהטלפון: ראו ג2.5. אמתו עם `Test-NetConnection <servername>.database.windows.net -Port 1433` |
 | ‏Azure: אין באנר "Apply offer" ביצירת בסיס הנתונים | המנוי הוא Azure for Students Starter, או שכבר יש במנוי 10 בסיסי נתונים חינמיים | בדקו את שם המנוי ב-Subscriptions (ראו ג1); אם זה Starter, הירשמו ל-Azure for Students הרגיל |
 | ‏Azure: יצירת השרת נכשלת עם `RequestDisallowedByAzure` או הודעה שהאזור אינו מותר | המנוי מאפשר רק אזורים מסוימים, והאזור שבחרתם לא ביניהם | בדקו את האזורים המותרים (ראו ג2) וצרו את השרת שוב באחד מהם. אם הרשימה ריקה, פתחו פנייה לתמיכה של Azure, או שחבר קבוצה אחר ייצור את בסיס הנתונים במנוי שלו |
 | שלב 2 (חילוץ ה-PDF) נמשך שעה ויותר | ל-PDF אין שכבת טקסט: Claude מסתכל על כל עמוד כתמונה | ייצאו את ה-PDF מחדש מקובץ ה-Word המקורי, או תנו ל-Claude את ה-`.docx` עצמו. ראו חלק ד׳ |
 | ‏Azure: "Login failed for user '`<username>`'" | שם משתמש או סיסמה שגויים | הזינו מחדש; שם המשתמש **אינו** המייל שלכם ב-Azure: הוא ה-SQL admin login שהגדרתם בשלב ג2 |
-| `dotnet` מדווח 7.x או "not found" | אין SDK של ‎.NET בגרסה 8 ומעלה | הריצו מחדש את VS Installer ← Modify ← סמנו "‎.NET desktop development", או `winget install Microsoft.DotNet.SDK.8` |
+| `dotnet` מדווח 7.x או "not found" | אין SDK של ‎.NET בגרסה 8 ומעלה | הריצו מחדש את VS Installer ‏←‏ Modify ‏←‏ סמנו "‎.NET desktop development", או `winget install Microsoft.DotNet.SDK.8` |
 | `dotnet --version` מדווח 10.x | ‏Visual Studio 2026 התקין את ה-SDK של ‎.NET 10 | זה תקין: הוא בונה את הפרויקט. ודאו רק שה-‎.NET 8 Desktop Runtime מותקן |
 | האפליקציה הבנויה מציגה "You must install or update ‎.NET" בהפעלה | ה-Desktop Runtime של ‎.NET 8 חסר | `winget install Microsoft.DotNet.DesktopRuntime.8` |
 | האפליקציה נבנית אבל לא עולה, ומופיעה הודעה ש-Application Control חסם קובץ (`exe` או `dll`) | ‏Smart App Control של Windows 11 חוסם קבצים לא חתומים, וגם האפליקציה שבניתם עכשיו אינה חתומה | בדקו ב-Windows Security ‏←‏ App & browser control ‏←‏ Smart App Control. אם הוא במצב On, הדרך הבטוחה היא להריץ את האפליקציה במחשב של חבר קבוצה אחר או במכונה וירטואלית. אפשר גם לכבות אותו, אבל זה מוריד הגנה מכל המחשב, ובחלק מהמחשבים אי אפשר להדליק אותו שוב בלי לאפס את Windows. ההחלטה שלכם: אל תתנו ל-Claude לכבות אותו במקומכם |
@@ -687,6 +687,6 @@ winget install astral-sh.uv
 | טקסט בעברית חוזר כ-`?????` | העמודה מוגדרת `VARCHAR` ולא `NVARCHAR` | השתמשו תמיד ב-`NVARCHAR` לעברית |
 | `uvx: command not found` אחרי ההתקנה | הטרמינל לא רענן את ה-PATH | פתחו מחדש את הטרמינל |
 | ‏Claude Code: "no active subscription" | המנוי טרם התעדכן, או חשבון שגוי | המתינו 2 דקות, התנתקו והתחברו מחדש, ודאו שזה החשבון עם המנוי |
-| מעצב הממשק של Visual Studio שבור או חסר | גרסת VS מיושנת, או שה-Workload חסר | Help ← Check for Updates. ודאו שה-Workload‏ "‎.NET desktop development" מותקן (VS Installer ← Modify). גם 2022 וגם 2026 עובדות: אין צורך לשדרג רק בגלל מספר הגרסה |
+| מעצב הממשק של Visual Studio שבור או חסר | גרסת VS מיושנת, או שה-Workload חסר | Help ‏←‏ Check for Updates. ודאו שה-Workload‏ "‎.NET desktop development" מותקן (VS Installer ‏←‏ Modify). גם 2022 וגם 2026 עובדות: אין צורך לשדרג רק בגלל מספר הגרסה |
 
 **לכל אחת מהתקלות האלה:** הדביקו את התסמין ב-Claude Code. יש לו את ההקשר כדי לאבחן, ובדרך כלל הוא פותר מהר יותר מהטבלה.
