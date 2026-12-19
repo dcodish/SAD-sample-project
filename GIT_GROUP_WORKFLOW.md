@@ -27,8 +27,8 @@ dir: rtl
 | פעולה | מה היא עושה | לאן | מתי |
 |---|---|---|---|
 | **`commit`** | שומרת צילום מצב של העבודה **על המחשב שלכם** | מקומי, GitHub לא יודע כלום | בסוף כל שלב, ובכל פעם שמשהו עובד |
-| **`push`** | דוחפת את ה-commits שלכם לעותק המשותף | מקומי ← GitHub | מיד אחרי כל commit |
-| **`pull`** | מושכת את מה שחברי הקבוצה העלו | GitHub ← מקומי | **לפני** שאתם מתחילים לעבוד |
+| **`push`** | דוחפת את ה-commits שלכם לעותק המשותף | מקומי ‏←‏ GitHub | מיד אחרי כל commit |
+| **`pull`** | מושכת את מה שחברי הקבוצה העלו | GitHub ‏←‏ מקומי | **לפני** שאתם מתחילים לעבוד |
 
 **האנלוגיה:** ‏`commit` הוא "שמור" במסמך. ‏`push` הוא "שלח לקבוצה". ‏`pull` הוא "קבל
 את מה שהם שלחו". אפשר לשמור עשר פעמים; עד ששולחים, אף אחד לא רואה כלום.
@@ -67,7 +67,7 @@ dir: rtl
    > Commit all current files and push to origin main: `git push -u origin main`
 
 6. שתפו את כתובת ה-repository עם כל חברי הקבוצה, והזמינו אותם כ-collaborators:
-   ה-repository ← **Settings** ← **Collaborators** ← **Add people** ← שם המשתמש שלהם ב-GitHub.
+   ה-repository ‏←‏ **Settings** ‏←‏ **Collaborators** ‏←‏ **Add people** ‏←‏ שם המשתמש שלהם ב-GitHub.
 
 > **כל מוזמן חייב לאשר את ההזמנה**, במייל שאיתו נרשם ל-GitHub, או ב-<https://github.com/notifications>.
 > בלי אישור אין לו גישה, וה-`git clone` ייכשל. השלבים המלאים ב-[`PREREQS`](./PREREQS.md) חלק ג4.
@@ -85,7 +85,7 @@ dir: rtl
 
 ---
 
-## שגרת עבודה יומית: Pull ← עבודה ← Commit ← Push
+## שגרת עבודה יומית: Pull ‏←‏ עבודה ‏←‏ Commit ‏←‏ Push
 
 בכל פעם שאתם מתיישבים לעבוד:
 

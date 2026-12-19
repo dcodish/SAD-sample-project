@@ -78,8 +78,8 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 | | מה עושה | לאן | מתי |
 |---|---|---|---|
 | **commit** | שומר צילום מצב **על המחשב שלכם** | מקומי בלבד | בסוף כל שלב |
-| **push** | דוחף את ה-commits ל-GitHub | מקומי ← GitHub | מיד אחרי כל commit |
-| **pull** | מושך את מה שהקבוצה העלתה | GitHub ← מקומי | **לפני** שמתחילים לעבוד |
+| **push** | דוחף את ה-commits ל-GitHub | מקומי ‏←‏ GitHub | מיד אחרי כל commit |
+| **pull** | מושך את מה שהקבוצה העלתה | GitHub ‏←‏ מקומי | **לפני** שמתחילים לעבוד |
 
 ‏**commit לבדו לא משתף כלום**: עד ל-push אף חבר קבוצה לא רואה שום דבר.
 
@@ -134,7 +134,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 >
 > בקיצור: `C:\projects\sad-groupname`, באנגלית, בלי רווחים, בלי OneDrive.
 2. צרו בתוכה תת-תיקייה ריקה בשם `docs`.
-3. ‏VSCode ← **File ← Open Folder** ← פתחו את תיקיית `sad-groupname` שלכם.
+3. ‏VSCode ‏←‏ **File ‏←‏ Open Folder** ‏←‏ פתחו את תיקיית `sad-groupname` שלכם.
 
 כל מה שלהלן מניח ש-Claude Code פתוח על *התיקייה הזו*.
 
@@ -352,7 +352,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 >
 > The script also wrote a `.txt` of each PDF's text into `docs/_extracted/`. Read the first 20 lines of one of them and tell me whether the Hebrew looks intact: words spelled normally, not letter-by-letter garbage. Numbers and parentheses landing in odd places inside a Hebrew line is normal and fine.
 
-**אם קובץ נכשל:** ייצאו אותו מחדש מה-Word (‏File ← **Save As** ← `PDF`), או פשוט
+**אם קובץ נכשל:** ייצאו אותו מחדש מה-Word (‏File ‏←‏ **Save As** ‏←‏ `PDF`), או פשוט
 העתיקו את קובץ ה-`.docx` עצמו ל-`docs/`: ‏Claude קורא אותו ישירות. אל תתחילו לחלץ לפני זה.
 
 ## 2.1: החילוץ, בשלושה חלקים
@@ -783,7 +783,7 @@ git --version          # כולם: משכפלים איתו את פרויקט ה�
 >
 > At the end tell me in Hebrew, briefly: what was wrong, what you changed, and a user name and password from our seed data for every role.
 
-עברו את המסלול בעצמכם: התחברות ← מסך בית לפי תפקיד ← מסך CRUD ← פעולות CRUD, כולל הקלדה בעברית. ואז:
+עברו את המסלול בעצמכם: התחברות ‏←‏ מסך בית לפי תפקיד ‏←‏ מסך CRUD ‏←‏ פעולות CRUD, כולל הקלדה בעברית. ואז:
 
 > Use the mssql MCP to run `SELECT * FROM <entity_table>`. Show me what's in the DB right now.
 

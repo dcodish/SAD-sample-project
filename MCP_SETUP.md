@@ -254,7 +254,7 @@ Test-NetConnection <servername>.database.windows.net -Port 1433
 | השרת עולה אבל כל קריאה נכשלת מיד | כמעט תמיד זו צורת ה-`args`. היא חייבת להיות `["--from", "microsoft_sql_server_mcp==0.1.0", "--with", "mcp==1.30.0", "mssql_mcp_server"]`, כולל ההצמדות. |
 | הקריאה הראשונה ל-`execute_sql` נתקעת | בהרצה הראשונה `uvx` מוריד את החבילה. תנו לזה 30 שניות. הקריאות הבאות מהירות. |
 | "Login failed for user" | שם משתמש או סיסמה שגויים. שם המשתמש הוא ה-**SQL admin login** מהפורטל של Azure, לא כתובת המייל של חשבון Azure. בדקו שוב את שניהם מול מה שיוצר בסיס הנתונים שיתף. |
-| Timeout בחיבור, או "Adaptive Server is unavailable" | **שתי סיבות אפשריות.** (א) הרשת שלכם חוסמת את פורט 1433: בדקו עם `Test-NetConnection` לפי הסעיף שמעל הטבלה, וזו התשובה כמעט תמיד כשאתם בקמפוס. (ב) ה-Firewall של Azure חוסם אתכם: פורטל Azure ← ה**שרת** שלכם (לא בסיס הנתונים) ← Networking ← ודאו שכלל ה-Firewall‏ `0.0.0.0`–`255.255.255.255` קיים **ונשמר**. |
+| Timeout בחיבור, או "Adaptive Server is unavailable" | **שתי סיבות אפשריות.** (א) הרשת שלכם חוסמת את פורט 1433: בדקו עם `Test-NetConnection` לפי הסעיף שמעל הטבלה, וזו התשובה כמעט תמיד כשאתם בקמפוס. (ב) ה-Firewall של Azure חוסם אתכם: פורטל Azure ‏←‏ ה**שרת** שלכם (לא בסיס הנתונים) ‏←‏ Networking ‏←‏ ודאו שכלל ה-Firewall‏ `0.0.0.0`–`255.255.255.255` קיים **ונשמר**. |
 | "Cannot open database ... requested by login" | הערך ב-`MSSQL_DATABASE` לא תואם לשם בסיס הנתונים בפורטל. בדקו איות ואותיות גדולות/קטנות. |
 | "statement not allowed within multi-statement transaction" | תיקון באג B חסר או אבד. החילו מחדש את `conn.autocommit(True)` (ראו שלב 3). |
 | שגיאת SSL או הצפנה | השתמשו ב-`MSSQL_ENCRYPT: "true"`. הערך `TrustServerCertificate` אינו מפתח שהחבילה הזו מכירה. |
@@ -349,7 +349,7 @@ Claude ל-SSMS. כל שאר השיעור (הניתוח, ה-`CLAUDE.md`, יציר
 "הרץ את הסקריפט דרך ה-MCP", עשו במקום זה:
 
 1. בקשו מ-Claude לכתוב את הסקריפט לקובץ (הוא עושה את זה ממילא: `scripts/create_database.sql` וכו׳).
-2. פתחו את הקובץ ב-SSMS (File ← Open ← File), ודאו שנבחר בסיס הנתונים הנכון, ולחצו **Execute**.
+2. פתחו את הקובץ ב-SSMS (File ‏←‏ Open ‏←‏ File), ודאו שנבחר בסיס הנתונים הנכון, ולחצו **Execute**.
 3. אם יש שגיאה, העתיקו את הודעת השגיאה המלאה חזרה ל-Claude ובקשו ממנו לתקן את הקובץ.
 
 > אמרו ל-Claude שאתם עובדים כך, אחרת הוא ינסה לקרוא לכלי שאינו קיים:
