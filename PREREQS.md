@@ -231,7 +231,7 @@ dir: rtl
    - **Database name:** בחרו שם תיאורי (למשל `sharona_pilates`). **רשמו אותו.**
    - **Server:** לחצו "Create new":
      - **Server name:** חייב להיות ייחודי גלובלית, למשל `sad-groupname-sql`. זה יהפוך ל-`<servername>.database.windows.net`. **רשמו אותו.**
-     - **Location:** West Europe (או האזור הקרוב ביותר).
+     - **Location:** אזור שהמנוי שלכם מאפשר. ב-Azure for Students מותרים בדרך כלל רק כמה אזורים, והם שונים מסטודנט לסטודנט. כדי לראות אותם: חפשו בפורטל **Policy** ‏←‏ **Assignments** ‏←‏ **Allowed resource deployment regions**, והסתכלו על הערך של **Allowed locations**. אם West Europe ברשימה, בחרו בו. אם לא, בחרו אזור אחר מהרשימה, עדיף באירופה.
      - **Authentication:** בחרו SQL authentication.
      - **Admin login:** בחרו שם משתמש (**לא** `admin` ולא `root`: הם חסומים). **רשמו אותו.**
      - **Password:** בחרו סיסמה חזקה. **רשמו אותה.**
@@ -425,6 +425,8 @@ SELECT @@VERSION;
 שבוחרת להמשיך איתו צריכה מקום משותף לניהול גרסאות הפרויקט: סקריפטי הסכמה, קוד ה-C#
 והמסמכים. ברירת המחדל לכך היא GitHub. **אם הקבוצה שלכם בחרה לעבוד עם git, הסעיף הזה חובה
 לכל חבר קבוצה.** אם לא, דלגו לחלק ד׳.
+
+> **עם איזה מייל נרשמים?** כל מייל מתאים. אם כבר יש לכם חשבון, השתמשו בו. אם לא, עדיף מייל אישי, כי החשבון יישאר שלכם גם אחרי הלימודים. **אין צורך ב-GitHub Education:** החשבון החינמי מספיק למאגר פרטי עם כל חברי הקבוצה. אם תרצו בכל זאת את הטבות הסטודנטים, הוסיפו את המייל האוניברסיטאי לאותו חשבון, ואל תפתחו חשבון שני.
 
 > **שימו לב להבדל:** את **חשבון ה-Claude** אתם עשויים לחלוק בקבוצה, אבל **חשבון GitHub הוא אישי לכל אחד**.
 > אלה שני דברים נפרדים לגמרי: Claude הוא הכלי שכותב את הקוד, ו-GitHub הוא המקום שבו הקוד נשמר.
@@ -671,11 +673,13 @@ winget install astral-sh.uv
 | ‏SSMS: "Cannot connect to `<server>`.database.windows.net" | כלל ה-Firewall לא נשמר | פורטל Azure ← SQL server ← Networking ← ודאו שכלל ה-Firewall‏ 0.0.0.0–255.255.255.255 קיים ונשמר |
 | ‏Azure: הכול עובד מהבית ושום דבר לא מתחבר מהאוניברסיטה | פורט 1433 חסום ברשת הסטודנטים | זו לא תקלת MCP ולא תקלת Firewall. חברו את המחשב ל-hotspot מהטלפון: ראו ג2.5. אמתו עם `Test-NetConnection <servername>.database.windows.net -Port 1433` |
 | ‏Azure: אין באנר "Apply offer" ביצירת בסיס הנתונים | המנוי הוא Azure for Students Starter, או שכבר יש במנוי 10 בסיסי נתונים חינמיים | בדקו את שם המנוי ב-Subscriptions (ראו ג1); אם זה Starter, הירשמו ל-Azure for Students הרגיל |
+| ‏Azure: יצירת השרת נכשלת עם `RequestDisallowedByAzure` או הודעה שהאזור אינו מותר | המנוי מאפשר רק אזורים מסוימים, והאזור שבחרתם לא ביניהם | בדקו את האזורים המותרים (ראו ג2) וצרו את השרת שוב באחד מהם. אם הרשימה ריקה, פתחו פנייה לתמיכה של Azure, או שחבר קבוצה אחר ייצור את בסיס הנתונים במנוי שלו |
 | שלב 2 (חילוץ ה-PDF) נמשך שעה ויותר | ל-PDF אין שכבת טקסט: Claude מסתכל על כל עמוד כתמונה | ייצאו את ה-PDF מחדש מקובץ ה-Word המקורי, או תנו ל-Claude את ה-`.docx` עצמו. ראו חלק ד׳ |
 | ‏Azure: "Login failed for user '`<username>`'" | שם משתמש או סיסמה שגויים | הזינו מחדש; שם המשתמש **אינו** המייל שלכם ב-Azure: הוא ה-SQL admin login שהגדרתם בשלב ג2 |
 | `dotnet` מדווח 7.x או "not found" | אין SDK של ‎.NET בגרסה 8 ומעלה | הריצו מחדש את VS Installer ← Modify ← סמנו "‎.NET desktop development", או `winget install Microsoft.DotNet.SDK.8` |
 | `dotnet --version` מדווח 10.x | ‏Visual Studio 2026 התקין את ה-SDK של ‎.NET 10 | זה תקין: הוא בונה את הפרויקט. ודאו רק שה-‎.NET 8 Desktop Runtime מותקן |
 | האפליקציה הבנויה מציגה "You must install or update ‎.NET" בהפעלה | ה-Desktop Runtime של ‎.NET 8 חסר | `winget install Microsoft.DotNet.DesktopRuntime.8` |
+| האפליקציה נבנית אבל לא עולה, ומופיעה הודעה ש-Application Control חסם קובץ (`exe` או `dll`) | ‏Smart App Control של Windows 11 חוסם קבצים לא חתומים, וגם האפליקציה שבניתם עכשיו אינה חתומה | בדקו ב-Windows Security ‏←‏ App & browser control ‏←‏ Smart App Control. אם הוא במצב On, הדרך הבטוחה היא להריץ את האפליקציה במחשב של חבר קבוצה אחר או במכונה וירטואלית. אפשר גם לכבות אותו, אבל זה מוריד הגנה מכל המחשב, ובחלק מהמחשבים אי אפשר להדליק אותו שוב בלי לאפס את Windows. ההחלטה שלכם: אל תתנו ל-Claude לכבות אותו במקומכם |
 | ‏SSMS: "Cannot connect to `localhost\SQLEXPRESS`" (מסלול חלופי) | שירות ה-SQL Server לא רץ | הריצו `Get-Service MSSQL*`; אם עצור, `Start-Service 'MSSQL$SQLEXPRESS'` ב-PowerShell כמנהל |
 | ‏SSMS: שגיאת אישור (certificate) בהתחברות | לא סומן Trust server certificate | סמנו **Trust server certificate** בחלון ההתחברות |
 | ‏Claude Code לא מצליח להתחבר לבסיס נתונים מקומי, אבל SSMS כן | ‏TCP/IP מכובה במופע | ראו ג2-מ: Claude מתחבר ב-TCP בלבד, ואילו SSMS משתמש בערוץ פנימי (Shared Memory) |
